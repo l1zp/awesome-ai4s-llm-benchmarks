@@ -4,8 +4,8 @@ const make=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefine
 const target=()=>SCORES.find(d=>d.id===location.hash.slice(1))||SCORES[4];
 let view=target(), metric=view.metric, asc=false;
 const zh={Biology:'生物学',Chemistry:'化学',Physics:'物理学',Astronomy:'天文学','Earth science':'地球科学',Engineering:'工程'};
-const fmt=(d,v,m)=>v.toFixed(d.id==='stem'?3:d.id==='rxn'?2:1)+(d.units[m]==='%'?'%':'');
-const scaleEnd=(d,m,max)=>d.id==='stem'?4:d.id==='rxn'?Math.ceil(max/5)*5||5:Math.ceil(max/20)*20||20;
+const fmt=(d,v,m)=>v.toFixed(d.dec?d.dec[m]:d.id==='stem'?3:d.id==='rxn'?2:1)+(d.units[m]==='%'?'%':'');
+const scaleEnd=(d,m,max)=>/^\/ \d+$/.test(d.units[m])&&+d.units[m].slice(2)<=10?+d.units[m].slice(2):d.id==='stem'?4:d.id==='rxn'?Math.ceil(max/5)*5||5:Math.ceil(max/20)*20||20;
 function choose(d,updateHash=true){
   view=d;metric=d.metric;asc=false;el('query').value='';
   if(updateHash)history.replaceState(null,'','#'+d.id);
@@ -31,7 +31,7 @@ function draw(){
   el('head').replaceChildren(head);
   let rows=filtered.map(r=>{const tr=make('tr');if(d.id!=='stem')tr.append(make('td',String(ranks.get(r)),ranks.get(r)===1?'rank winner':'rank'));
     const name=make('th',zh[r[0]]||r[0],'model');name.scope='row';tr.append(name);
-    r[1].forEach((v,i)=>{const td=make('td',fmt(d,v,i),'num'+(i===metric&&ranks.get(r)===1?' winner':''));if(r[2][i])td.append(make('span',r[2][i],'subval'));if(d.id==='sciexam'&&i===0)td.append(make('span','± '+r[3]+' SE','subval'));tr.append(td);});
+    r[1].forEach((v,i)=>{const td=make('td',fmt(d,v,i),'num'+(i===metric&&ranks.get(r)===1?' winner':''));if(r[2][i])td.append(make('span',r[2][i],'subval'));if((d.id==='sciexam'||d.pm)&&i===0)td.append(make('span','± '+r[3]+' SE','subval'));tr.append(td);});
     if(d.id==='delta')tr.append(make('td',r[3],'num'));return tr;});
   if(!rows.length){const tr=make('tr'),td=make('td','没有匹配项，换个关键词试试。','empty');td.colSpan=head.children.length;tr.append(td);rows=[tr];}
   el('rows').replaceChildren(...rows);
