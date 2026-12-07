@@ -48,9 +48,9 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 
 ## SCI-AGENT-EXAM
 
-[Paper v1, Table 3](https://arxiv.org/html/2610.32441v1) · 120 tasks, Claude Code harness. The final score combines executable checks and LLM-judged written output. Uncertainty is standard error, not a 95% interval. The right column is the share of runs scoring at least 0.95, not the final score.
+[Paper v1, Table 3](https://arxiv.org/html/2610.32441v1) · 120 tasks, Claude Code harness at high effort. The final score combines executable checks and LLM-judged written output. Uncertainty is standard error, not a 95% interval. The right column averages each task’s fraction of runs scoring at least 0.95, weighting tasks equally; it is not a pass count out of 120. The figures also match the [authors’ pinned leaderboard data](https://github.com/SKYLENAGE-AI/Sci-Agent-Exam/blob/81f29be06ad155ce41ac4aa4f671594674ae6836/leaderboard/data/leaderboard.json).
 
-| Rank | Model | Final / 100 (± SE) | Runs ≥0.95 |
+| Rank | Model | Final / 100 (± SE) | Pass@0.95 |
 | ---: | --- | ---: | ---: |
 | 1 | GPT-6 Astra | 80.9 ± 1.7 | 26.0% |
 | 2 | Claude Fable 5 | 67.3 ± 2.0 | 9.7% |
