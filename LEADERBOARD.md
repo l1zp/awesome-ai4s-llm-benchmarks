@@ -48,6 +48,18 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | PHYSICS · 测试集 · 23 个模型 | o3 (high), **58.90%** | Hybrid Acc (%) |
 | Physics · 6 个物理领域 · 33 个模型 | o3-mini, **59.9** | Test (/ 100) |
 | MaScQA · 650 题 · 4 个 GPT 配置 | GPT-4-CoT, **62.00%** | 总体 (%) |
+| SciAssess · 3 个能力层级 · 11 个模型 | o1, **0.843** | L1 记忆 (/ 1) |
+| ScholarQABench · ScholarQA-CS · 10 个系统 | OS-GPT4o, **57.7** | CS 正确性 (/ 100) |
+| SciAgentGym · SciAgentBench · 4 个学科 · 19 个模型 | GPT-5, **41.3%** | 有工具 (%) |
+| ProjectionBench · 4 个模型 | GPT-5.4, **1.56** | AUC (AUC) |
+| SciEval · 静态数据 · 13 个模型 | GPT-4, **73.93%** | 平均 (%) |
+| ScienceBoard · 6 个科学软件领域 · 4 种观察设置 | GPT-5 · Screenshot + a11ytree, **24.20%** | 总体成功率 (%) |
+| MME-SCI · 数理化生 · 5 种语言 · 20 个模型 | Doubao-Seed-1.6, **38.86%** | 中文 (%) |
+| SDE · 符号回归子任务 · 4 个模型 | deepseek-R1, **58.62%** | Acc0.1 ID (%) |
+| MMSciBench · 5 个多模态模型 | Gemini 1.5 Pro 002, **63.77%** | Overall (%) |
+| AstroVisBench · 8 个模型 | o3-mini, **0.694** | VIscore (/ 1) |
+| BioProBench · 10 个模型 · PQA 与 ERR | Gemini-2.5-pro-exp, **0.7027** | PQA 准确率 (/ 1) |
+| ResearchBench · 灵感检索 · 12 个学科 · 12 个模型 | GPT-4o, **83.43%** | 检索准确率@20% (%) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -971,6 +983,260 @@ Each table below is copied from the official paper table, leaderboard or page li
 | 2 | GPT-4 | 60.15 | 74.74 | 33.77 |
 | 3 | GPT-3.5 | 38.31 | 56.49 | 15.79 |
 | 4 | GPT-3.5-CoT | 37.38 | 56.84 | 14.04 |
+
+### SciAssess
+
+[论文 v5 · 表 3](https://arxiv.org/html/2403.01976v5) · 3 个能力层级 · 11 个模型 · sorted by **L1 记忆** (higher is better).
+
+> 三个能力层级各自的选择题准确率（0–1）：记忆（L1）、理解（L2）、分析与推理（L3）。原表还有表格抽取、分子生成等其他题型，各用不同指标，未收录。
+
+| Rank | Model / system | L1 记忆 (/ 1) | L2 理解 (/ 1) | L3 分析推理 (/ 1) |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | o1 | 0.843 | 0.790 | 0.544 |
+| 2 | GPT-4o | 0.788 | 0.708 | 0.567 |
+| 3 | Qwen2.5 | 0.742 | 0.643 | 0.486 |
+| 4 | Llama3.1 | 0.735 | 0.629 | 0.488 |
+| 5 | Gemini | 0.728 | 0.692 | 0.537 |
+| 6 | GPT-4 | 0.726 | 0.600 | 0.436 |
+| 7 | Claude3 | 0.628 | 0.449 | 0.207 |
+| 8 | Doubao | 0.622 | 0.556 | 0.352 |
+| 9 | Mixtral | 0.619 | 0.488 | 0.310 |
+| 10 | Moonshot | 0.612 | 0.652 | 0.534 |
+| 11 | GPT-3.5 | 0.501 | 0.377 | 0.276 |
+
+### ScholarQABench
+
+[论文 v1 · 表 2](https://arxiv.org/html/2411.14199v1) · ScholarQA-CS · 10 个系统 · sorted by **CS 正确性** (higher is better).
+
+> 取 ScholarQA-CS 子集：Corr 为整体评分，Cite 为引用 F1。“+OSDS”表示该模型接上 OpenScholar 检索数据存储；OS-8B、OS-70B、OS-GPT4o 是作者的 OpenScholar 系统。Perplexity 在原表中没有 CS 引用分，未收录。
+
+| Rank | Model / system | CS 正确性 (/ 100) | CS 引用 F1 (/ 100) |
+| ---: | --- | ---: | ---: |
+| 1 | OS-GPT4o | 57.7 | 39.5 |
+| 2 | OS-70B | 52.5 | 45.9 |
+| 3 | GPT4o +OSDS | 52.4 | 31.1 |
+| 4 | OS-8B | 51.1 | 47.9 |
+| 5 | Llama3-70B +OSDS | 48.5 | 24.5 |
+| 6 | Llama3-8B +OSDS | 46.7 | 26.1 |
+| 7 | PaperQA2 | 45.6 | 48.0 |
+| 8 | GPT4o | 45.0 | 0.1 |
+| 9 | Llama3-70B | 44.9 | 0.0 |
+| 10 | Llama3-8B | 41.9 | 0.0 |
+
+### SciAgentGym
+
+[论文 v2 · 表 3](https://arxiv.org/html/2602.12984v2) · SciAgentBench · 4 个学科 · 19 个模型 · sorted by **有工具** (higher is better).
+
+> 成功率（%），分有工具和无工具两种设置；默认按有工具排序。SciAgent-8B、SciAgent-4B 是作者微调的模型，原表另标了相对基座的提升。
+
+| Rank | Model / system | 有工具 % | 无工具 % |
+| ---: | --- | ---: | ---: |
+| 1 | GPT-5 | 41.3 | 32.3 |
+| 2 | Grok-4-1 | 40.3 | 30.4 |
+| 3 | Claude-Sonnet-4 | 35.9 | 22.4 |
+| 4 | Gemini-2.5-Flash | 32.7 | 28.5 |
+| 5 | Gemini-2.5-Pro | 32.6 | 24.8 |
+| 6 | O3 | 32.0 | 26.6 |
+| 7 | O4-mini | 31.1 | 27.8 |
+| 8 | GLM-4.6V | 30.9 | 26.0 |
+| 9 | SciAgent-8B | 30.1 | 23.3 |
+| 10 | Gemini-2.5-Pro-Think | 28.8 | 28.9 |
+| 11 | Qwen3-VL-235B-Think | 28.0 | 24.4 |
+| 12 | Qwen3-VL-32B-Think | 27.9 | 24.4 |
+| 13 | Qwen3-VL-32B-Inst | 27.4 | 22.8 |
+| 14 | SciAgent-4B | 25.2 | 17.4 |
+| 15 | Qwen3-VL-235B-Inst | 23.9 | 23.0 |
+| 16 | Qwen3-VL-8B-Inst | 23.4 | 18.4 |
+| 17 | Qwen3-VL-4B-Inst | 19.7 | 17.0 |
+| 18 | GPT-4o | 18.7 | 17.1 |
+| 19 | Pixtral-12B | 7.2 | 7.8 |
+
+### ProjectionBench
+
+[论文 v1 · 表 2](https://arxiv.org/html/2605.30284v1) · 4 个模型 · sorted by **AUC** (higher is better).
+
+> AUC 是不同信息披露程度下 F1 分数的累加（论文第 3 节定义），因此会大于 1，此处按原表照抄。各披露程度的 F1 见论文附录表 5。
+
+| Rank | Model / system | AUC (AUC) |
+| ---: | --- | ---: |
+| 1 | GPT-5.4 | 1.56 |
+| 2 | GPT-5 | 1.44 |
+| 2 | Gemini 3.1 Pro Preview | 1.44 |
+| 4 | Gemini 2.5 Pro | 1.33 |
+
+### SciEval
+
+[论文 v2 · 表 4](https://arxiv.org/html/2308.13149v2) · 静态数据 · 13 个模型 · sorted by **平均** (higher is better).
+
+> Answer-Only 设置下静态数据（Static Data）的准确率：三科平均及生物、化学、物理。ERNIE Bot 和 SparkDesk 只测了实验题，未收录；动态数据和实验得分见论文。
+
+| Rank | Model / system | 平均 % | 生物 % | 化学 % | 物理 % |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | GPT-4 | 73.93 | 84.49 | 69.38 | 65.22 |
+| 2 | GPT-3.5-turbo | 66.97 | 76.42 | 64.30 | 52.30 |
+| 3 | Claude-v1.3 | 63.45 | 72.58 | 59.72 | 54.94 |
+| 4 | Claude-instant-v1.1 | 58.92 | 70.43 | 53.36 | 52.30 |
+| 5 | Galactica-30B | 54.96 | 66.48 | 50.16 | 44.65 |
+| 6 | Vicuna-13B | 53.93 | 58.39 | 53.06 | 45.13 |
+| 7 | Galactica-6.7B | 50.87 | 57.84 | 50.77 | 30.99 |
+| 8 | ChatGLM2-6B | 48.44 | 58.62 | 44.00 | 40.26 |
+| 9 | ChatGLM-6B | 47.23 | 52.54 | 45.36 | 40.80 |
+| 10 | Alpaca-7B | 46.54 | 56.66 | 42.43 | 37.01 |
+| 11 | MOSS-16B | 38.23 | 47.71 | 33.87 | 31.73 |
+| 12 | LLaMa-13B | 36.96 | 48.59 | 33.56 | 19.48 |
+| 13 | LLaMa-7B | 28.37 | 36.24 | 26.38 | 15.02 |
+
+### ScienceBoard
+
+[论文 v3 · 表 3](https://arxiv.org/html/2505.19897v3) · 6 个科学软件领域 · 4 种观察设置 · sorted by **总体成功率** (higher is better).
+
+> 总体成功率。每行是“模型 · 观察方式”（截图、a11ytree、截图 + a11ytree、Set-of-Mark）。人类成绩 60.27% 不参与排名。
+
+| Rank | Model / system | 总体成功率 % |
+| ---: | --- | ---: |
+| 1 | GPT-5 · Screenshot + a11ytree | 24.20 |
+| 2 | Gemini-2.5-Pro · Screenshot + a11ytree | 16.98 |
+| 3 | Claude-3.7-Sonnet · Screenshot + a11ytree | 15.79 |
+| 4 | GPT-4o · Screenshot + a11ytree | 14.45 |
+| 5 | Qwen2.5-VL-72B · Screenshot | 12.94 |
+| 6 | Gemini-2.0-Flash · Screenshot + a11ytree | 12.32 |
+| 7 | Claude-3.7-Sonnet · a11ytree | 12.12 |
+| 8 | Claude-3.7-Sonnet · Set-of-Mark | 11.93 |
+| 9 | Qwen2.5-VL-72B · Screenshot + a11ytree | 11.74 |
+| 10 | o3-mini · a11ytree | 10.84 |
+| 11 | Claude-3.7-Sonnet · Screenshot | 10.48 |
+| 12 | Qwen3-VL-235B · Screenshot | 9.81 |
+| 13 | GPT-5 · Screenshot | 9.20 |
+| 14 | Gemini-2.5-Pro · Screenshot | 8.33 |
+| 15 | Kimi-2.5 · Screenshot | 7.76 |
+| 16 | GPT-4o · a11ytree | 7.10 |
+| 17 | GPT-oss-120B · a11ytree | 7.04 |
+| 18 | Qwen2.5-VL-72B · Set-of-Mark | 6.36 |
+| 19 | InternVL3-78B · Screenshot | 5.46 |
+| 20 | Gemini-2.0-Flash · a11ytree | 4.49 |
+| 21 | Qwen2.5-VL-72B · a11ytree | 4.33 |
+| 22 | GPT-4o · Set-of-Mark | 4.24 |
+| 23 | InternVL3-78B · Screenshot + a11ytree | 3.20 |
+| 24 | Gemini-2.0-Flash · Screenshot | 3.15 |
+| 25 | UI-TARS-1.5-7B · Screenshot | 2.69 |
+| 26 | InternVL3-78B · Set-of-Mark | 2.18 |
+| 27 | Gemini-2.0-Flash · Set-of-Mark | 2.09 |
+| 28 | GPT-4o · Screenshot | 1.58 |
+| 29 | InternVL3-78B · a11ytree | 1.11 |
+| 30 | QvQ-72B-Preview · Set-of-Mark | 0.49 |
+
+### MME-SCI
+
+[论文 v1 · 表 2](https://arxiv.org/html/2508.13938v1) · 数理化生 · 5 种语言 · 20 个模型 · sorted by **中文** (higher is better).
+
+> 各语言设置下的平均准确率：中文、中文（纯图像题）、英文、法文、西班牙文、日文。原表的分组平均行未收录。
+
+| Rank | Model / system | 中文 % | 中文·图像 % | 英文 % | 法文 % | 西班牙文 % | 日文 % |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | Doubao-Seed-1.6 | 38.86 | 41.32 | 40.14 | 37.88 | 38.76 | 36.41 |
+| 2 | o4-mini-20250416 | 37.00 | 35.62 | 33.17 | 29.54 | 31.11 | 29.64 |
+| 3 | Doubao-1.5-tv-pro | 33.27 | 38.47 | 34.05 | 29.93 | 32.09 | 34.54 |
+| 4 | Claude-4-Sonnet | 23.75 | 18.47 | 22.96 | 22.28 | 24.14 | 22.37 |
+| 5 | Qwen2.5VL-72B | 22.08 | 19.43 | 19.17 | 18.65 | 19.53 | 17.47 |
+| 6 | Kimi-VL-A3B-Thinking | 20.41 | 17.98 | 21.10 | 22.18 | 21.59 | 13.25 |
+| 7 | Skywork-R1V-38B | 19.53 | 14.82 | 22.18 | 23.55 | 20.90 | 16.29 |
+| 8 | InternVL3-78B | 18.39 | 17.33 | 20.12 | 20.12 | 19.45 | 19.43 |
+| 9 | Llava-OneVision-72B | 16.86 | 7.71 | 18.84 | 14.92 | 16.98 | 16.88 |
+| 10 | Ovis2-34B | 16.19 | 11.87 | 17.57 | 15.70 | 17.08 | 14.33 |
+| 11 | Ovis2-16B | 15.90 | 11.87 | 17.08 | 15.01 | 16.09 | 15.11 |
+| 12 | Qwen2.5VL-7B | 15.21 | 16.68 | 15.80 | 15.80 | 15.21 | 15.70 |
+| 13 | Ovis2-8B | 15.11 | 10.89 | 16.00 | 14.72 | 15.11 | 10.89 |
+| 14 | InternVL3-8B | 14.92 | 9.91 | 16.78 | 15.41 | 16.39 | 16.68 |
+| 15 | Qwen2.5-Omni-7B | 14.13 | 11.97 | 16.00 | 16.19 | 16.88 | 14.43 |
+| 16 | Kimi-VL-A3B-Instruct | 13.74 | 10.40 | 12.86 | 9.32 | 11.19 | 11.09 |
+| 17 | Qwen2.5VL-3B | 13.54 | 11.29 | 16.68 | 14.03 | 14.62 | 11.58 |
+| 18 | InternVL3-2B | 12.27 | 9.03 | 13.05 | 10.89 | 11.78 | 15.70 |
+| 19 | Llava-OneVision-7B | 11.48 | 9.13 | 13.74 | 13.64 | 13.54 | 10.30 |
+| 20 | Phi-4-multimodal-instruct | 8.93 | 4.51 | 11.68 | 10.11 | 11.87 | 11.97 |
+
+### SDE
+
+[论文 v2 · 表 6](https://arxiv.org/html/2512.15567v2) · 符号回归子任务 · 4 个模型 · sorted by **Acc0.1 ID** (higher is better).
+
+> 只收录论文表 6 的符号回归结果（Acc0.1，阈值 0.1 下的准确率）；问题级主结果只有图，无法取数。非 LLM 基线 PySR（ID 13.79 / OOD 3.44）不参与排名。
+
+| Rank | Model / system | Acc0.1 ID % | Acc0.1 OOD % |
+| ---: | --- | ---: | ---: |
+| 1 | deepseek-R1 | 58.62 | 51.72 |
+| 2 | claude-sonnet-4.5 | 55.17 | 48.28 |
+| 2 | gpt-5 | 55.17 | 51.72 |
+| 4 | gpt-5-chat | 48.28 | 34.48 |
+
+### MMSciBench
+
+[论文 v2 · 表 3](https://arxiv.org/html/2503.01891v2) · 5 个多模态模型 · sorted by **Overall** (higher is better).
+
+> 准确率。只收录全部列都有成绩的 5 个多模态模型；Qwen2.5-Math、DeepSeekMath（仅纯文本题）和 o1、Claude 3.7 Sonnet（仅图文题）只有数学分，未收录。
+
+| Rank | Model / system | Overall % | Math % | Physics % |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Gemini 1.5 Pro 002 | 63.77 | 56.74 | 66.56 |
+| 2 | Qwen2-VL-72B-Instruct | 56.11 | 35.50 | 64.32 |
+| 3 | Claude 3.5 Sonnet | 53.95 | 37.38 | 60.54 |
+| 4 | GPT-4o | 50.94 | 35.97 | 56.89 |
+| 5 | Llama-3.2-90B-Vision-Instruct | 31.19 | 16.69 | 36.96 |
+
+### AstroVisBench
+
+[论文 v4 · 表 5](https://arxiv.org/html/2505.20538v4) · 8 个模型 · sorted by **VIscore** (higher is better).
+
+> VIscore 为数据处理任务的变量检查得分（越高越好）；两个 Crash % 是处理与可视化任务的崩溃比例（越低越好，按此列排序时从低到高）。
+
+| Rank | Model / system | VIscore (/ 1) | 处理崩溃率 % | 可视化崩溃率 % |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | o3-mini | 0.694 | 51.4 | 30.3 |
+| 2 | Claude Opus 4 | 0.644 | 50.3 | 33.1 |
+| 3 | Claude Sonnet 3.7 | 0.633 | 50.9 | 34.7 |
+| 4 | Gemini 2.5 Pro | 0.600 | 30.8 | 20.1 |
+| 5 | Llama-4 Maverick | 0.546 | 55.3 | 28.7 |
+| 6 | Qwen-2.5 | 0.527 | 56.9 | 35.4 |
+| 7 | GPT-4o | 0.480 | 53.7 | 32.6 |
+| 8 | QwQ | 0.472 | 64.1 | 60.9 |
+
+### BioProBench
+
+[论文 v4 · 表 9、表 2](https://arxiv.org/html/2505.07889v4) · 10 个模型 · PQA 与 ERR · sorted by **PQA 准确率** (higher is better).
+
+> PQA（实验方案问答）与 ERR（错误识别）两个任务的准确率（0–1）。其他任务（排序、生成、推理）指标各异，见论文。
+
+| Rank | Model / system | PQA 准确率 (/ 1) | ERR 准确率 (/ 1) |
+| ---: | --- | ---: | ---: |
+| 1 | Gemini-2.5-pro-exp | 0.7027 | 0.6483 |
+| 2 | Deepseek-R1 | 0.6783 | 0.6292 |
+| 3 | Deepseek-V3 | 0.6658 | 0.5858 |
+| 4 | o3-mini | 0.6567 | 0.6233 |
+| 5 | Qwen2.5-72b-instruct | 0.6530 | 0.5917 |
+| 6 | Claude-3-7-sonnet | 0.6390 | 0.6093 |
+| 7 | QwQ-32b | 0.6367 | 0.6300 |
+| 8 | GPT-4o | 0.6350 | 0.6267 |
+| 9 | Gemini-2.0-flash | 0.6344 | 0.5867 |
+| 10 | GPT-4-turbo | 0.5792 | 0.5617 |
+
+### ResearchBench
+
+[论文 v3 · 表 (a)](https://arxiv.org/html/2503.21248v3) · 灵感检索 · 12 个学科 · 12 个模型 · sorted by **检索准确率@20%** (higher is better).
+
+> 灵感检索任务：只选出 20% 候选时命中真实灵感的准确率（Overall）。假设组合和假设排序两个任务见论文表 4、表 5。
+
+| Rank | Model / system | 检索准确率@20% % |
+| ---: | --- | ---: |
+| 1 | GPT-4o | 83.43 |
+| 2 | Claude 3.5 Sonnet | 81.43 |
+| 3 | Llama-3.1-70B | 81.18 |
+| 4 | Claude 3.5 Haiku | 80.89 |
+| 5 | DeepSeek-V3 | 80.74 |
+| 6 | Qwen Plus | 80.27 |
+| 7 | Gemini 2.0 Flash | 79.24 |
+| 8 | Gemini 2.0 FT | 78.89 |
+| 9 | GPT-4o Mini | 78.74 |
+| 10 | Qwen Turbo | 76.17 |
+| 11 | Llama-3.1-8B | 75.92 |
+| 12 | Llama-3.2-1B | 33.68 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
