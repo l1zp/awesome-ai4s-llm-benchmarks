@@ -2,6 +2,8 @@
 
 A curated index of benchmarks for evaluating large language models, vision-language models, and LLM-based agents on scientific work. It distinguishes scientific reasoning and extraction from workflow execution and open-ended research. Scores from different tasks and protocols are not directly comparable.
 
+[**Open the interactive leaderboard**](https://l1zp.github.io/awesome-ai4s-llm-benchmarks/) · [Markdown scores](LEADERBOARD.md) · [Website source](website/)
+
 ## Benchmarks
 
 | Benchmark | Focus | Scope | Official links and access |
