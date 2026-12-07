@@ -17,4 +17,4 @@ Open <http://127.0.0.1:8000/>. No JavaScript dependencies, API keys, or sign-in 
 - `app.js`: filtering, sorting, and charts
 - `data.js`: benchmark descriptions, score tables, and source links
 
-Update `data.js` alongside the Markdown leaderboard when revising scores, keeping the benchmark version and evaluation setup explicit. The hosted deployment is managed separately; commits in this repository do not automatically deploy.
+Update `data.js` alongside the Markdown leaderboard when revising scores, keeping the benchmark version and evaluation setup explicit. The [public GitHub Pages site](https://l1zp.github.io/awesome-ai4s-llm-benchmarks/) deploys automatically when changes here reach `main`. The deployment publishes only the four frontend files listed above; it does not publish benchmark datasets or private archives.
