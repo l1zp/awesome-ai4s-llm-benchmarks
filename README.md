@@ -2,7 +2,7 @@
 
 A curated index of benchmarks for evaluating large language models, vision-language models, and LLM-based agents on scientific work. It distinguishes scientific reasoning and extraction from workflow execution and open-ended research. Scores from different tasks and protocols are not directly comparable.
 
-[**Leaderboard: official results by benchmark**](LEADERBOARD.md)
+[**Leaderboard: official results by benchmark**](LEADERBOARD.md) · [Interactive leaderboard source](website/)
 
 ## Benchmarks
 
