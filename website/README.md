@@ -1,6 +1,6 @@
 # AI4S Leaderboard website
 
-A build-free static dashboard for the 23 benchmark tracks in [LEADERBOARD.md](../LEADERBOARD.md). The scores in `data.js` are a snapshot of publicly reported results, not independent reruns or a cross-benchmark aggregate. No question sets or benchmark datasets are included.
+A build-free static dashboard for the 39 benchmark tracks in [LEADERBOARD.md](../LEADERBOARD.md). The scores in `data.js` are a snapshot of publicly reported results, not independent reruns or a cross-benchmark aggregate. No question sets or benchmark datasets are included.
 
 ## Preview locally
 
