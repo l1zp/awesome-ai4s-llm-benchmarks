@@ -155,6 +155,18 @@ const SUBJECT_TAGS = {
   agrocot:'biology',
   agrotools:'biology',
   agrigym:'biology',
+  qcstark:'physics computing',
+  scipsqa:'general',
+  smddbench:'chemistry',
+  scilaws:'general',
+  mattermech:'materials chemistry',
+  rws:'physics',
+  vials:'biology',
+  physalign:'physics',
+  mollangbench:'chemistry',
+  dreamfolding:'biology',
+  physdesign:'physics engineering',
+  feabench:'physics engineering',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }

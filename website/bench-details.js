@@ -1759,5 +1759,125 @@ const BENCH_DETAILS = {
       "scope": "We introduce AgriGym, an executable benchmark that models agricultural consultation as a multi-step agent-environment interaction.",
       "access": ""
     }
+  },
+  "qcstark": {
+    "focus": "以 11 项量子计算任务评估 LLM，揭示不同能力之间的分离。",
+    "scope": "覆盖电路构建、调试、编译、纠错与模拟等任务，按 5 个难度级与 5 个随机种子评测；本页为 10 个 LLM 的平均准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Multi-Task Benchmark Revealing Capability Dissociations in LLMs Evaluated on Quantum Computing Tasks",
+      "scope": "We introduce QC-Stark, a benchmark for evaluating large language models (LLMs) on 11 quantum computing (QC) tasks, spanning circuit construction, debugging, compilation, error correction, and simulation. Size: 11 tasks.",
+      "access": ""
+    }
+  },
+  "scipsqa": {
+    "focus": "评估 LLM 作为科学传播者回答复杂科学是非题的正确性与一致性。",
+    "scope": "742 道嵌入复杂科学概念的是 / 否题，其中开放题要求识别科学上尚无答案的问题；本页为 16 个开源与闭源 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Can LLMs replace Neil deGrasse Tyson? Evaluating the Reliability of LLMs as Science Communicators",
+      "scope": "We introduce a novel dataset, SCiPS-QA, comprising 742 Yes/No queries embedded in complex scientific concepts, along with a benchmarking suite that evaluates LLMs for correctness and consistency across various criteria.",
+      "access": ""
+    }
+  },
+  "smddbench": {
+    "focus": "评估 LLM 智能体完成真实小分子药物设计任务的能力。",
+    "scope": "502 个保证可解的多轮长程任务，涵盖药效团识别、相互作用位点、骨架跃迁、先导优化与片段组装；本页为 7 个 LLM 的成功率。",
+    "access": "",
+    "en": {
+      "focus": "Can LLMs Solve Real-World Small Molecule Drug Design Tasks?",
+      "scope": "In effort to standardize the evaluation of LLM agents on small molecule design, we introduce SMDD-Bench, a challenging, multi-turn, long-horizon agentic benchmark consisting of 502 guaranteed-solvable task instances spanning 5 task types: 2D Pharmacophore Identification, Interaction Point Discovery, Scaffold Hopping, Lead Optimization, and Fragment Assembly.",
+      "access": ""
+    }
+  },
+  "scilaws": {
+    "focus": "评估模型从真实数据和平行世界模拟器中发现科学定律的能力。",
+    "scope": "118 个定律发现问题整理自 381 篇论文，覆盖 6 个学科；分别评估数值拟合、科学有效性与隐藏定律恢复；本页为 14 个基座模型。",
+    "access": "",
+    "en": {
+      "focus": "Scientific law discovery from real data and parallel-world simulators",
+      "scope": "118 law-discovery problems curated from 381 papers (291 candidate laws, ~8.2M real measurements, six disciplines); SciLaws-Real scores numeric fit and rubric-based validity against published formulas, SciLaws-Parallel scores recovery of a hidden structural variant via a queryable simulator.",
+      "access": ""
+    }
+  },
+  "mattermech": {
+    "focus": "评估 LLM 对纳米材料合成机理假设的推理能力。",
+    "scope": "4800 道题覆盖 8 个纳米材料合成子领域，含选择题与文本填空；本页为 14 个 LLM 的得分。",
+    "access": "",
+    "en": {
+      "focus": "Language Inferential Benchmark on Physicochemical Hypothesis in Materials Synthesis",
+      "scope": "We introduce MatterMech, a benchmark for evaluating LLM-generated hypotheses across eight nanomaterial synthesis domains.",
+      "access": ""
+    }
+  },
+  "rws": {
+    "focus": "以日球层物理数据集评估 LLM 的科学推理能力。",
+    "scope": "面向太阳与日球层物理的推理题；本页为 5 个 LLM 的单次直接作答准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Heliophysics Dataset and Benchmark for Agentic Scientific Reasoning",
+      "scope": "We present Reasoning With a Star, a newly contributed heliophysics dataset applicable to reasoning; we also provide an initial benchmarking approach. NeurIPS 2025.",
+      "access": ""
+    }
+  },
+  "vials": {
+    "focus": "评估多模态模型解读生命科学实验图像的能力。",
+    "scope": "161 项源自生物技术实验流程的图像解读任务（印迹、细胞计数、流式、质粒图谱等）；本页为直接 VLM 与工具辅助智能体的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Visual Interpretation of Artifacts in the Life Sciences",
+      "scope": "We introduce VIALS, a visual question-answering benchmark with 161 such interpretation tasks, spanning the types of artifacts examined throughout experimental workflows in the biotech industry (rather than polished figures from publications and textbooks).",
+      "access": ""
+    }
+  },
+  "physalign": {
+    "focus": "评估多模态模型能否把物理图示中识别的信息对应到正确的物理角色。",
+    "scope": "考察识别、证据角色落地与原题求解；本页为 10 个多模态模型的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Evidence-Grounded Role Alignment in Multimodal Physics Reasoning",
+      "scope": "To systematically study this challenge, we introduce PhysAlign, a benchmark designed to assess whether multimodal models correctly associate information recognized from physics diagrams with its intended physical role.",
+      "access": ""
+    }
+  },
+  "mollangbench": {
+    "focus": "评估语言模型与多模态模型对分子结构的识别能力。",
+    "scope": "以 SMILES 或分子图像为输入，考察邻接关系、官能团、环与立体化学等识别与定位任务；本页为 17 个模型配置的平均准确率。",
+    "access": "",
+    "en": {
+      "focus": "Language-prompted molecular structure recognition, editing and generation",
+      "scope": "Benchmark of fundamental molecule-handling skills (e.g. neighbour/ring/bond recognition, structure editing, generation from descriptions) for LLMs and multimodal models, with text and image molecule inputs. ICLR 2026.",
+      "access": ""
+    }
+  },
+  "dreamfolding": {
+    "focus": "评估编码智能体在不借助神经网络的情况下自主预测蛋白质结构的能力。",
+    "scope": "智能体在固定时间预算内预测全原子结构，分闭卷与可查数据库的开卷两种设置；本页为 12 个前沿编码智能体的 GDT_TS 等指标。",
+    "access": "",
+    "en": {
+      "focus": "Can Coding Agents Fold Proteins on Their Own?",
+      "scope": "We introduce Dream-Folding-Bench, a benchmark that asks coding agents to predict all-atom structures under fixed time budgets without using auxiliary neural networks.",
+      "access": ""
+    }
+  },
+  "physdesign": {
+    "focus": "评估 AI 智能体完成真实物理工程设计任务的能力。",
+    "scope": "26 项端到端物理工程任务，含 16 项开放式设计与 10 项已发表器件复现；本页为 11 个模型 / 智能体配置的平均归一化得分。",
+    "access": "",
+    "en": {
+      "focus": "Can AI Agents Perform Real-World Physics Engineering Design?",
+      "scope": "We introduce PhysDesignBench, a benchmark of 26 end-to-end physics-based engineering tasks, comprising 16 open-ended Design tasks and 10 Reimplementation tasks based on published devices.",
+      "access": ""
+    }
+  },
+  "feabench": {
+    "focus": "评估 LLM 用有限元软件（COMSOL）求解物理与工程问题的能力。",
+    "scope": "模型需生成可执行的 COMSOL 建模代码，按代码可执行性与物理建模正确性评分；本页为 6 个 LLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Language Models on Multiphysics Reasoning Ability",
+      "scope": "We present FEABench, a benchmark to evaluate the ability of large language models (LLMs) and LLM agents to simulate and solve physics, mathematics and engineering problems using finite element analysis (FEA). NeurIPS 2024.",
+      "access": ""
+    }
   }
 };
