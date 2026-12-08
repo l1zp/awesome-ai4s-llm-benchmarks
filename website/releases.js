@@ -14,7 +14,7 @@ const MODEL_RELEASES = [
   ['2026-10-12','https://research.meta.ai/blog/muse-wonder','muse wonder','muse wonder full'],
   ['2026-10-07','https://www.anthropic.com/news/models','claude haiku 5.5'],
   ['2026-09-29','https://openai.com/index/introducing-gpt-6-sol-and-luna/','gpt 6.1 sol','gpt 6 1 sol'],
-  ['2026-09-28','https://www.anthropic.com/news/models','claude sonnet 5.5'],
+  ['2026-09-28','https://www.anthropic.com/news/models','claude sonnet 5.5','claude sonnet 5 5'],
   ['2026-09-22','https://www.anthropic.com/claude-opus-5-5','claude opus 5.5','claude opus 5 5'],
   ['2026-09-22','https://openai.com/index/introducing-gpt-6-sol-and-luna/','gpt 6 sol','gpt 6 luna'],
   ['2026-09-21','https://x.ai/news/grok-4-7','grok 4.7','grok 4 7'],
@@ -27,6 +27,7 @@ const MODEL_RELEASES = [
   ['2026-07-31','https://www.minimax.io/blog/minimax-h3','minimax h3'],
   ['2026-07-24','https://www.anthropic.com/news/models','claude opus 5'],
   ['2026-07-16','https://www.kimi.com/en/help/agent/agent-overview','kimi k3'],
+  ['2026-06-30','https://www.anthropic.com/news/claude-sonnet-5','claude sonnet 5'],
   ['2026-06-26','https://openai.com/index/previewing-gpt-5-6-sol/','gpt 5.6 sol','gpt 5 6 sol'],
   ['2026-06-23','https://seed.bytedance.com/en/blog/seed2-1-officially-released-advancing-ai-productivity','seed2.1 pro','seed 2.1 pro','doubao seed2.1 pro','doubao seed 2.1 pro'],
   ['2026-06-09','https://www.anthropic.com/news/models','claude fable 5','claude mythos 5'],
@@ -36,7 +37,11 @@ const MODEL_RELEASES = [
   ['2026-04-24','https://api-docs.deepseek.com/news/news260424/','deepseek v4 pro','deepseek v4 flash'],
   ['2026-04-23','https://openai.com/index/introducing-gpt-5-5/','gpt 5.5','gpt 5.5 pro'],
   ['2026-02-19','https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/','gemini 3.1 pro'],
+  ['2026-02-05','https://www.anthropic.com/news/claude-opus-4-6','claude opus 4.6','claude opus 4 6'],
   ['2025-12-02','https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release','mistral large 3'],
+  ['2025-10-15','https://www.anthropic.com/news/claude-haiku-4-5','claude haiku 4.5','claude haiku 4 5'],
+  ['2025-08-05','https://www.anthropic.com/news/claude-opus-4-1','claude opus 4.1','claude opus 4 1'],
+  ['2025-02-24','https://www.anthropic.com/news/claude-3-7-sonnet','claude 3.7 sonnet','claude 3 7 sonnet'],
 ];
 
 const normalizeModel = name => name.normalize('NFKC').toLowerCase().replace(/[-_‐‑–—]+/g,' ').replace(/\s+/g,' ').trim();
@@ -44,7 +49,7 @@ const RELEASE_PATTERNS = MODEL_RELEASES.flatMap(([date,url,...aliases]) => alias
   const words = alias.split('.').join('\\.');
   // Only match a complete model name. Keep variants and named snapshots
   // unknown unless they have their own entry above.
-  const re = new RegExp('(?:^|[^\\w.])' + words + '(?=$|[^\\w.])(?! (?:preview|exp|experimental|full|pro|flash|mini|nano|lite|vision|max|plus|highspeed|latest|\\d{3,})(?:$|[^\\w.]))','i');
+  const re = new RegExp('(?:^|[^\\w.])' + words + '(?=$|[^\\w.])(?! (?:preview|exp|experimental|full|pro|flash|mini|nano|lite|vision|max|plus|highspeed|latest|\\d+(?:\\.\\d+)*)(?:$|[^\\w.]))','i');
   return {re,date,url};
 }));
 function findModelRelease(name) {

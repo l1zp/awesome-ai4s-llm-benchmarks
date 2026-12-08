@@ -29,6 +29,28 @@ function modelProvider(label) {
   return matches.length === 1 ? matches[0][0] : null;
 }
 
+// Use source-specific identities for shorthand. Never infer the developer
+// from the harness or replace the display label with a canonical model name.
+const SOURCE_MODEL_IDENTITIES = {
+  // QFT-Bench Tables 3–4 list these labels alongside the Anthropic API names.
+  qftbench: {
+    'Opus-5.5':'Claude Opus 5.5',
+    'Sonnet-5.5':'Claude Sonnet 5.5',
+    'Opus-5':'Claude Opus 5',
+    'Opus-4.6':'Claude Opus 4.6',
+    'Sonnet-5':'Claude Sonnet 5',
+    'Haiku-4.5':'Claude Haiku 4.5',
+  },
+  // PhysDesignBench Table 3 explicitly marks these three models Anthropic.
+  physdesign: {
+    'Opus 5.5 (Claude Code)':'Claude Opus 5.5',
+    'Fable 5.1 (Claude Code)':'Claude Fable 5.1',
+    'Sonnet 5.5 (high) (Claude Code)':'Claude Sonnet 5.5',
+  },
+  sympybench: {'Anthropic Sonnet-3.7':'Claude 3.7 Sonnet'},
+  qcstark: {'Sonnet 5':'Claude Sonnet 5','Opus 4.1':'Claude Opus 4.1'},
+};
+
 function buildOverview(boards) {
   const models = new Map();
   const columns = boards.map(board => ({
@@ -39,11 +61,13 @@ function buildOverview(boards) {
     if (noteOnly) continue;
     for (const row of board.rows) {
       const name = row[0].normalize('NFKC').trim();
-      const provider = modelProvider(name);
+      const aliases = SOURCE_MODEL_IDENTITIES[board.id];
+      const identity = aliases && Object.hasOwn(aliases,name) ? aliases[name] : name;
+      const provider = modelProvider(identity);
       const cohort = board.groups?.find(g => g.key === row[4]);
       if (!provider || cohort?.ranked === false || /\boracle\b/i.test(name) || !Number.isFinite(row[1][board.metric])) continue;
       const key = provider + ':' + name.toLowerCase().replace(/\s+/g, ' ');
-      if (!models.has(key)) models.set(key, {name, provider, release: overviewReleases.findModelRelease(name), cells: new Map()});
+      if (!models.has(key)) models.set(key, {name, provider, release: overviewReleases.findModelRelease(identity), cells: new Map()});
       const cells = models.get(key).cells;
       if (!cells.has(board.id)) cells.set(board.id, []);
       cells.get(board.id).push({row, cohort});
@@ -127,7 +151,7 @@ function mountOverview(boards) {
     const modelQ = ui('model').value.trim().toLowerCase();
     const benchQ = ui('bench').value.trim().toLowerCase();
     const p = ui('provider').value;
-    const candidates = data.columns.filter(({board}) => inSubject(board,activeSubject)&&[board.name, board.category, translated(board,'category'), board.id].some(s => s.toLowerCase().includes(benchQ)));
+    const candidates = data.columns.filter(({board}) => inScoreSubject(board,activeSubject)&&[board.name, board.category, translated(board,'category'), board.id].some(s => s.toLowerCase().includes(benchQ)));
     let models = data.models.filter(m => (!p || p === m.provider) && [m.name,rowLabel(m.name)].some(n=>n.toLowerCase().includes(modelQ)));
     models=compactMatrix(candidates,models).models;
     const mode = ui('period').value || 'recent';

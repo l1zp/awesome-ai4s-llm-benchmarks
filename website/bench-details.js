@@ -689,5 +689,1235 @@ const BENCH_DETAILS = {
       "scope": "71 composite research challenges decomposed into 190 checkpoints, written from contributors' own unpublished research with machine-verifiable answers. The actively maintained v2 leaderboard uses 70 test challenges.",
       "access": "The authors provide a public data release and evaluation code. This page uses the v2 leaderboard, not the paper’s earlier dataset."
     }
+  },
+  "hlediamond": {
+    "focus": "考察跨学科专家级闭卷问答，分推理与知识两类题。",
+    "scope": "HLE 精炼出的 1,000 题（500 推理 + 500 知识），涵盖数学、自然科学与人文；本页为官方不使用工具的结果。",
+    "access": "",
+    "en": {
+      "focus": "Refined 1,000-question subset of Humanity's Last Exam (multi-subject)",
+      "scope": "500 reasoning and 500 knowledge questions, cleaned over a year with research-community input; official per-model results reported without tools and with web+code tools.",
+      "access": ""
+    }
+  },
+  "hipho": {
+    "focus": "用最新高中物理奥赛试卷评估（多模态）大模型，并对照人类奖牌线。",
+    "scope": "13 场 2024–2025 年国际与地区奥赛理论卷，按官方评分细则阅卷；本页为官方 PhyArena 榜 45 个模型/系统。",
+    "access": "",
+    "en": {
+      "focus": "How Far Are (M)LLMs from Humans in the Latest High School Physics Olympiad Benchmark?",
+      "scope": "13 high-school physics Olympiad exams from 2024–2025 (international and regional), graded with official marking schemes and mapped to human medal thresholds; 30 (M)LLMs evaluated.",
+      "access": ""
+    }
+  },
+  "mlebench": {
+    "focus": "评估机器学习智能体完成 Kaggle 式机器学习工程的能力，不是自然科学实验。",
+    "scope": "75 个取自 Kaggle 的竞赛，以获得奖牌的比例计分；本页为官方 README 主榜。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Machine Learning Agents on Machine Learning Engineering",
+      "scope": "75 ML-engineering competitions curated from Kaggle, with human baselines from the public Kaggle leaderboards; scored by medal rate.",
+      "access": ""
+    }
+  },
+  "ugphysics": {
+    "focus": "考察本科物理推理，中英双语。",
+    "scope": "5,520 道本科物理题，覆盖 13 个科目、7 种答案类型；本页为论文主表的 33 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Benchmark for Undergraduate Physics Reasoning with Large Language Models",
+      "scope": "UGPhysics includes 5,520 undergraduate-level physics problems in both English and Chinese, covering 13 subjects with seven different answer types and four distinct physics reasoning skills, all rigorously screened for data leakage. ICML 2025.",
+      "access": ""
+    }
+  },
+  "olympicarena": {
+    "focus": "考察多学科奥赛级认知推理，含纯文本与图文交错题。",
+    "scope": "11,163 道双语题，取自 62 项国际奥赛、7 个领域；本页分 LMM、LLM、图像描述 + LLM 三种设置。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Multi-discipline Cognitive Reasoning for Superintelligent AI",
+      "scope": "11,163 bilingual text-only and interleaved text-image problems from 62 international Olympiad competitions across seven fields. NeurIPS 2024.",
+      "access": ""
+    }
+  },
+  "phybench": {
+    "focus": "考察物理感知与推理，答案为符号表达式，按表达式树编辑距离给部分分。",
+    "scope": "500 道原创物理题，难度从高中到物理奥赛；本页为论文附录表的 19 个模型。",
+    "access": "",
+    "en": {
+      "focus": "Holistic Evaluation of Physical Perception and Reasoning in Large Language Models",
+      "scope": "We introduce PHYBench, a benchmark of 500 original physics problems ranging from high school to Physics Olympiad difficulty.",
+      "access": ""
+    }
+  },
+  "llmsrbench": {
+    "focus": "评估基于 LLM 的科学方程发现方法，避免靠记忆复现已知方程。",
+    "scope": "4 个科学领域的 239 道题，含变换后的已知方程与合成方程；本页为 4 种方法 × 3 个底座 LLM。",
+    "access": "",
+    "en": {
+      "focus": "A New Benchmark for Scientific Equation Discovery with Large Language Models",
+      "scope": "We introduce LLM-SRBench, a comprehensive benchmark with 239 challenging problems across four scientific domains specifically designed to evaluate LLM-based scientific equation discovery methods while preventing trivial memorization. ICML 2025.",
+      "access": ""
+    }
+  },
+  "newtonbench": {
+    "focus": "评估 LLM 智能体通过交互实验发现可推广科学定律的能力。",
+    "scope": "12 个物理领域的 324 项定律发现任务；本页对比纯实验交互与可调用代码两种智能体配置。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Generalizable Scientific Law Discovery in LLM Agents",
+      "scope": "We introduce NewtonBench, a benchmark comprising 324 scientific law discovery tasks across 12 physics domains. ICLR 2026.",
+      "access": ""
+    }
+  },
+  "charxiv": {
+    "focus": "考察多模态模型理解真实科研论文图表的能力，分描述题和推理题。",
+    "scope": "2,323 张取自 arXiv 论文的图表；本页为论文验证集主表的 24 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "Charting Gaps in Realistic Chart Understanding in Multimodal LLMs",
+      "scope": "We propose CharXiv, a comprehensive evaluation suite involving 2,323 natural, challenging, and diverse charts from arXiv papers.",
+      "access": ""
+    }
+  },
+  "emma": {
+    "focus": "考察数学、物理、化学和代码中必须结合图像才能完成的多模态推理。",
+    "scope": "全集 2,788 题，另有 400 题的 EMMA-mini；本页为论文主表，分直接作答、CoT 与推理模型。",
+    "access": "",
+    "en": {
+      "focus": "An Enhanced MultiModal ReAsoning Benchmark",
+      "scope": "We introduce EMMA (Enhanced MultiModal reAsoning), a benchmark targeting organic multimodal reasoning across mathematics, physics, chemistry, and coding.",
+      "access": ""
+    }
+  },
+  "seephys": {
+    "focus": "考察基于图像的物理推理，从初中到博士资格考试多个层级。",
+    "scope": "覆盖 7 个物理领域、21 类图表；本页按 8 个知识层级列出 9 个 LLM 与 19 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "Does Seeing Help Thinking? -- Benchmarking Vision-Based Physics Reasoning",
+      "scope": "The benchmark covers 7 fundamental domains spanning the physics discipline, incorporating 21 categories of highly heterogeneous diagrams.",
+      "access": ""
+    }
+  },
+  "biobasicsbench": {
+    "focus": "评估智能体解读原始湿实验数据、发现错误并判断证据是否足以支持结论的能力。",
+    "scope": "100 项日常湿实验任务，覆盖 5 个领域，按专家评分细则给部分分；本页为官方 xhigh 推理强度下的 7 个模型。",
+    "access": "",
+    "en": {
+      "focus": "AI agents interpreting raw wet-lab experimental data (OpenAI, with Ligo)",
+      "scope": "100 routine wet-lab tasks across five areas (protein methods, imaging and cytometry, quantification and assays, nucleic acid methods, molecular cloning) built from scientists' own gel, plate, microscopy and instrument data and graded with expert rubrics; seven OpenAI models reported at xhigh effort.",
+      "access": ""
+    }
+  },
+  "frontierexperiment": {
+    "focus": "评估前沿模型与智能体在实验设计、方案规划和数据分析全流程中的表现。",
+    "scope": "100 条实验记录、16 个场景，覆盖化学、生命科学、材料与物理；本页为官方榜在 56 条共同完成记录上的 18 个智能体。",
+    "access": "",
+    "en": {
+      "focus": "Frontier models and agents across the full experimental cycle (Deep Principle)",
+      "scope": "100 lab records in 16 scenarios across chemistry, life sciences, materials science and physics; each record tests experiment design, protocol planning and data analysis. Official leaderboard ranks 18 agents (Claude Code / Codex harnesses) plus direct-model comparisons.",
+      "access": ""
+    }
+  },
+  "chempaperbench": {
+    "focus": "评估 LLM、RAG 和多智能体系统基于化学文献的多步推理。",
+    "scope": "376 道专家核验题，来自 9 个化学子领域的真实论文，分 3 个复杂度等级。",
+    "access": "",
+    "en": {
+      "focus": "Literature-grounded multi-step chemistry reasoning (ITMO)",
+      "scope": "376 expert-validated questions from real publications across 9 chemistry sub-disciplines, annotated with text/image/table evidence and three complexity levels; evaluates LLMs, RAG and multi-agent systems.",
+      "access": ""
+    }
+  },
+  "tpbench": {
+    "focus": "考察理论物理推理，题目从本科到科研级。",
+    "scope": "57 道高能理论与宇宙学方向的原创题，分 5 个难度档；本页为论文表中的 10 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Theoretical Physics Benchmark (TPBench) -- a Dataset and Study of AI Reasoning Capabilities in Theoretical Physics",
+      "scope": "The first iteration of our benchmark consists of 57 problems of varying difficulty, from undergraduate to research level.",
+      "access": ""
+    }
+  },
+  "abenchphysics": {
+    "focus": "考察研究生与奥赛级物理推理，并用动态变体检验稳健性。",
+    "scope": "Phy_A 为 400 道静态题，Phy_B 为 100 道带自动变体引擎的动态题；本页为论文主表的 15 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Physical Reasoning in LLMs via High-Difficulty and Dynamic Physics Problems",
+      "scope": "ABench-Physics consists of two components: Phy_A, a static set of 400 graduate- or Olympiad-level problems; and Phy_B, a dynamic subset of 100 problems equipped with an automatic variation engine to test model robustness across changing conditions.",
+      "access": ""
+    }
+  },
+  "microvqa": {
+    "focus": "考察基于显微图像的科研推理：图像理解、假设生成和实验方案设计。",
+    "scope": "1,042 道由生物学专家编写的显微图像选择题；本页为论文主表的 19 个多模态模型。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Reasoning Benchmark for Microscopy-Based Scientific Research",
+      "scope": "We introduce MicroVQA, a visual-question answering (VQA) benchmark designed to assess three reasoning capabilities vital in research workflows: expert image understanding, hypothesis generation, and experiment proposal. CVPR 2025.",
+      "access": ""
+    }
+  },
+  "physelite": {
+    "focus": "考察奥赛级物理推理，中英双语、含图示。",
+    "scope": "大规模奥赛级物理题，按力学、电磁学、近代物理、热学和光学分类，并评估解题过程；本页为论文主表的 18 个模型。",
+    "access": "",
+    "en": {
+      "focus": "How Far Are LLMs from Solving Olympiad-Level Physics Problems?",
+      "scope": "We present PhysElite, a large-scale bilingual multimodal benchmark for Olympiad-level physics reasoning.",
+      "access": ""
+    }
+  },
+  "frontierphysics": {
+    "focus": "评估智能体端到端完成真实物理科研任务的能力。",
+    "scope": "42 位物理学者依据自己的研究编写的 56 项任务，覆盖理论、计算与实验物理 9 个领域；本页为 26 种模型配置。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Agents for End-to-End Physics Research",
+      "scope": "We introduce FrontierPhysics, an end-to-end benchmark with 56 tasks made by 42 physicists based on their own research, covering nine domains across theoretical, computational, and experimental physics.",
+      "access": ""
+    }
+  },
+  "prlbench": {
+    "focus": "考察 LLM 在前沿理论与计算物理科研任务上的能力。",
+    "scope": "覆盖天体、凝聚态、高能、量子与统计物理 5 个方向的科研型任务；本页为论文评测的 6 个前沿模型。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Benchmark Evaluating LLMs' Capabilities in Frontier Physics Research",
+      "scope": "We present research-oriented evaluations in theoretical and computational physics, a natural testbed with comprehensive domain knowledge, complex reasoning, and verifiable end-to-end workflows without reliance on experiments.",
+      "access": ""
+    }
+  },
+  "scicueval": {
+    "focus": "考察 LLM 理解科学语境（表格、知识图谱、文本）并据此作答的能力。",
+    "scope": "10 个子数据集，覆盖材料、核数据、分子、蛋白、药理、生物文本等；本页为 14 个通用模型与 4 个科学领域模型。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Dataset for Evaluating Scientific Context Understanding in Large Language Models",
+      "scope": "We construct SciCUEval, a comprehensive benchmark dataset tailored to assess the scientific context understanding capability of LLMs.",
+      "access": ""
+    }
+  },
+  "atmoscibench": {
+    "focus": "考察大气科学推理与计算。",
+    "scope": "水文、大气动力学、大气物理、地球物理和物理海洋学 5 类题，含符号扰动；本页为 MCQ10 选择题集上的 26 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating the Recent Advance of Large Language Model for Atmospheric Science",
+      "scope": "We present AtmosSci-Bench, a novel benchmark designed to systematically assess LLM performance across five core categories of atmospheric science problems: hydrology, atmospheric dynamics, atmospheric physics, geophysics, and physical oceanography.",
+      "access": ""
+    }
+  },
+  "matvqa": {
+    "focus": "考察材料科学中结合图像的结构–性能推理。",
+    "scope": "1,325 道题，分因果、比较、定量和假设变化 4 类任务；本页为论文表中的 17 个视觉语言模型。",
+    "access": "",
+    "en": {
+      "focus": "MatVQA for Challenging Visual-Scientific Reasoning in Materials Science",
+      "scope": "We introduce MatVQA, a scalable benchmark specifically designed to address this gap. Size: 1325 questions.",
+      "access": ""
+    }
+  },
+  "scida": {
+    "focus": "考察奥赛级科学数值计算，用随机初始化参数避免记忆固定答案。",
+    "scope": "1,000 多道多学科数值计算题，分固定参数与随机参数两种设置；本页为论文表中的 14 个模型端点。",
+    "access": "",
+    "en": {
+      "focus": "Scientific Dynamic Assessor of LLMs",
+      "scope": "We propose SciDA, a multidisciplinary benchmark that consists exclusively of over 1k Olympic-level numerical computation problems, allowing randomized numerical initializations for each inference round to avoid reliance on fixed numerical patterns.",
+      "access": ""
+    }
+  },
+  "physgym": {
+    "focus": "评估 LLM 在交互式物理环境中通过实验发现规律的能力，并控制先验信息多少。",
+    "scope": "交互式物理模拟环境，按 L1–L4 四档先验信息评测；本页为论文表中的 6 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking LLMs in Interactive Physics Discovery with Controlled Priors",
+      "scope": "We introduce PhysGym, a novel benchmark suite and simulation platform for rigorously assessing LLM-based scientific reasoning in interactive physics environments. PhysGym's primary contribution lies in its sophisticated control over the level of prior knowledge provided to the agent.",
+      "access": ""
+    }
+  },
+  "gravitybench": {
+    "focus": "评估智能体在双星引力模拟环境中规划观测、推断物理量的科学发现能力。",
+    "scope": "基于双星系统模拟的引力物理任务，分 100 次观测预算与完整观测表两种设置；本页为论文表中的 5 个模型。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark on Gravitational Physics Discovery for Agents",
+      "scope": "We present Gravity-Bench-v1, an environment-based benchmark that challenges AI agents on tasks that parallel this historical development. ICML 2025.",
+      "access": ""
+    }
+  },
+  "chemeval": {
+    "focus": "从基础知识到科学推演，多层级评估 LLM 的化学能力。",
+    "scope": "4 个递进层级、12 个能力维度、42 类化学任务；本页为 0-shot 主表中 12 个模型的各层级准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Multi-Level Chemical Evaluation for Large Language Models",
+      "scope": "Four progressive levels and 12 dimensions over 42 chemistry tasks built from open data and expert-written items; 12 mainstream LLMs evaluated zero- and few-shot.",
+      "access": ""
+    }
+  },
+  "fgbench": {
+    "focus": "考察 LLM 在官能团层面理解分子结构与性质关系的能力。",
+    "scope": "覆盖单官能团、多官能团相互作用和分子比较 3 类任务，含布尔题与数值题；本页为论文主表的 9 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "A Dataset and Benchmark for Molecular Property Reasoning at Functional Group-Level in Large Language Models",
+      "scope": "We introduce FGBench, a dataset comprising 625K molecular property reasoning problems with functional group information. NeurIPS 2025.",
+      "access": ""
+    }
+  },
+  "molerr2fix": {
+    "focus": "考察 LLM 发现并修正分子描述中化学错误的可靠性。",
+    "scope": "分子描述纠错四步任务：检测、定位、解释、修正；本页为论文主表的零样本与 5-shot 结果。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking LLM Trustworthiness in Chemistry via Modular Error Detection, Localization, Explanation, and Revision",
+      "scope": "We present the MolErr2Fix benchmark, designed to assess LLMs on error detection and correction in molecular descriptions.",
+      "access": ""
+    }
+  },
+  "physreason": {
+    "focus": "考察基于物理定理的多步推理，同时评估答案与解题步骤。",
+    "scope": "1,200 道物理题，分知识题与易、中、难推理题，含图像；本页为论文主表的 15 个模型。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Benchmark towards Physics-Based Reasoning",
+      "scope": "We present PhysReason, a 1,200-problem benchmark comprising knowledge-based (25%) and reasoning-based (75%) problems, where the latter are divided into three difficulty levels (easy, medium, hard).",
+      "access": ""
+    }
+  },
+  "physunibench": {
+    "focus": "考察本科物理的多模态理解与解题能力。",
+    "scope": "3,304 道来自大学课程的物理题，含选择题与开放题，覆盖 8 个分支；本页为论文主表的 10 个模型。",
+    "access": "",
+    "en": {
+      "focus": "A Multi-Modal Physics Reasoning Benchmark at Undergraduate Level",
+      "scope": "We present PhysUniBench, a large-scale multimodal benchmark designed to evaluate and improve the reasoning capabilities of multimodal large language models (MLLMs) specifically on undergraduate-level physics problems.",
+      "access": ""
+    }
+  },
+  "qftbench": {
+    "focus": "考察 LLM 在研究生水平量子场论问题上的推理与计算能力。",
+    "scope": "覆盖 8 个量子场论主题，按最终答案与符号验证评分；本页为论文主表的 39 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Part I, Quantum Field Theory",
+      "scope": "As a first step toward pushing LLMs in high-energy theoretical physics, we introduce QFT-Bench, a benchmark of 75 graduate- to research-level problems requiring extensive reasoning and derivation across core Quantum Field Theory (QFT) subareas.",
+      "access": ""
+    }
+  },
+  "tomgbench": {
+    "focus": "评估 LLM 按文本要求进行开放域分子生成（编辑、优化、定制）的能力。",
+    "scope": "分子编辑、分子优化与定制分子生成 3 类任务；本页为论文附录的官方排行榜 31 个模型。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating LLMs in Open-domain Natural Language-Driven Molecule Generation",
+      "scope": "We propose Speak-to-Structure (S²-Bench), the first benchmark to evaluate LLMs in open-domain natural language-driven molecule generation. KDD 2026.",
+      "access": ""
+    }
+  },
+  "astrommbench": {
+    "focus": "考察多模态模型对天体物理图像与问题的理解能力。",
+    "scope": "621 道题，覆盖 6 个天体物理子领域；本页为论文表中的 3 个闭源与 22 个开源模型。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Evaluating Multimodal Large Language Models Capabilities in Astronomy",
+      "scope": "AstroMMBench comprises 621 multiple-choice questions across six astrophysical subfields, curated and reviewed by 15 domain experts for quality and relevance.",
+      "access": ""
+    }
+  },
+  "ainsteinbench": {
+    "focus": "评估编程智能体在真实科学计算代码仓库中解决问题的能力。",
+    "scope": "任务取自数值相对论、量子信息、分子动力学、量子化学和化学信息学 5 个领域的科学仓库；本页为 11 个模型的解决率。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Coding Agents on Scientific Repositories",
+      "scope": "We introduce AInsteinBench, a large-scale benchmark for evaluating whether large language model (LLM) agents can operate as scientific computing development agents within real research software ecosystems.",
+      "access": ""
+    }
+  },
+  "moleculeqa": {
+    "focus": "考察语言模型对分子事实（结构、来源、性质、应用）的掌握程度。",
+    "scope": "基于权威分子描述构建的选择题集；本页为论文主表的微调模型与 10-shot LLM。",
+    "access": "",
+    "en": {
+      "focus": "A Dataset to Evaluate Factual Accuracy in Molecular Comprehension",
+      "scope": "We present MoleculeQA, a novel question answering (QA) dataset which possesses 62K QA pairs over 23K molecules.",
+      "access": ""
+    }
+  },
+  "earthverse": {
+    "focus": "评估科研智能体在动态地球系统与自然灾害任务中的端到端科研能力。",
+    "scope": "面向地球系统与自然灾害的智能体任务，同时评估答案、过程与单位；本页为论文排行榜表中的 25 种模型与控制框架组合。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Scientific Agents Across Dynamic Earth Systems and Natural Hazards",
+      "scope": "We introduce EarthVerse, a benchmark that evaluates scientific agents through package-scoped investigations.",
+      "access": ""
+    }
+  },
+  "scivideobench": {
+    "focus": "考察大型多模态模型对科学实验视频的深度推理能力。",
+    "scope": "1,000 道基于科研实验视频的选择题，覆盖概念、假设、定量三类推理和生物、化学、医学、物理 4 个学科；本页为论文主表结果。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Scientific Video Reasoning in Large Multimodal Models",
+      "scope": "We introduce SciVideoBench, a rigorous benchmark specifically designed to assess advanced video reasoning in scientific contexts.",
+      "access": ""
+    }
+  },
+  "atlas": {
+    "focus": "以高难度、跨学科的原创题目评估前沿模型的科学推理能力。",
+    "scope": "约 800 道由领域专家原创的高难度科学题，覆盖数学、物理、化学、生物、计算机、地球科学与材料科学 7 个领域；本页为测试集与验证集的 10 个模型。",
+    "access": "",
+    "en": {
+      "focus": "A High-Difficulty, Multidisciplinary Benchmark for Frontier Scientific Reasoning",
+      "scope": "We introduce ATLAS (AGI-Oriented Testbed for Logical Application in Science), a large-scale, high-difficulty, and cross-disciplinary evaluation suite composed of approximately 800 original problems.",
+      "access": ""
+    }
+  },
+  "multiphysics": {
+    "focus": "考察多模态模型解答中文多学科物理题的能力。",
+    "scope": "1,412 道带图的中文物理选择题，覆盖 11 个物理子学科；本页为 20 个 MLLM 在有图与无图输入下的总体准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Benchmark for Multimodal LLMs Reasoning on Chinese Multi-Subject Physics Problems",
+      "scope": "Therefore, we introduce \\textbf {Multi-Physics} for Chinese physics reasoning, a comprehensive benchmark that includes 5 difficulty levels, featuring 1,412 image-associated, multiple-choice questions spanning 11 high-school physics subjects.",
+      "access": ""
+    }
+  },
+  "rxnbench": {
+    "focus": "考察多模态模型从化学文献中理解反应图式与反应信息的能力。",
+    "scope": "包含单图问答 SF-QA 与全文档问答 FD-QA；本页为 SF-QA 中英双语版本中 41 个 MLLM 的完整结果。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Benchmark for Evaluating Large Language Models on Chemical Reaction Understanding from Scientific Literature",
+      "scope": "RxnBench comprises two tasks: Single-Figure QA (SF-QA), which tests fine-grained visual perception and mechanistic reasoning using 1,525 questions derived from 305 curated reaction schemes, and Full-Document QA (FD-QA), which challenges models to synthesize information from 108 articles, requiring cross-modal integration of text, schemes, and tables.",
+      "access": ""
+    }
+  },
+  "matcha": {
+    "focus": "考察多模态模型理解材料表征图像的能力。",
+    "scope": "1,500 道材料表征图像问答，覆盖工艺关联、形貌、结构与性能分析等 21 类任务；本页为论文主表的 15 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "Can Multimodal LLMs See Materials Clearly? A Multimodal Benchmark on Materials Characterization",
+      "scope": "We present MatCha, the first benchmark for materials characterization image understanding, comprising 1,500 questions that demand expert-level domain expertise.",
+      "access": ""
+    }
+  },
+  "sciver": {
+    "focus": "考察多模态基础模型依据科学论文中的图表与文字核验科学论断的能力。",
+    "scope": "3,000 个专家标注的论断核验样例，分直接、并行、顺序、分析 4 类推理；本页为论文主表的 21 个模型。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Foundation Models for Multimodal Scientific Claim Verification",
+      "scope": "We introduce SciVer, the first benchmark specifically designed to evaluate the ability of foundation models to verify claims within a multimodal scientific context.",
+      "access": ""
+    }
+  },
+  "mac": {
+    "focus": "以持续更新的期刊封面考察多模态模型的科学理解能力。",
+    "scope": "基于 Nature、Science、Cell 等顶级期刊的封面构造图文互选任务；本页为 MAC-2025 理解任务中 8 个 MLLM 的准确率与校准误差。",
+    "access": "",
+    "en": {
+      "focus": "A Live Benchmark for Multimodal Large Language Models in Scientific Understanding",
+      "scope": "We introduce the Multimodal Academic Cover benchmark (MAC), a live benchmark that could continuously evolve with scientific advancement and model progress. Size: 25,000 image.",
+      "access": ""
+    }
+  },
+  "matqna": {
+    "focus": "考察多模态模型对材料表征实验数据的分析与问答能力。",
+    "scope": "覆盖 XPS、XRD、SEM、TEM 等 10 种材料表征技术的问答数据集；本页为客观题上 5 个多模态模型的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark Dataset for Multi-modal Large Language Models in Materials Characterization and Analysis",
+      "scope": "We present MatQnA, the first multi-modal benchmark dataset specifically designed for material characterization techniques.",
+      "access": ""
+    }
+  },
+  "omniearthbench": {
+    "focus": "从地球六大圈层及跨圈层交互全面评估多模态模型的地球科学理解。",
+    "scope": "覆盖大气圈、岩石圈、海洋圈、冰冻圈、生物圈、人类活动圈与跨圈层的多模态问答；本页为选择题与开放题 VQA 结果。",
+    "access": "",
+    "en": {
+      "focus": "Towards Holistic Evaluation of Earth's Six Spheres and Cross-Spheres Interactions with Multimodal Observational Earth Data",
+      "scope": "Therefore, we introduce OmniEarth-Bench, the first multimodal benchmark that systematically spans all six spheres: atmosphere, lithosphere, oceanosphere, cryosphere, biosphere, and human-activity sphere, and cross-spheres. Size: 16 tasks.",
+      "access": ""
+    }
+  },
+  "superchem": {
+    "focus": "以专家编写的高推理强度化学题考察模型的化学推理能力。",
+    "scope": "500 道专家编写的化学推理题，覆盖多个子领域，提供多模态与纯文本两种形式；本页为 SUPERChem-All 上 12 个模型配置的 pass@1 准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Reasoning Benchmark in Chemistry",
+      "scope": "We introduce SUPERChem, a benchmark of 500 expert-curated reasoning-intensive chemistry problems, covering diverse subfields and provided in both multimodal and text-only formats.",
+      "access": ""
+    }
+  },
+  "hydrosebench": {
+    "focus": "评估 LLM 在水科学与水利工程领域的知识与应用能力。",
+    "scope": "4,000 道选择题，分基础概念、工程应用、推理计算 3 类题型；本页为论文表中 16 个 LLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Hydro-Science and Engineering Knowledge of Large Language Models",
+      "scope": "We propose the Hydro-SE LLM evaluation benchmark (Hydro-SE Bench), which contains 4,000 multiple-choice questions.",
+      "access": ""
+    }
+  },
+  "feynmanbench": {
+    "focus": "考察多模态模型基于费曼图进行粒子物理推理的能力。",
+    "scope": "2,000 余个以费曼图为核心的任务，覆盖标准模型的电磁、弱和强相互作用；本页为 19 个模型的 5 个检查点通过率。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Multimodal LLMs on Diagrammatic Physics Reasoning",
+      "scope": "We introduce FeynmanBench, a benchmark of over 2,000 tasks centered on Feynman diagrams spanning the electromagnetic, weak, and strong interactions of the Standard Model.",
+      "access": ""
+    }
+  },
+  "toxreason": {
+    "focus": "基于不良结局通路（AOP）考察 LLM 的器官级化学毒性机理推理。",
+    "scope": "覆盖肾、心血管、肝等器官的毒性预测与机理推理；本页为论文主表中 11 个通用 LLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Mechanistic Chemical Toxicity Reasoning via Adverse Outcome Pathway",
+      "scope": "We introduce ToxReason, a benchmark grounded in the Adverse Outcome Pathway (AOP) that evaluates organ-level toxicity reasoning across multiple organs. ACL 2026.",
+      "access": ""
+    }
+  },
+  "reactbench": {
+    "focus": "考察多模态模型对化学反应图结构与拓扑关系的推理能力。",
+    "scope": "基于化学反应图的问答，分定位、抽取、追踪、推理 4 类任务；本页为论文主表的 24 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Topological Reasoning in MLLMs on Chemical Reaction Diagrams",
+      "scope": "We introduce ReactBench, a benchmark that reveals fundamental limitations in structural reasoning through chemical reaction diagrams. EMNLP 2026.",
+      "access": ""
+    }
+  },
+  "crystalxrdbench": {
+    "focus": "考察视觉语言模型从 XRD 衍射图谱中指标化最强峰晶面的能力。",
+    "scope": "来自 10 个公开晶体学数据库的 250 个样本，要求还原最强峰对应的全部 HKL 晶面指数；本页为 7 个 VLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Vision-Language Models for XRD Peak Indexing Across Diverse Crystalline Materials",
+      "scope": "We introduce CrystalXRD-Bench, a 250-sample benchmark built from 10 public crystallographic databases for a single task: recover the full set of HKLs contributing to the highest-intensity peak in an XRD pattern.",
+      "access": ""
+    }
+  },
+  "omnimatbench": {
+    "focus": "以人类校准的多模态推理题全面评估模型的材料科学能力。",
+    "scope": "覆盖 19 个材料科学子领域，包含问答题与计算题；本页为论文总表中 13 个 MLLM 的总分。",
+    "access": "",
+    "en": {
+      "focus": "A Human-Calibrated Multimodal Reasoning Benchmark Across 19 Materials Science Subfields",
+      "scope": "We present OmniMatBench, a human-calibrated multimodal reasoning benchmark for materials science.",
+      "access": ""
+    }
+  },
+  "nuclearqav2": {
+    "focus": "评估 LLM 在核科学领域的专业知识与推理能力。",
+    "scope": "约 1,240 道问答，分布尔题、数值题、文字题 3 类；本页为论文表中 9 个 LLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Structured Benchmark for Evaluating Domain-Science Competence in Large Language Models",
+      "scope": "The benchmark comprises approximately 1,240 question-answer pairs spanning three categories: boolean, numeric, and verbal.",
+      "access": ""
+    }
+  },
+  "physfieldbench": {
+    "focus": "考察多模态模型理解物理场图像并进行机制、控制与结果推断的能力。",
+    "scope": "24 个任务、1,160 个样例，覆盖受控方程场、模拟物理场与观测物理场；本页为论文主表中 12 个 MLLM 的机会归一化分数。",
+    "access": "",
+    "en": {
+      "focus": "Can Multimodal Models Understand Physical Fields?",
+      "scope": "We introduce PhysFieldBench, a benchmark comprising 24 tasks and 1,160 evaluation examples across controlled equation fields, simulated physical fields, and observed physical fields.",
+      "access": ""
+    }
+  },
+  "chemexplain": {
+    "focus": "以来自论文的选择题考察多模态模型的化学解释性推理能力。",
+    "scope": "1,180 道选择题，取自 383 篇同行评审论文，涉及机理、设计、条件推理；本页为论文主表的 12 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Benchmark for Explanatory Chemical Reasoning",
+      "scope": "We introduce ChemExplain, a benchmark of 1,180 multiple-choice chemistry questions drawn from 383 peer-reviewed papers.",
+      "access": ""
+    }
+  },
+  "scivqr": {
+    "focus": "在多学科科学场景中考察多模态模型的高阶视觉推理能力。",
+    "scope": "覆盖数学、物理、化学、地理、天文、生物 6 个学科 54 个子领域；本页为 CoT 设置下 15 个 MLLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Multidisciplinary Multimodal Benchmark for Advanced Scientific Reasoning Evaluation",
+      "scope": "We introduce SciVQR, a multimodal benchmark covering 54 subfields in mathematics, physics, chemistry, geography, astronomy, and biology.",
+      "access": ""
+    }
+  },
+  "physicsarena": {
+    "focus": "从变量识别、物理过程建模与解题推导三个维度评估多模态模型的物理推理。",
+    "scope": "多模态物理推理基准；本页为解题推导任务上 14 个 MLLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "The First Multimodal Physics Reasoning Benchmark Exploring Variable, Process, and Solution Dimensions",
+      "scope": "We introduce PhysicsArena, the first multimodal physics reasoning benchmark designed to holistically evaluate MLLMs across three critical dimensions: variable identification, physical process formulation, and solution derivation.",
+      "access": ""
+    }
+  },
+  "prismphysics": {
+    "focus": "以因果 DAG 对物理推理做过程级评测，同时考察步骤与最终答案。",
+    "scope": "复杂物理题的过程级评测框架，分易、中、难三档；本页为主表中文本 LLM 与多模态模型的步骤级与最终答案准确率。",
+    "access": "",
+    "en": {
+      "focus": "Causal DAG-Based Process Evaluation for Physics Reasoning",
+      "scope": "We introduce PRISM-Physics, a process-level evaluation framework and benchmark for complex physics reasoning problems.",
+      "access": ""
+    }
+  },
+  "insitubench": {
+    "focus": "考察多模态模型对原位科学过程观测的理解与推理。",
+    "scope": "基于原始观测的过程型科学理解任务，含多帧图像与视频两类输入；本页为主表 13 个 MLLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking MLLMs for In-Situ Scientific Process Understanding",
+      "scope": "We introduce InSitu-Bench, a dedicated benchmark for in-situ scientific process reasoning.",
+      "access": ""
+    }
+  },
+  "liveproteinbench": {
+    "focus": "以无污染的多模态任务评估 LLM 的蛋白质性质与功能预测能力。",
+    "scope": "12 项蛋白质任务，覆盖功能注释、结构定位与理化性质，数据取自主流模型知识截止之后；本页为 17 个模型的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Contamination-Free Benchmark for Assessing Models' Specialized Capabilities in Protein Science",
+      "scope": "To resolve these issues, we introduce LiveProteinBench, a contamination-free, multimodal benchmark of 12 tasks for evaluating LLM performance on protein property and function prediction.",
+      "access": ""
+    }
+  },
+  "discoverphysics": {
+    "focus": "考察 LLM 智能体在反事实模拟世界中发现运动定律的能力。",
+    "scope": "交互式基准：模拟世界的物理规律刻意偏离现实，智能体需通过实验发现规律；本页为 11 个 LLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking LLMs for Out-of-the-Box Scientific Thinking",
+      "scope": "We introduce DiscoverPhysics, an interactive benchmark that asks a LLM agent to discover the laws of motion of a simulated world whose physics deliberately deviates from our own.",
+      "access": ""
+    }
+  },
+  "astromlab1": {
+    "focus": "首个天文学专用基准，评估闭源与开源 LLM 的天文知识。",
+    "scope": "天文选择题基准；本页为论文表 1 与表 2 中闭源与开源权重模型的平均准确率。",
+    "access": "",
+    "en": {
+      "focus": "Astronomy knowledge QA for proprietary and open-weight LLMs",
+      "scope": "We present a comprehensive evaluation of proprietary and open-weights large language models using the first astronomy-specific benchmarking dataset.",
+      "access": ""
+    }
+  },
+  "weatherqa": {
+    "focus": "考察多模态模型综合多种气象要素推理并预测强对流天气的能力。",
+    "scope": "首个面向强对流天气推理的多模态数据集；本页为受影响区域选择题上 6 个多模态模型的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Can Multimodal Language Models Reason about Severe Weather?",
+      "scope": "We introduce WeatherQA, the first multimodal dataset designed for machines to reason about complex combinations of weather parameters (a.k.a., ingredients) and predict severe weather in real-world scenarios.",
+      "access": ""
+    }
+  },
+  "chemcost": {
+    "focus": "考察工具增强的 LLM 智能体估算化学反应采购成本的能力。",
+    "scope": "给定反应信息，智能体需检索并汇总各组分价格得出单位产物成本；本页为主表 12 个智能体在干净与加噪输入下的结果。",
+    "access": "",
+    "en": {
+      "focus": "Can Agents Price a Reaction? Evaluating LLMs on Chemical Cost Reasoning",
+      "scope": "Large Language Models (LLMs) have become increasingly capable as tool-using agents, with benchmarks spanning diverse general agentic tasks.",
+      "access": ""
+    }
+  },
+  "specvqa": {
+    "focus": "考察多模态模型对科学谱图的信息提取与领域推理能力。",
+    "scope": "620 张来自同行评审文献的谱图、3,100 道问答，分描述性与推理两级、中英双语；本页为论文排行榜的 20 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Spectral Understanding and Visual Question Answering in Scientific Images",
+      "scope": "SpecVQA contains 620 figures and 3100 QA pairs curated from peer-reviewed literature, targeting both direct information extraction and domain-specific reasoning.",
+      "access": ""
+    }
+  },
+  "polyreal": {
+    "focus": "以真实科研实践为基础，评估多模态模型在高分子实验全流程中的能力。",
+    "scope": "覆盖基础知识应用、实验室安全、实验机理、原始数据分析与性能应用 5 个环节；本页为论文主表的 15 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Real-World Polymer Science Workflows",
+      "scope": "We introduce PolyReal, a novel multimodal benchmark grounded in real-world scientific practices to evaluate MLLMs on the full lifecycle of polymer experimentation.",
+      "access": ""
+    }
+  },
+  "cheminsight": {
+    "focus": "考察 LLM 在需要多步推理与结构化化学理解的任务上的表现。",
+    "scope": "化学多步推理基准，以 Scope 与 Depth 两类归一化得分衡量；本页为论文表中各模型与推理模式的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Benchmark for Evaluating and Diagnosing Chemistry Understanding and Reasoning in Large Language Models",
+      "scope": "We introduce ChemInsight, a benchmark designed to evaluate large language models (LLMs) on chemistry tasks that require multi-step reasoning and structured chemical understanding.",
+      "access": ""
+    }
+  },
+  "qiskithumaneval": {
+    "focus": "评估代码 LLM 用 Qiskit 量子 SDK 生成可运行量子程序的能力。",
+    "scope": "101 道人工整理的 Qiskit 编程题，以单元测试判定；本页为 6 个代码 LLM 的 pass@1，并列通用 HumanEval 作对照。",
+    "access": "",
+    "en": {
+      "focus": "An Evaluation Benchmark For Quantum Code Generative Models",
+      "scope": "We introduce and use the Qiskit HumanEval dataset, a hand-curated collection of tasks designed to benchmark the ability of Large Language Models (LLMs) to produce quantum code using Qiskit - a quantum SDK.",
+      "access": ""
+    }
+  },
+  "qiskitquantumkatas": {
+    "focus": "把微软 QuantumKatas 量子计算练习改编为 Qiskit 任务，评估 LLM 的量子编程能力。",
+    "scope": "350 道任务、26 个类别，覆盖基础量子门、Grover 等算法、纠错、密钥分发与量子博弈；本页为 16 个 LLM 的最佳配置与平均通过率。",
+    "access": "",
+    "en": {
+      "focus": "Adapting Microsoft's Quantum Computing exercises for LLM evaluation",
+      "scope": "The resulting benchmark comprises 350 tasks across 26 categories, spanning fundamental gates through advanced algorithms (Grover's, Simon's, Deutsch-Jozsa), error correction, key distribution, and quantum games.",
+      "access": ""
+    }
+  },
+  "cllmate": {
+    "focus": "以环境新闻与 ERA5 再分析数据对齐，评估多模态模型的天气与气候事件预测。",
+    "scope": "首个天气气候事件预测多模态数据集，基于 26,156 篇环境新闻；本页为 18 个 MLLM 在现象与后果分类上的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Benchmark for Weather and Climate Events Forecasting",
+      "scope": "We present CLLMate, the first multimodal dataset for WCEF, using 26,156 environmental news articles aligned with ERA5 reanalysis data.",
+      "access": ""
+    }
+  },
+  "terrabench": {
+    "focus": "考察 LLM 智能体在异构地球系统数据上调用科学工具进行有据推理的能力。",
+    "scope": "基于 TerraAgent 可执行框架，覆盖环境数据检索、地理空间处理、模拟与计算；本页为主表 17 个 LLM 的工具使用与数值答案得分。",
+    "access": "",
+    "en": {
+      "focus": "Can Agents Reason Over Heterogeneous Earth-System Data?",
+      "scope": "We introduce TerraBench, a benchmark for grounded Earth-science reasoning, built on TerraAgent, a ReAct-style executable framework that interleaves reasoning, tool calls, and observations to couple LLM planning with scientific tools for environmental retrieval, geospatial processing, simulation, and artifact-backed computation.",
+      "access": ""
+    }
+  },
+  "wximpactbench": {
+    "focus": "评估 LLM 理解灾害性天气社会影响的能力。",
+    "scope": "基于历史文献构建的灾害性天气影响多标签分类基准，覆盖 6 类社会影响；本页为 11 个 LLM 在零样本与单样本设置下的 F1。",
+    "access": "",
+    "en": {
+      "focus": "A Disruptive Weather Impact Understanding Benchmark for Evaluating Large Language Models",
+      "scope": "Then, we propose WXImpactBench, the first benchmark for evaluating the capacity of LLMs on disruptive weather impacts. ACL 2025.",
+      "access": ""
+    }
+  },
+  "arcticqa": {
+    "focus": "评估 LLM 在北极科学问答中正确回答与在证据缺失时恰当拒答的能力。",
+    "scope": "ArcticQA 含 194 道源自北极一手研究的题目，并设置答案缺失条件；本页为 8 个 LLM 的准确率与拒答指标。",
+    "access": "",
+    "en": {
+      "focus": "A Dataset and Benchmark for LLM Abstention in Arctic Science",
+      "scope": "We introduce ArcticQA, a dataset of 194 questions derived from primary Arctic research, with automated checks of answer support and distractor contradiction against source evidence.",
+      "access": ""
+    }
+  },
+  "molquest": {
+    "focus": "以真实化学实验数据评估 LLM 智能体在分子结构解析中的溯因推理。",
+    "scope": "智能体需多轮获取谱图等实验数据并推断分子结构；本页为主表 12 个 LLM 在智能体与基线设置下的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Agentic Evaluation of Abductive Reasoning in Chemical Structure Elucidation",
+      "scope": "We introduce MolQuest, a novel agent-based evaluation framework for molecular structure elucidation built upon authentic chemical experimental data.",
+      "access": ""
+    }
+  },
+  "scihorizongene": {
+    "focus": "评估 LLM 从基因知识到功能理解的生命科学推理能力。",
+    "scope": "整合 19 万余个人类基因知识、54 万余道题，覆盖细胞类型注释、功能解释与机制分析等场景；本页为主表 24 个通用与生物医学 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking LLM for Life Sciences Inference from Gene Knowledge to Functional Understanding",
+      "scope": "The benchmark integrates curated knowledge for over 190K human genes and comprises more than 540K questions covering diverse gene-to-function reasoning scenarios relevant to cell type annotation, functional interpretation, and mechanism-oriented analysis.",
+      "access": ""
+    }
+  },
+  "macromicro": {
+    "focus": "评估视觉语言模型在分子层面的微观空间智能。",
+    "scope": "16.3 万道问答、58.7 万张图像，来自约 4,000 个分子结构，含 9 类任务；本页为主表 10 个 VLM 的各任务得分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Microscopic Spatial Intelligence on Molecules via Vision-Language Models",
+      "scope": "This framework features over 163,000 question-answer pairs and 587,000 images derived from approximately 4,000 molecular structures, covering nine complementary tasks that evaluate abilities ranging from elementary spatial transformations to complex relational identifications.",
+      "access": ""
+    }
+  },
+  "climateviz": {
+    "focus": "以真实科学图表为证据，评估多模态模型的气候科学事实核查能力。",
+    "scope": "基于气候科学图表的事实核查基准；本页为 6 个 MLLM 在零样本与少样本、两种输入与两种输出格式下的准确率与 F1。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Statistical Reasoning and Fact Verification on Scientific Charts",
+      "scope": "ClimateViz contains 49,862 claims linked to 2,896 visualizations, each labeled as support, refute, or not enough information.",
+      "access": ""
+    }
+  },
+  "csmbench": {
+    "focus": "评估多模态模型跨原子、微观、介观、宏观四个尺度感知科学图像的能力。",
+    "scope": "跨尺度科学图像感知基准，含选择题与开放问答；本页为 10 个 MLLM 的选择题准确率与开放问答 LLM 评分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Cross-Scale Perception Ability of Large Multimodal Models in Material Science",
+      "scope": "We introduce CSMBench, a dataset comprising 1,041 high-quality figures curated from premier journals up to September 2025.",
+      "access": ""
+    }
+  },
+  "scipredict": {
+    "focus": "考察 LLM 能否预测物理、化学、生物实验的结果。",
+    "scope": "由领域专家整理的实验结果预测题；本页为 15 个 LLM 在无背景知识与提供背景知识两种设置下的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Can LLMs Predict the Outcomes of Scientific Experiments in Natural Sciences?",
+      "scope": "We introduce SciPredict, a benchmark comprising 405 tasks derived from recent empirical studies in 33 specialized sub-fields of physics, biology, and chemistry.",
+      "access": ""
+    }
+  },
+  "spur": {
+    "focus": "评估多模态模型对科学实验图像的感知、理解与推理。",
+    "scope": "SPUR 覆盖面板级感知、跨面板理解与专家级推理三个阶段共 7 项任务；本页为主表 20 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "The SPUR Benchmark for Perception, Understanding, and Reasoning",
+      "scope": "We introduce SPUR, a comprehensive benchmark for scientific experimental image perception, understanding, and reasoning, comprising 4,264 question-answering (QA) pairs derived from 1,084 expert-curated images. ACL 2026.",
+      "access": ""
+    }
+  },
+  "fembench": {
+    "focus": "以结构化有限元编程任务评估 LLM 的计算力学科学推理与代码生成能力。",
+    "scope": "33 个有限元方法编程任务，覆盖一维、二维单元与刚度、载荷、求解等环节；本页为 10 个 LLM 的通过任务数与联合测试成功率。",
+    "access": "",
+    "en": {
+      "focus": "A Structured Scientific Reasoning Benchmark for Evaluating Code-Generating LLMs",
+      "scope": "We introduce FEM-Bench, a computational mechanics benchmark designed to evaluate the ability of LLMs to generate correct finite element method (FEM) and related code. Size: 33 tasks.",
+      "access": ""
+    }
+  },
+  "simulcost": {
+    "focus": "在成本约束下评估 LLM 智能体为物理仿真选择参数的能力。",
+    "scope": "覆盖流体、传热、固体力学、等离子体等 11 个求解器，兼顾精度与计算成本；本页为 5 个 LLM 在单轮与多轮模式下的成功率与效率。",
+    "access": "",
+    "en": {
+      "focus": "A Cost-Aware Benchmark and Toolkit for Automating Physics Simulations with LLMs",
+      "scope": "We introduce SimulCost, the first benchmark targeting cost-sensitive parameter tuning in physics simulations.",
+      "access": ""
+    }
+  },
+  "biophysbridge": {
+    "focus": "评估 LLM 在生物与物理交叉问题上依据证据进行推理的能力。",
+    "scope": "生物物理跨学科推理基准，要求给出答案与支撑证据 ID；本页为论文初步评测中 7 个 LLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Interdisciplinary Scientific Reasoning in Physics-Grounded Biological Research",
+      "scope": "We introduce BioPhys-Bridge, a novel benchmark dataset for evidence-grounded scientific reasoning over biophysical literature.",
+      "access": ""
+    }
+  },
+  "qcbench": {
+    "focus": "评估 LLM 解答定量化学计算题的能力。",
+    "scope": "覆盖 7 个化学子领域的定量计算题；本页为完整基准上 24 个 LLM 的精确匹配与近似匹配准确率。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Large Language Models on Domain-Specific Quantitative Chemistry",
+      "scope": "We propose QCBench, a Quantitative Chemistry oriented benchmark comprising 350 computational chemistry problems across 7 chemistry subfields, which contains analytical chemistry, bio/organic chemistry, general chemistry, inorganic chemistry, physical chemistry, polymer chemistry and quantum chemistry.",
+      "access": ""
+    }
+  },
+  "qcaleval": {
+    "focus": "评估视觉语言模型理解量子计算校准实验图的能力。",
+    "scope": "首个面向量子校准图的 VLM 基准，含描述、结论、意义、拟合可靠性、参数提取与诊断 6 类问题；本页为 17 个 VLM 的零样本得分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Vision-Language Models for Quantum Calibration Plot Understanding",
+      "scope": "We introduce QCalEval, the first VLM benchmark for quantum calibration plots: 243 samples across 87 scenario types from 22 experiment families, spanning superconducting qubits and neutral atoms, evaluated on six question types in both zero-shot and in-context learning settings.",
+      "access": ""
+    }
+  },
+  "frontiermat": {
+    "focus": "以前沿材料科学问题评估 LLM 的机制推理能力。",
+    "scope": "按控制机制尺度与功能领域组织的材料科学难题；本页为主表 5 个前沿 LLM 的得分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Language Models at the Frontier of Materials R&D",
+      "scope": "We introduce FrontierMat, a benchmark of 330 problems drawn from frontier academic and industrial research in fields including aerospace, semiconductors, embodied intelligence and nuclear fusion.",
+      "access": ""
+    }
+  },
+  "biovqa": {
+    "focus": "以分类学、形态、空间与个体推理评估视觉语言模型的生物多样性理解。",
+    "scope": "Bio-VQA 含 4 类挑战；本页为 C1 分类学挑战汇总榜上 18 个 VLM 的结果（10 万张图像、89 万道题）。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Taxonomic, Morphological, Spatial and Individual Reasoning",
+      "scope": "Bio-VQA contains 1.86M questions over 217K images from 11 public datasets, and extends right-or-wrong scoring to graded scoring, so a near-miss counts for more than a distant one.",
+      "access": ""
+    }
+  },
+  "omniphys": {
+    "focus": "以统一的多模态基准评估模型的物理理解与解题能力，同时考察答案与过程。",
+    "scope": "覆盖声学、光学、力学、热学、电学 5 个领域，含客观题与开放题；本页为主表 26 个 MLLM 的答案准确率、过程分与严格掌握率。",
+    "access": "",
+    "en": {
+      "focus": "A Unified Multimodal Benchmark for Physics Understanding and Generation from Chinese Educational Corpora",
+      "scope": "OmniPhys consists of 15,246 questions and 19,850 images, accompanied by detailed annotations that support fine-grained analysis of reasoning processes and knowledge usage. EMNLP 2026.",
+      "access": ""
+    }
+  },
+  "genomeqa": {
+    "focus": "评估通用 LLM 直接理解原始 DNA 序列的能力。",
+    "scope": "6 项基因组任务（增强子与启动子、剪接位点、物种分类、组蛋白修饰、TFBS、TF 基序），分二选一与多选题型；本页为 6 个通用 LLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking General Large Language Models for Genome Sequence Understanding",
+      "scope": "GenomeQA comprises 5,200 samples drawn from multiple biological databases, with sequence lengths ranging from 6 to 1,000 base pairs (bp), spanning six task families: Enhancer and Promoter Identification, Splice Site Identification, Taxonomic Classification, Histone Mark Prediction, Transcription Factor Binding Site Prediction, and TF Motif Prediction.",
+      "access": ""
+    }
+  },
+  "phagebench": {
+    "focus": "评估 LLM 能否理解原始噬菌体基因组序列。",
+    "scope": "5 项噬菌体基因组任务：识别、污染、完整性、生活方式与宿主预测；本页为 8 个 LLM 的零样本 CoT 准确率。",
+    "access": "",
+    "en": {
+      "focus": "Can LLMs Understand Raw Bacteriophage Genomes?",
+      "scope": "We introduce PhageBench, the first benchmark designed to evaluate phage genome understanding by mirroring the workflow of bioinformatics experts.",
+      "access": ""
+    }
+  },
+  "sympybench": {
+    "focus": "以可执行的参数化物理题动态评估 LLM 的科学推理与一致性。",
+    "scope": "用 SymPy 生成可变参数与多种表述的物理题；本页为 9 个 LLM 的精确匹配、部分正确、一致性与失败率。",
+    "access": "",
+    "en": {
+      "focus": "A Dynamic Benchmark for Scientific Reasoning with Executable Python Code",
+      "scope": "We introduce, a large-scale synthetic benchmark of 15,045 university-level physics problems (90/10% train/test split).",
+      "access": ""
+    }
+  },
+  "phreeqcmcq": {
+    "focus": "评估 LLM 借助 PHREEQC 地球化学模拟器完成科学推理的能力。",
+    "scope": "200 道需要地球化学模拟的选择题；本页为 6 个 LLM 在直接作答、CoT 与两种智能体设置下的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Diagnostic Benchmark for Tool-Augmented Scientific Simulator Agents",
+      "scope": "We introduce PHREEQC-MCQ-200, a benchmark for evaluating tool-augmented agents on deterministic aqueous-geochemistry simulations.",
+      "access": ""
+    }
+  },
+  "macbench": {
+    "focus": "评估视觉语言模型在化学与材料科学全流程任务中的能力。",
+    "scope": "覆盖数据提取、实验执行与数据解读三大支柱的多模态任务；本页为附录总表中 4 个 VLM 的总体得分。",
+    "access": "",
+    "en": {
+      "focus": "Probing the limitations of multimodal language models for chemistry and materials research",
+      "scope": "We introduce MaCBench, a comprehensive benchmark for evaluating how vision-language models handle real-world chemistry and materials science tasks across three core aspects: data extraction, experimental understanding, and results interpretation.",
+      "access": ""
+    }
+  },
+  "labopbench": {
+    "focus": "以有机合成实验证据评估多模态模型的实验操作推理能力。",
+    "scope": "由一线实验人员编写的实验准备、监测、后处理、表征与材料科学题目，按评分细则打分；本页为 8 个多模态模型。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Benchmark for Evidence-Grounded Laboratory Decision Making",
+      "scope": "We present LabOPBench, a multimodal benchmark of 756 expert-authored, independently reviewed questions in organic synthesis and materials science.",
+      "access": ""
+    }
+  },
+  "chemargus": {
+    "focus": "评估模型对实验室级多模态化学数据的诊断能力。",
+    "scope": "题目需综合谱图等实验图像进行化学诊断；本页为扩展模型名单在多模态、纯文本与文本 + 读取器三种输入下的得分。",
+    "access": "",
+    "en": {
+      "focus": "Automated Scientific Diagnostics for Lab-Grade Multimodal Chemistry Reasoning: A Frontier Benchmark",
+      "scope": "We present ChemArgus, a competition-level chemistry benchmark drawn from chemistry competition material, textbooks, and research papers, whose scoring replaces the answer endpoint with three measurement properties.",
+      "access": ""
+    }
+  },
+  "mattools": {
+    "focus": "评估 LLM 对材料模拟工具（pymatgen）的掌握程度。",
+    "scope": "由 pymatgen 代码与文档生成的问答题；本页为 12 个非推理 LLM 在代码题与文档题上的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Large Language Models for Materials Science Tools",
+      "scope": "The QA benchmark, derived from the pymatgen (Python Materials Genomics) codebase and documentation, comprises 69,225 QA pairs that assess the ability of an LLM to understand materials science tools. The real-world benchmark contains 49 tasks (138 subtasks) requiring the generation of functional Python code for materials property calculations.",
+      "access": ""
+    }
+  },
+  "weatherarchive": {
+    "focus": "以历史天气档案评估 LLM 分析社会气候脆弱性与韧性的能力。",
+    "scope": "基于历史报纸天气档案，按脆弱性（暴露度、敏感性、适应能力）与韧性（时间、功能、空间）指标分类；本页为 14 个 LLM 的 F1。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Retrieval-Augmented Reasoning for Historical Weather Archives",
+      "scope": "We introduce WeatherArchive-Bench, the first benchmark for evaluating retrieval-augmented generation (RAG) systems on historical weather archives.",
+      "access": ""
+    }
+  },
+  "agmmu": {
+    "focus": "评估视觉语言模型在知识密集的农业领域的多模态理解能力。",
+    "scope": "题目来自真实农户与专家问答，覆盖病害、虫害、物种、管理与症状 5 类，分开放题与选择题；本页为 12 个 VLM 的得分。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Agricultural Multimodal Understanding Benchmark",
+      "scope": "We present AgMMU, a challenging real-world benchmark for evaluating and advancing vision-language models (VLMs) in the knowledge-intensive domain of agriculture.",
+      "access": ""
+    }
+  },
+  "agrobench": {
+    "focus": "以农学专家标注的题目评估视觉语言模型的农业能力。",
+    "scope": "覆盖病害识别与管理、害虫与杂草识别、作物管理、农机问答与传统方法 7 个主题；本页为 12 个 VLM 在图像输入下的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Vision-Language Model Benchmark in Agriculture",
+      "scope": "We introduce AgroBench (Agronomist AI Benchmark), a benchmark for evaluating VLM models across seven agricultural topics, covering key areas in agricultural engineering and relevant to real-world farming.",
+      "access": ""
+    }
+  },
+  "seedbench": {
+    "focus": "面向种子科学与育种的多任务 LLM 基准。",
+    "scope": "由育种专家参与构建，覆盖基因信息、基因功能与品种选育等 10 个子类、11 种题型；本页为 26 个 LLM 的平均得分。",
+    "access": "",
+    "en": {
+      "focus": "A Multi-task Benchmark for Evaluating Large Language Models in Seed Science",
+      "scope": "We introduce SeedBench -- the first multi-task benchmark specifically designed for seed science. ACL 2025.",
+      "access": ""
+    }
+  },
+  "mirage": {
+    "focus": "评估多模态模型在农业专家咨询场景中的识别与决策推理能力。",
+    "scope": "题目源自真实用户与农业专家的咨询对话，含物种识别与管理建议任务；本页为 MMST Standard 上 22 个 VLM 的识别准确率与管理综合分。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Multimodal Information-Seeking and Reasoning in Agricultural Expert-Guided Conversations",
+      "scope": "We introduce MIRAGE, a new benchmark for multimodal expert-level reasoning and decision-making in consultative interaction settings. NeurIPS 2025.",
+      "access": ""
+    }
+  },
+  "agromind": {
+    "focus": "评估多模态大模型对农业遥感场景的理解能力。",
+    "scope": "覆盖空间感知、物体理解、场景理解与场景推理 4 个维度 13 类任务；本页为 24 个多模态模型的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Can Large Multimodal Models Understand Agricultural Scenes? Benchmarking with AgroMind",
+      "scope": "We introduce AgroMind, a comprehensive agricultural remote sensing benchmark covering four task dimensions: spatial perception, object understanding, scene understanding, and scene reasoning, with a total of 13 task types, ranging from crop identification and health monitoring to environmental analysis. We curate a high-quality evaluation set by…",
+      "access": ""
+    }
+  },
+  "agrieval": {
+    "focus": "面向中文农业知识的综合 LLM 基准。",
+    "scope": "覆盖植物生产、水产、草学、中药材、林学与动物科学等领域；本页为 51 个 LLM 在零样本领域选择题上的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Chinese Agricultural Benchmark for Large Language Models",
+      "scope": "To mitigate this issue, we propose AgriEval, the first comprehensive Chinese agricultural benchmark with three main characteristics: (1) Comprehensive Capability Evaluation.",
+      "access": ""
+    }
+  },
+  "agrocot": {
+    "focus": "以带链式推理标注的农业视觉问答评估 VLM 的推理能力。",
+    "scope": "覆盖定量分析、空间分析、目标检测、作物管理与环境管理 5 个维度；本页为 26 个 VLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Chain-of-Thought Benchmark for Evaluating Reasoning in Vision-Language Models for Agriculture",
+      "scope": "We introduce AgroCoT, a VQA dataset that integrates Chain-of-Thought (CoT) reasoning, specifically designed to evaluate the reasoning capabilities of VLMs.",
+      "access": ""
+    }
+  },
+  "agrotools": {
+    "focus": "评估工具增强的多模态智能体完成农业任务的能力。",
+    "scope": "539 道题配合 1097 张农业图像与 14 个可执行农业工具，按逐步、无工具与端到端三种模式评测；本页为 13 个 VLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Tool-Augmented Multimodal Agents in Agriculture",
+      "scope": "AgroTools contains 539 question-answer instances paired with 1,097 heterogeneous agricultural images, spanning five task families and an executable environment of 14 agricultural tools.",
+      "access": ""
+    }
+  },
+  "agrigym": {
+    "focus": "在可执行环境中评估多模态智能体进行农业咨询时的证据落地与工具使用。",
+    "scope": "将农业咨询建模为多步智能体-环境交互，分别评估最终建议质量与过程可靠性；本页为 10 个 VLM 智能体的得分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Evidence-Grounded Tool-Use in Multimodal Agents for Agricultural Consultations",
+      "scope": "We introduce AgriGym, an executable benchmark that models agricultural consultation as a multi-step agent-environment interaction.",
+      "access": ""
+    }
+  },
+  "qcstark": {
+    "focus": "以 11 项量子计算任务评估 LLM，揭示不同能力之间的分离。",
+    "scope": "覆盖电路构建、调试、编译、纠错与模拟等任务，按 5 个难度级与 5 个随机种子评测；本页为 10 个 LLM 的平均准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Multi-Task Benchmark Revealing Capability Dissociations in LLMs Evaluated on Quantum Computing Tasks",
+      "scope": "We introduce QC-Stark, a benchmark for evaluating large language models (LLMs) on 11 quantum computing (QC) tasks, spanning circuit construction, debugging, compilation, error correction, and simulation. Size: 11 tasks.",
+      "access": ""
+    }
+  },
+  "scipsqa": {
+    "focus": "评估 LLM 作为科学传播者回答复杂科学是非题的正确性与一致性。",
+    "scope": "742 道嵌入复杂科学概念的是 / 否题，其中开放题要求识别科学上尚无答案的问题；本页为 16 个开源与闭源 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Can LLMs replace Neil deGrasse Tyson? Evaluating the Reliability of LLMs as Science Communicators",
+      "scope": "We introduce a novel dataset, SCiPS-QA, comprising 742 Yes/No queries embedded in complex scientific concepts, along with a benchmarking suite that evaluates LLMs for correctness and consistency across various criteria.",
+      "access": ""
+    }
+  },
+  "smddbench": {
+    "focus": "评估 LLM 智能体完成真实小分子药物设计任务的能力。",
+    "scope": "502 个保证可解的多轮长程任务，涵盖药效团识别、相互作用位点、骨架跃迁、先导优化与片段组装；本页为 7 个 LLM 的成功率。",
+    "access": "",
+    "en": {
+      "focus": "Can LLMs Solve Real-World Small Molecule Drug Design Tasks?",
+      "scope": "In effort to standardize the evaluation of LLM agents on small molecule design, we introduce SMDD-Bench, a challenging, multi-turn, long-horizon agentic benchmark consisting of 502 guaranteed-solvable task instances spanning 5 task types: 2D Pharmacophore Identification, Interaction Point Discovery, Scaffold Hopping, Lead Optimization, and Fragment Assembly.",
+      "access": ""
+    }
+  },
+  "scilaws": {
+    "focus": "评估模型从真实数据和平行世界模拟器中发现科学定律的能力。",
+    "scope": "118 个定律发现问题整理自 381 篇论文，覆盖 6 个学科；分别评估数值拟合、科学有效性与隐藏定律恢复；本页为 14 个基座模型。",
+    "access": "",
+    "en": {
+      "focus": "Scientific law discovery from real data and parallel-world simulators",
+      "scope": "118 law-discovery problems curated from 381 papers (291 candidate laws, ~8.2M real measurements, six disciplines); SciLaws-Real scores numeric fit and rubric-based validity against published formulas, SciLaws-Parallel scores recovery of a hidden structural variant via a queryable simulator.",
+      "access": ""
+    }
+  },
+  "mattermech": {
+    "focus": "评估 LLM 对纳米材料合成机理假设的推理能力。",
+    "scope": "4800 道题覆盖 8 个纳米材料合成子领域，含选择题与文本填空；本页为 14 个 LLM 的得分。",
+    "access": "",
+    "en": {
+      "focus": "Language Inferential Benchmark on Physicochemical Hypothesis in Materials Synthesis",
+      "scope": "We introduce MatterMech, a benchmark for evaluating LLM-generated hypotheses across eight nanomaterial synthesis domains.",
+      "access": ""
+    }
+  },
+  "rws": {
+    "focus": "以日球层物理数据集评估 LLM 的科学推理能力。",
+    "scope": "面向太阳与日球层物理的推理题；本页为 5 个 LLM 的单次直接作答准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Heliophysics Dataset and Benchmark for Agentic Scientific Reasoning",
+      "scope": "We present Reasoning With a Star, a newly contributed heliophysics dataset applicable to reasoning; we also provide an initial benchmarking approach. NeurIPS 2025.",
+      "access": ""
+    }
+  },
+  "vials": {
+    "focus": "评估多模态模型解读生命科学实验图像的能力。",
+    "scope": "161 项源自生物技术实验流程的图像解读任务（印迹、细胞计数、流式、质粒图谱等）；本页为直接 VLM 与工具辅助智能体的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Visual Interpretation of Artifacts in the Life Sciences",
+      "scope": "We introduce VIALS, a visual question-answering benchmark with 161 such interpretation tasks, spanning the types of artifacts examined throughout experimental workflows in the biotech industry (rather than polished figures from publications and textbooks).",
+      "access": ""
+    }
+  },
+  "physalign": {
+    "focus": "评估多模态模型能否把物理图示中识别的信息对应到正确的物理角色。",
+    "scope": "考察识别、证据角色落地与原题求解；本页为 10 个多模态模型的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Evidence-Grounded Role Alignment in Multimodal Physics Reasoning",
+      "scope": "To systematically study this challenge, we introduce PhysAlign, a benchmark designed to assess whether multimodal models correctly associate information recognized from physics diagrams with its intended physical role.",
+      "access": ""
+    }
+  },
+  "mollangbench": {
+    "focus": "评估语言模型与多模态模型对分子结构的识别能力。",
+    "scope": "以 SMILES 或分子图像为输入，考察邻接关系、官能团、环与立体化学等识别与定位任务；本页为 17 个模型配置的平均准确率。",
+    "access": "",
+    "en": {
+      "focus": "Language-prompted molecular structure recognition, editing and generation",
+      "scope": "Benchmark of fundamental molecule-handling skills (e.g. neighbour/ring/bond recognition, structure editing, generation from descriptions) for LLMs and multimodal models, with text and image molecule inputs. ICLR 2026.",
+      "access": ""
+    }
+  },
+  "dreamfolding": {
+    "focus": "评估编码智能体在不借助神经网络的情况下自主预测蛋白质结构的能力。",
+    "scope": "智能体在固定时间预算内预测全原子结构，分闭卷与可查数据库的开卷两种设置；本页为 12 个前沿编码智能体的 GDT_TS 等指标。",
+    "access": "",
+    "en": {
+      "focus": "Can Coding Agents Fold Proteins on Their Own?",
+      "scope": "We introduce Dream-Folding-Bench, a benchmark that asks coding agents to predict all-atom structures under fixed time budgets without using auxiliary neural networks.",
+      "access": ""
+    }
+  },
+  "physdesign": {
+    "focus": "评估 AI 智能体完成真实物理工程设计任务的能力。",
+    "scope": "26 项端到端物理工程任务，含 16 项开放式设计与 10 项已发表器件复现；本页为 11 个模型 / 智能体配置的平均归一化得分。",
+    "access": "",
+    "en": {
+      "focus": "Can AI Agents Perform Real-World Physics Engineering Design?",
+      "scope": "We introduce PhysDesignBench, a benchmark of 26 end-to-end physics-based engineering tasks, comprising 16 open-ended Design tasks and 10 Reimplementation tasks based on published devices.",
+      "access": ""
+    }
+  },
+  "feabench": {
+    "focus": "评估 LLM 用有限元软件（COMSOL）求解物理与工程问题的能力。",
+    "scope": "模型需生成可执行的 COMSOL 建模代码，按代码可执行性与物理建模正确性评分；本页为 6 个 LLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Language Models on Multiphysics Reasoning Ability",
+      "scope": "We present FEABench, a benchmark to evaluate the ability of large language models (LLMs) and LLM agents to simulate and solve physics, mathematics and engineering problems using finite element analysis (FEA). NeurIPS 2024.",
+      "access": ""
+    }
+  },
+  "scihorizon": {
+    "focus": "从知识、理解、推理、多模态与价值观五个维度评估 LLM 在多个自然科学学科上的 AI4Science 就绪度。",
+    "scope": "覆盖生命科学、化学、地球科学、数学与物理五个学科，并同时评估 AI-ready 科学数据；本页为 55 个 LLM 的总分与分学科得分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking AI-for-Science Readiness from Scientific Data to Large Language Models",
+      "scope": "Therefore, in this study, we propose SciHorizon, a comprehensive assessment framework designed to benchmark the readiness of AI4Science from both scientific data and LLM perspectives.",
+      "access": ""
+    }
+  },
+  "genomebench": {
+    "focus": "以基因组编辑专家论坛讨论构建的题目评估 LLM 的基因组工程推理能力。",
+    "scope": "题目来自十余年 CRISPR 等基因组编辑论坛问答，以多选题形式考察实验设计与故障排查；本页为 10 个商用 LLM 与 5 个开源基座模型的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Genome-engineering reasoning distilled from expert forum discussions",
+      "scope": "Focusing on the genomics domain, we develop an automated pipeline to extract trainable data and introduce Genome-Bench, a new benchmark constructed from over a decade of scientific forum discussions on genome engineering.",
+      "access": ""
+    }
+  },
+  "genotex": {
+    "focus": "评估 LLM 智能体自动分析基因表达数据、发现基因与性状关联的能力。",
+    "scope": "包含数据集筛选、预处理与统计分析的完整流程，以人工专家整理的结果为标准；本页为 GenoAgent 框架下 11 个 LLM 骨干的端到端结果。",
+    "access": "",
+    "en": {
+      "focus": "An LLM Agent Benchmark for Automated Gene Expression Data Analysis",
+      "scope": "We introduce GenoTEX, a benchmark dataset for the automated analysis of gene expression data.",
+      "access": ""
+    }
+  },
+  "biocoder": {
+    "focus": "评估 LLM 生成生物信息学代码的能力。",
+    "scope": "从生物信息学开源项目与 Rosalind 问题中构建，以模糊测试检验生成代码；本页为 Rosalind 表中 10 个 LLM 的 Pass@K。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Bioinformatics Code Generation with Large Language Models",
+      "scope": "We present BioCoder, a benchmark developed to evaluate LLMs in generating bioinformatics-specific code. Size: 253 examples.",
+      "access": ""
+    }
   }
 };
