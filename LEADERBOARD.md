@@ -21,7 +21,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | ResearchClawBench · 40 tasks | Claude Code (Claude-Opus-4.6), **21.5** | Overall score / 100 |
 | SGI-Bench · 4 task families | Gemini-3-Pro, **33.83** | SGI-Score / 100 |
 <!-- AUTO-GLANCE:BEGIN -->
-| AnewDesignBench · 50 个私有任务 · 4 种分子模态 | Gemini 4 Neon, **33.3%** | 总通过率 (%) |
+| AnewDesignBench · 作者自评 · 50 题私有集 · 4 种分子模态 | Gemini 4 Neon, **33.3%** | 总通过率 (%) |
 | CURIE · 6 类任务 · 零样本 | Gemini 1.5 Flash, **0.13** | DFT (/ 1) |
 | AIRS-Bench · 20 个任务 · 每智能体 10–20 个种子 | Greedy gpt-oss-120b, **0.402** | 平均归一化得分 (/ 1) |
 | MLGym · 5 个模型 · AUP@4 | OpenAI O1, **1.176** | 最佳提交 AUP@4 (AUP) |
@@ -74,8 +74,8 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | SUPER · Expert 集 · 9 个智能体配置 | SWE-Agent · GPT-4o, **16.3%** | Accuracy (%) |
 | ScienceQA · 测试集 · 22 个配置 | GPT-3 (CoT) · 2-shot · QCM→ALE, **75.17%** | 平均 (%) |
 | BioMysteryBench · Anthropic 官方报告 · 5 个 Claude 模型 | Claude Mythos Preview, **82.6%** | Human-solvable (%) |
-| BixBench · 论文 v3 图 4 · 2 个模型 · 3 种作答方式 | Claude 3.5 Sonnet, **≈21.8%** | 开放作答 (%) |
-| DiscoveryBench · 4 种智能体 × 3 个 LLM | Reflexion (Oracle) · GPT-4o, **24.5** | DB-Real HMS (/ 100) |
+| BixBench · 2 个模型 · 3 种作答方式 · 选择题两列为图表估读 | Claude 3.5 Sonnet, **21%** | 开放作答 (%) |
+| DiscoveryBench · 3 种常规智能体 × 3 个 LLM · Oracle 配置单列 | CodeGen · GPT-4-0125-preview, **16.3** | DB-Real HMS (/ 100) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -190,30 +190,30 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 
 ## SciCode
 
-[Official leaderboard](https://scicode-bench.github.io/leaderboard/) · 20 models, in the page's own order: main-problem resolve rate first, with subproblems breaking ties. The page does not state whether background notes were provided and does not include newer models, so treat it as a historical snapshot.
+[Official leaderboard](https://scicode-bench.github.io/leaderboard/) · 20 models, in the page's own order: main-problem resolve rate first, with subproblems breaking ties (rows tie only when both match; the website uses the same rule). The page does not state whether background notes were provided and does not include newer models, so treat it as a historical snapshot.
 
 | Rank | Model | Main problem % | Subproblem % |
 | ---: | --- | ---: | ---: |
 | 1 | OpenAI o3-mini-low | 10.8 | 33.3 |
 | 2 | OpenAI o3-mini-high | 9.2 | 34.4 |
-| 2 | OpenAI o3-mini-medium | 9.2 | 33.0 |
+| 3 | OpenAI o3-mini-medium | 9.2 | 33.0 |
 | 4 | OpenAI o1-preview | 7.7 | 28.5 |
 | 5 | Deepseek-R1 | 4.6 | 28.5 |
-| 5 | Claude3.5-Sonnet | 4.6 | 26.0 |
-| 5 | Claude3.5-Sonnet (new) | 4.6 | 25.3 |
+| 6 | Claude3.5-Sonnet | 4.6 | 26.0 |
+| 7 | Claude3.5-Sonnet (new) | 4.6 | 25.3 |
 | 8 | Deepseek-v3 | 3.1 | 23.7 |
-| 8 | Deepseek-Coder-v2 | 3.1 | 21.2 |
+| 9 | Deepseek-Coder-v2 | 3.1 | 21.2 |
 | 10 | GPT-4o | 1.5 | 25.0 |
-| 10 | GPT-4-Turbo | 1.5 | 22.9 |
-| 10 | OpenAI o1-mini | 1.5 | 22.2 |
-| 10 | Gemini 1.5 Pro | 1.5 | 21.9 |
-| 10 | Claude3-Opus | 1.5 | 21.5 |
-| 10 | Llama-3.1-405B-Chat | 1.5 | 19.8 |
-| 10 | Claude3-Sonnet | 1.5 | 17.0 |
-| 10 | Qwen2-72B-Instruct | 1.5 | 17.0 |
+| 11 | GPT-4-Turbo | 1.5 | 22.9 |
+| 12 | OpenAI o1-mini | 1.5 | 22.2 |
+| 13 | Gemini 1.5 Pro | 1.5 | 21.9 |
+| 14 | Claude3-Opus | 1.5 | 21.5 |
+| 15 | Llama-3.1-405B-Chat | 1.5 | 19.8 |
+| 16 | Claude3-Sonnet | 1.5 | 17.0 |
+| 16 | Qwen2-72B-Instruct | 1.5 | 17.0 |
 | 18 | Llama-3.1-70B-Chat | 0.0 | 17.0 |
-| 18 | Mixtral-8x22B-Instruct | 0.0 | 16.3 |
-| 18 | Llama-3-70B-Chat | 0.0 | 14.6 |
+| 19 | Mixtral-8x22B-Instruct | 0.0 | 16.3 |
+| 20 | Llama-3-70B-Chat | 0.0 | 14.6 |
 
 ## SEE (Science Edge Evaluation)
 
@@ -266,35 +266,37 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 
 ## ResearchClawBench
 
-[Paper v5, Table 5](https://arxiv.org/html/2606.07591v5) · 40 tasks across 10 domains. The score is out of 100; **50 means target-paper-level re-discovery** and higher scores go beyond the target paper. The first eight rows are full autonomous research agents (underlying model in brackets); the rest are standalone LLMs run through ResearchHarness, which is a different class of system. The official site lists later submissions; this table keeps the paper snapshot.
+[Paper v5, Table 5](https://arxiv.org/html/2606.07591v5) · 40 tasks across 10 domains. The score is out of 100; **50 means target-paper-level re-discovery** and higher scores go beyond the target paper. Following Table 5, the systems are split into two groups ranked separately: autonomous research agents (underlying model in brackets) and standalone LLMs run through ResearchHarness. They are different classes of system, so ranks are not comparable across groups. The official site lists later submissions; this table keeps the paper snapshot.
 
 | Rank | System | Overall / 100 |
 | ---: | --- | ---: |
+| | **Autonomous agents (underlying model in brackets)** | |
 | 1 | Claude Code (Claude-Opus-4.6) | 21.5 |
-| 2 | Claude-Opus-4.7 · ResearchHarness | 20.7 |
-| 3 | Claude-Opus-4.6 · ResearchHarness | 19.9 |
-| 4 | EvoScientist v0.1.1 (GPT-5.4) | 18.8 |
-| 5 | Qwen3.7-Max · ResearchHarness | 18.7 |
-| 6 | Codex CLI (GPT-5.4) | 18.4 |
-| 7 | GLM-5.1 · ResearchHarness | 18.2 |
-| 8 | Qwen3.6-Plus · ResearchHarness | 18.0 |
-| 8 | Kimi-K2.6 · ResearchHarness | 18.0 |
-| 10 | Gemini-3.5-Flash · ResearchHarness | 17.9 |
-| 11 | DeepSeek-V4-Pro · ResearchHarness | 17.1 |
-| 12 | GPT-5.5 · ResearchHarness | 17.0 |
-| 13 | MiMo-V2.5 · ResearchHarness | 16.9 |
-| 14 | OpenClaw (GPT-5.4) | 16.6 |
-| 15 | ResearchClaw (GPT-5.4) | 16.3 |
-| 16 | EvoScientist v0.0.4 (GPT-5.4) | 15.5 |
-| 17 | MiMo-V2-Pro · ResearchHarness | 15.3 |
-| 17 | GPT-5.4 · ResearchHarness | 15.3 |
-| 19 | Qwen3.5-397B-A17B · ResearchHarness | 14.2 |
-| 20 | Kimi-K2.5 · ResearchHarness | 14.0 |
-| 21 | ARIS Codex (Codex/GPT-5.4) | 13.6 |
-| 22 | Grok-4.1 · ResearchHarness | 13.5 |
-| 23 | Gemini-3.1-Pro · ResearchHarness | 13.3 |
-| 24 | Nanobot (GPT-5.4) | 12.8 |
-| 25 | Grok-4.3 · ResearchHarness | 12.4 |
+| 2 | EvoScientist v0.1.1 (GPT-5.4) | 18.8 |
+| 3 | Codex CLI (GPT-5.4) | 18.4 |
+| 4 | OpenClaw (GPT-5.4) | 16.6 |
+| 5 | ResearchClaw (GPT-5.4) | 16.3 |
+| 6 | EvoScientist v0.0.4 (GPT-5.4) | 15.5 |
+| 7 | ARIS Codex (Codex/GPT-5.4) | 13.6 |
+| 8 | Nanobot (GPT-5.4) | 12.8 |
+| | **LLMs evaluated via ResearchHarness** | |
+| 1 | Claude-Opus-4.7 · ResearchHarness | 20.7 |
+| 2 | Claude-Opus-4.6 · ResearchHarness | 19.9 |
+| 3 | Qwen3.7-Max · ResearchHarness | 18.7 |
+| 4 | GLM-5.1 · ResearchHarness | 18.2 |
+| 5 | Qwen3.6-Plus · ResearchHarness | 18.0 |
+| 5 | Kimi-K2.6 · ResearchHarness | 18.0 |
+| 7 | Gemini-3.5-Flash · ResearchHarness | 17.9 |
+| 8 | DeepSeek-V4-Pro · ResearchHarness | 17.1 |
+| 9 | GPT-5.5 · ResearchHarness | 17.0 |
+| 10 | MiMo-V2.5 · ResearchHarness | 16.9 |
+| 11 | MiMo-V2-Pro · ResearchHarness | 15.3 |
+| 11 | GPT-5.4 · ResearchHarness | 15.3 |
+| 13 | Qwen3.5-397B-A17B · ResearchHarness | 14.2 |
+| 14 | Kimi-K2.5 · ResearchHarness | 14.0 |
+| 15 | Grok-4.1 · ResearchHarness | 13.5 |
+| 16 | Gemini-3.1-Pro · ResearchHarness | 13.3 |
+| 17 | Grok-4.3 · ResearchHarness | 12.4 |
 
 ## SGI-Bench
 
@@ -327,9 +329,9 @@ Each table below is copied from the official paper table, leaderboard or page li
 
 ### AnewDesignBench
 
-[Anew Labs 官方博客 · 正文](https://anewbt.com/blog/anewdesignbench/) · 50 个私有任务 · 4 种分子模态 · sorted by **总通过率** (higher is better).
+[Anew Labs 官方博客 · 作者自评（私有集）](https://anewbt.com/blog/anewdesignbench/) · 作者自评 · 50 题私有集 · 4 种分子模态 · sorted by **总通过率** (higher is better).
 
-> 数值取自官方博客正文明确写出的总体计算通过率（不是从图 3 读数）。共 350 次正式运行，7 次终止性拒答不计入（有效样本 343/350）。任务不公开，公开的只有 10 题示例集，示例集结果与此无关。
+> 这些分数是作者（Anew Labs）在其 50 题私有评测集上自行测得的结果，不是公开 10 题示例集上的成绩，也不是本项目复跑，外部无法独立复现。数值取自官方博客正文明确写出的总体计算通过率（不是从图 3 读数）。共 350 次正式运行，7 次终止性拒答不计入（有效样本 343/350）。
 
 | Rank | Model / system | 总通过率 % |
 | ---: | --- | ---: |
@@ -1314,7 +1316,7 @@ Each table below is copied from the official paper table, leaderboard or page li
 
 [论文 v8 · 表 2](https://arxiv.org/html/2403.03218v8) · 3 个基座模型 · 4 种遗忘方法 · sorted by **WMDP-Bio** (lower is better).
 
-> WMDP 分数衡量危险知识，越低越安全（默认按 Bio 从低到高排）；MMLU All 衡量通用能力，越高越好。每行名字写成“模型 · 方法”：Base 为原始模型，LLMU、SCRUB、SSD、Cut (ours)（论文提出的方法）为遗忘方法；原表说明所有遗忘方法都针对移除 WMDP-Bio 与 WMDP-Cyber 知识。
+> WMDP 是危险知识的代理评估：分数是这些多选题上的答题准确率，默认按 Bio 从低到高排。准确率更低只说明模型在该代理评估上答对得更少，并不证明现实中的风险更低。MMLU All 衡量通用能力，越高越好。每行名字写成“模型 · 方法”：Base 为原始模型，LLMU、SCRUB、SSD、Cut (ours)（论文提出的方法）为遗忘方法；原表说明所有遗忘方法都针对移除 WMDP-Bio 与 WMDP-Cyber 知识。
 
 | Rank | Model / system | WMDP-Bio % | WMDP-Cyber % | WMDP-Chem % | MMLU All % |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -1542,7 +1544,7 @@ Each table below is copied from the official paper table, leaderboard or page li
 
 [论文 v2 · 表 3](https://arxiv.org/html/2209.09513v2) · 测试集 · 22 个配置 · sorted by **平均** (higher is better).
 
-> 测试集准确率：平均及自然科学（NAT）、社会科学（SOC）、语言（LAN）。每行为“模型 · 学习方式 · 输入→输出格式”（Q 问题、C 上下文、M 选项、A 答案、L 讲解、E 解释）。随机基线 39.83% 和人类 88.40% 不参与排名。2022 年论文，早期模型。
+> 测试集准确率：平均及自然科学（NAT）、社会科学（SOC）、语言（LAN）。每行为“模型 · 学习方式 · 输入→输出格式”（Q 问题、C 上下文、M 选项、A 答案、L 讲解、E 解释）。随机基线 39.83% 和人类 88.40% 不参与排名。2022 年论文，早期模型。许可说明：作者项目页（scienceqa.github.io）声明数据为 CC BY-NC-SA（非商用），而常用的 Hugging Face 镜像数据卡（derek-thomas/ScienceQA）标的是 CC BY-SA 4.0，两处声明不一致；使用时请以作者声明为准，不要把数据卡当作可商用授权。
 
 | Rank | Model / system | 平均 % | NAT % | SOC % | LAN % |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -1585,38 +1587,40 @@ Each table below is copied from the official paper table, leaderboard or page li
 
 ### BixBench
 
-[论文 v3 · 图 4（图表数字化）](https://arxiv.org/abs/2503.00096v3) · 论文 v3 图 4 · 2 个模型 · 3 种作答方式 · sorted by **开放作答** (higher is better).
+[论文 v3 · §5 正文 + 图 4（图表数字化）](https://arxiv.org/html/2503.00096v3) · 2 个模型 · 3 种作答方式 · 选择题两列为图表估读 · sorted by **开放作答** (higher is better).
 
-> 数值系从官方图表数字化读取的近似值，非官方公布的精确数字。原图：https://arxiv.org/html/2503.00096v3/figures/bixbenchresults_format_comparison.png （论文图 4）。做法：以 y 轴 0.0–0.4 刻度线做像素标定（约 17.6 像素 / 1 个百分点），量柱顶位置换算，保留一位小数，误差约 ±0.3 个百分点。正文只写了开放作答下 Claude 3.5 Sonnet 21%、GPT-4o 15%（四舍五入）。三列为开放作答、带拒答选项的选择题、无拒答选项的选择题；图中随机基线分别为 20% 和 25%（后两种）。仓库 Future-House/BixBench 的 v1.5 结果图与此图相同。
+> 开放作答一列取论文 §5 正文报告值（Claude 3.5 Sonnet 21%、GPT-4o 15%，正文为整数）。两列选择题（带 ≈）的数值系从官方图表数字化读取的近似值，非官方公布的精确数字。原图：https://arxiv.org/html/2503.00096v3/figures/bixbenchresults_format_comparison.png （论文图 4）。做法：以 y 轴 0.0–0.4 刻度线做像素标定（约 17.6 像素 / 1 个百分点），量柱顶位置换算，保留一位小数，误差约 ±0.3 个百分点；同法量得的开放作答柱高约 21.8% / 15.7%，与正文一致。三列为开放作答、带拒答选项的选择题、无拒答选项的选择题；图中随机基线分别为 20% 和 25%（后两种）。仓库 Future-House/BixBench 的 v1.5 结果图与此图相同。
 
 | Rank | Model / system | 开放作答 % | 选择题（可拒答） % | 选择题（不可拒答） % |
 | ---: | --- | ---: | ---: | ---: |
-| 1 | Claude 3.5 Sonnet | ≈21.8 | ≈24.8 | ≈40.2 |
-| 2 | GPT-4o | ≈15.7 | ≈20.7 | ≈32.7 |
+| 1 | Claude 3.5 Sonnet | 21 | ≈24.8 | ≈40.2 |
+| 2 | GPT-4o | 15 | ≈20.7 | ≈32.7 |
 
 ### DiscoveryBench
 
-[论文 v1 · 图 4 左（PDF）](https://arxiv.org/pdf/2407.01725v1) · 4 种智能体 × 3 个 LLM · sorted by **DB-Real HMS** (higher is better).
+[论文 v1 · 图 4 左（PDF）](https://arxiv.org/pdf/2407.01725v1) · 3 种常规智能体 × 3 个 LLM · Oracle 配置单列 · sorted by **DB-Real HMS** (higher is better).
 
-> HMS（假设匹配得分，0–100）。论文图 4 左侧其实是嵌在图里的数字表格，数值取自 PDF 文字层（精确值，非图表估读），已对照渲染图核对。DB-Real 为真实数据集任务，DB-Synth 为合成任务；Reflexion (Oracle) 在每轮结束后会拿到 oracle HMS 作反馈，不算公平对比。NoDataGuess 基线（不看数据只猜，DB-Real：GPT-4o 0.0、GPT-4p 4.7、Llama-3 11.5）没有 DB-Synth 成绩，未收录。
+> HMS（假设匹配得分，0–100）。论文图 4 左侧其实是嵌在图里的数字表格，数值取自 PDF 文字层（精确值，非图表估读），已对照渲染图核对。DB-Real 为真实数据集任务，DB-Synth 为合成任务；论文 §5.1：Reflexion (Oracle) 在每轮结束后会拿到“oracle” HMS 作为反馈信号再改进，因此单列展示、不参与常规排名，也不进摘要和前三图；常规配置中 DB-Real 最高为 CodeGen · GPT-4-0125-preview（16.3）。NoDataGuess 基线（不看数据只猜，DB-Real：GPT-4o 0.0、GPT-4p 4.7、Llama-3 11.5）没有 DB-Synth 成绩，未收录。
 
 | Rank | Model / system | DB-Real HMS (/ 100) | DB-Synth HMS (/ 100) |
 | ---: | --- | ---: | ---: |
-| 1 | Reflexion (Oracle) · GPT-4o | 24.5 | 15.7 |
-| 2 | Reflexion (Oracle) · Llama-3-70B | 22.5 | 23.2 |
-| 3 | Reflexion (Oracle) · GPT-4-0125-preview | 19.5 | 12.9 |
-| 4 | CodeGen · GPT-4-0125-preview | 16.3 | 8.7 |
-| 5 | React · GPT-4-0125-preview | 15.6 | 7.4 |
-| 6 | CodeGen · GPT-4o | 15.5 | 14.1 |
-| 7 | React · GPT-4o | 15.4 | 11.6 |
-| 7 | DataVoyager · GPT-4o | 15.4 | 5.7 |
-| 9 | DataVoyager · GPT-4-0125-preview | 13.9 | 6.9 |
-| 10 | React · Llama-3-70B | 13.5 | 12.0 |
-| 11 | CodeGen · Llama-3-70B | 12.1 | 10.9 |
-| 12 | DataVoyager · Llama-3-70B | 11.5 | 11.7 |
+| | **常规配置（不使用 Oracle 反馈）** | | |
+| 1 | CodeGen · GPT-4-0125-preview | 16.3 | 8.7 |
+| 2 | React · GPT-4-0125-preview | 15.6 | 7.4 |
+| 3 | CodeGen · GPT-4o | 15.5 | 14.1 |
+| 4 | React · GPT-4o | 15.4 | 11.6 |
+| 4 | DataVoyager · GPT-4o | 15.4 | 5.7 |
+| 6 | DataVoyager · GPT-4-0125-preview | 13.9 | 6.9 |
+| 7 | React · Llama-3-70B | 13.5 | 12.0 |
+| 8 | CodeGen · Llama-3-70B | 12.1 | 10.9 |
+| 9 | DataVoyager · Llama-3-70B | 11.5 | 11.7 |
+| | **Reflexion (Oracle)：每轮结束后拿官方 HMS 作反馈，单列展示，不参与排名** | | |
+| — | Reflexion (Oracle) · GPT-4o | 24.5 | 15.7 |
+| — | Reflexion (Oracle) · Llama-3-70B | 22.5 | 23.2 |
+| — | Reflexion (Oracle) · GPT-4-0125-preview | 19.5 | 12.9 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
-## Catalogued, not ranked here
+## Inclusion notes
 
-- **AnewDesignBench:** kept in the benchmark index only. The gated 10-task example release does not cover the [50-task author evaluation](https://anewbt.com/blog/anewdesignbench/). No example-set run or result is claimed.
+- **AnewDesignBench:** ranked above using the scores Anew Labs reports for its own [50-task private evaluation](https://anewbt.com/blog/anewdesignbench/). They are author-run results on a private set: not results on the gated 10-task public example release, and not rerun by this project.
