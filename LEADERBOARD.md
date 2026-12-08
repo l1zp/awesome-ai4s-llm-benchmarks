@@ -89,6 +89,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | SeePhys · 论文 v8 · 9 个 LLM + 19 个 MLLM · 初中至博士资格考试 8 个知识层级 | DeepSeek-R1, **42.2%** | 总体 (%) |
 | BioBasicsBench · OpenAI 官方页面 · 7 个模型 · xhigh 推理强度 · 100 项任务 × 每项 5 次尝试 | GPT-6 Astra, **66.7%** | 平均奖励（xhigh） (%) |
 | FrontierExperiment · Deep Principle 官方榜 · 18 个智能体 · 56 条共同完成的实验记录（共 100 条，化学/生命科学/材料/物理） | Claude Fable 5.2 · Claude Code, **28.6%** | 总通过率 (%) |
+| ChemPaperBench · 官方数据卡 · 6 个模型/系统 · 376 题 · 3 个复杂度等级 | MAS-RAG, **0.70** | Level 1（低） () |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -2046,6 +2047,21 @@ Each table below is copied from the official paper table, leaderboard or page li
 | 16 | MiMo V2.6 Pro · Claude Code | 12.5 | 8.9 | 14.3 | 14.3 |
 | 17 | GLM-5.3 · Claude Code | 10.7 | 8.9 | 17.9 | 5.4 |
 | 18 | GLM-5.4 · Claude Code | 8.9 | 0.0 | 16.1 | 10.7 |
+
+### ChemPaperBench
+
+[Hugging Face 官方数据卡 · “Performance across complexity levels” 表](https://huggingface.co/datasets/ITMO-NSS/ChemPaperBench) · 官方数据卡 · 6 个模型/系统 · 376 题 · 3 个复杂度等级 · sorted by **Level 1（低）** (higher is better).
+
+> 数值取自 ChemPaperBench 官方 Hugging Face 数据卡中的“Performance across complexity levels”表（2026-12-08 抓取），得分为 0–1。官方只给出分等级成绩、未给总分，此处不自行加权合成；默认按 Level 1（227 题，单一来源直接检索）排序，Level 2（93 题，2–3 个来源综合 + 计算/多模态）与 Level 3（56 题，跨论文多步推理）见其余两列。MAS-RAG 为作者团队的多智能体 RAG 系统，ChemToolAgent 为工具增强智能体，其余为通用 LLM。
+
+| Rank | Model / system | Level 1（低） () | Level 2（中） () | Level 3（高） () |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | MAS-RAG | 0.70 | 0.62 | 0.50 |
+| 2 | Gemini 2.5 Pro | 0.55 | 0.37 | 0.26 |
+| 3 | GPT-5 | 0.52 | 0.34 | 0.21 |
+| 4 | Deepseek v3.1 | 0.48 | 0.35 | 0.27 |
+| 5 | Llama 4 | 0.46 | 0.31 | 0.03 |
+| 5 | ChemToolAgent | 0.46 | 0.35 | 0.31 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
