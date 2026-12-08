@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'website/**'
+      - 'README.md'
+      - 'scripts/build-bench-details.cjs'
+      - 'tests/overview.test.cjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -32,8 +35,10 @@ jobs:
         run: |
           node --check website/app.js
           node --check website/data.js
+          node scripts/build-bench-details.cjs
+          node --test tests/overview.test.cjs
           mkdir _site
-          cp website/index.html website/style.css website/app.js website/data.js _site/
+          cp website/index.html website/style.css website/app.js website/data.js website/bench-details.js website/bench-locales.js website/i18n.js website/releases.js website/overview.js _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
