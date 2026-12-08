@@ -228,13 +228,14 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   select('ov-subject','biology');
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
   // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
+  // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8).
   assert.equal(header.length,8);
   assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
   assert.ok(header.includes('tbscience')&&header.includes('biophysbridge'));
   assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(!header.includes('stem')&&!header.includes('frontier'));
   assert.equal(el('ov-body').children.length,14);
-  assert.match(el('ov-count').textContent,/隐藏 57/);
+  assert.match(el('ov-count').textContent,/隐藏 65/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');

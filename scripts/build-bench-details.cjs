@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const source = p => fs.readFileSync(path.join(root,p),'utf8');
 const scores = JSON.parse(source('website/data.js').trim().replace(/^const SCORES\s*=\s*/, '').replace(/;$/, ''));
-const aliases = {tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images'};
+const aliases = {tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench'};
 const catalogue = new Map(source('README.md').split(/\r?\n/).flatMap(line => {
   const m = /^\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/.exec(line);
   if (!m) return [];
@@ -89,6 +89,14 @@ const zhOther = {
   earthse:['考察基础地学问答到开放式探索对话。','整理自约 10 万篇论文，涵盖 5 个地球圈层与 114 个学科方向。'],
   phyx:['考察基于图片的物理推理。','约 3,000 道题，覆盖 6 个物理领域、25 个细分方向。'],
   rxnopt:['考察模型理解和选择反应条件的能力。','来自论文的真实筛选表，按产率与选择性评估；此处只记录无先例设置的汇总结果。'],
+  mutabenchprotein:['评估通用 LLM 与蛋白质专项模型在零样本设定下预测蛋白质变体效应的能力。', '来自 ProteinGym 等 assay；官方 matched 对照为 17 个 assay、每个 250 条 query，以符号 Spearman 相关为主指标。'],
+  mutabenchrna:['评估通用 LLM 与 RNA 序列专项模型在零样本设定下预测 RNA 变体效应的能力。', '来自 RNAGym 等 assay；官方 matched 对照为 28 个 assay、每个 250 条 query，以符号 Spearman 相关为主指标。'],
+  mutabenchadmetcls:['评估通用 LLM 在零样本设定下预测小分子 ADMET 分类端点的能力。', '来自 Therapeutics Data Commons；官方对照为 10 个 endpoint 的官方测试集，以 AUROC 为主指标；LLM 为 CR3，基线为端点监督模型。'],
+  mutabenchadmetreg:['评估通用 LLM 在零样本设定下预测小分子 ADMET 回归端点的能力。', '来自 Therapeutics Data Commons；官方对照为 8 个 endpoint 的官方测试集，以符号 Spearman 相关为主指标；LLM 为 CR3，基线为端点监督模型。'],
+  mutabenchppi:['评估通用 LLM 在零样本设定下预测蛋白质–蛋白质结合变体效应的能力。', '数据来自 AbAgym / BindingGYM 等；官方 matched 对照为 5 个 assay、每个 250 条 query，以符号 Spearman 相关为主指标。'],
+  mutabenchprna:['评估通用 LLM 在零样本设定下预测蛋白质–RNA 结合变体效应的能力。', '数据来自 Nabe 等；官方 matched 对照为 7 个 assay、每个 10 条 query，以符号 Spearman 相关为主指标。'],
+  mutabenchpdna:['评估通用 LLM 在零样本设定下预测蛋白质–DNA 结合变体效应的能力。', '数据来自 Nabe 等；官方 matched 对照为 15 个 assay、每个 10 条 query，以符号 Spearman 相关为主指标。'],
+  mutabenchplig:['评估通用 LLM 在零样本设定下预测蛋白质–配体结合变体效应的能力。', '数据来自 Platinum 等；官方 matched 对照为 4 个 assay、每个 10 条 query，以符号 Spearman 相关为主指标。'],
   scihorizon:['从知识、理解、推理、多模态与价值观五个维度评估 LLM 在多个自然科学学科上的 AI4Science 就绪度。', '覆盖生命科学、化学、地球科学、数学与物理五个学科，并同时评估 AI-ready 科学数据；本页为 55 个 LLM 的总分与分学科得分。'],
   genomebench:['以基因组编辑专家论坛讨论构建的题目评估 LLM 的基因组工程推理能力。', '题目来自十余年 CRISPR 等基因组编辑论坛问答，以多选题形式考察实验设计与故障排查；本页为 10 个商用 LLM 与 5 个开源基座模型的准确率。'],
   genotex:['评估 LLM 智能体自动分析基因表达数据、发现基因与性状关联的能力。', '包含数据集筛选、预处理与统计分析的完整流程，以人工专家整理的结果为标准；本页为 GenoAgent 框架下 11 个 LLM 骨干的端到端结果。'],

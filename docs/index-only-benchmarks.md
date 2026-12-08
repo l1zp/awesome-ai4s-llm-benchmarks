@@ -15,11 +15,22 @@
 - 超出自然科学范围：AI/ML 研究智能体、文献检索 / 综述 / 审稿、通用考试、通用安全、医疗临床、纯数学、机器人具身、非 LLM 蛋白 / 基因组 / DNA 基础模型等；
 - 范围内但属于“灰区”：论文无成绩表或只有图、只测自家或极少模型、无统一主指标或总分、模型名不可追溯、榜被截断、混入非 LLM 基线不可比等。
 
+## 本批新增 · 源突变效应数据集（无通用 LLM 可比总表）
+
+下列资源是 MutaBench 等评测的上游数据 / 专项模型榜，本身不以「多通用 LLM + 统一主指标总表」为发布形态，故只进索引、不做本站榜单；通用 LLM 对照见 **MutaBench** 八个官方零样本榜。
+
+| 名称 | 分类 | 原因 | 链接 | 依据 |
+|---|---|---|---|---|
+| ProteinGym | 源数据集 / 蛋白质适应性 | 官方榜以蛋白质专项模型为主，无本站口径下的通用 LLM 可比总表；LLM 对照见 MutaBench · Protein | https://proteingym.org/ | 官方站点 + MutaBench 论文引用 |
+| RNAGym | 源数据集 / RNA 适应性 | 同上（RNA 专项）；LLM 对照见 MutaBench · RNA | https://rnagym.org/ | 官方站点 + MutaBench 论文引用 |
+| BindingGYM | 源数据集 / 蛋白–蛋白相互作用突变 | PPI DMS 资源与专项基准，无通用 LLM 可比总表；LLM 对照见 MutaBench · Protein–Protein | https://www.biorxiv.org/content/10.1101/2024.12.03.626712v1 | 论文 + MutaBench 论文引用 |
+| AbAgym | 源数据集 / 抗体–抗原突变 | 力场 / ML 结合预测基准，无通用 LLM 可比总表；LLM 对照见 MutaBench 相互作用榜 | https://github.com/3BioCompBio/Abagym | 论文 / 代码 + MutaBench 论文引用 |
+
 ## 免责声明
 
 **分类为初步判断，部分未逐篇复核。** “依据”一栏说明每条分类的来源：“开过论文源码”（86 条）表示建榜过程中下载并检查过该论文的 arXiv LaTeX 源码，其中一部分由脚本统计源码表格得出（原因里注明“脚本”）；“索引描述”（208 条）表示只根据 README 索引里的标题、描述和链接做了合理归类，没有打开论文。拿不准的标为“待复核”，没有硬归类。
 
-生成日期：2026-12-08（Asia/Shanghai）· 未上榜总数：**294** · 机读版：[index-only-benchmarks.csv](index-only-benchmarks.csv)（列：name, category, reason, url, basis）
+生成日期：2026-12-08（Asia/Shanghai）· 未上榜总数：**298** · 机读版：[index-only-benchmarks.csv](index-only-benchmarks.csv)（列：name, category, reason, url, basis）
 
 ## 分类计数
 
@@ -35,6 +46,7 @@
 | 超出自然科学范围 · 纯数学 | 0 |
 | 超出自然科学范围 · 机器人具身 | 1 |
 | 超出自然科学范围 · 非 LLM 基础模型 | 1 |
+| 源突变效应数据集（无通用 LLM 可比总表） | 4 |
 | 超出自然科学范围 · 社会 / 行为科学 | 2 |
 | 论文无成绩表 / 结果只在图里 | 15 |
 | 只测自家或极少模型 | 11 |
