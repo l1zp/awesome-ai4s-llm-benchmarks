@@ -77,7 +77,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | BixBench · 2 个模型 · 3 种作答方式 · 选择题两列为图表估读 | Claude 3.5 Sonnet, **21%** | 开放作答 (%) |
 | DiscoveryBench · 3 种常规智能体 × 3 个 LLM · Oracle 配置单列 | CodeGen · GPT-4-0125-preview, **16.3** | DB-Real HMS (/ 100) |
 | HLE-Diamond · 官方公布 · 10 个模型 · 不使用工具 | Claude Fable 5.2, **74.3%** | Overall (%) |
-| HiPhO · 官方 PhyArena 榜 · 45 个模型/系统 · 13 场 2024–2025 奥赛 | Gemini-3-Pro, **42.7** | 平均分（13 场） (分) |
+| HiPhO · 官方 PhyArena 榜 · 45 个模型/系统 · 13 场 2024–2025 奥赛 | Gemini-3-Pro, **42.7** | 平均分（13 场） (pts) |
 | MLE-bench · 官方 GitHub 主榜 · 28 条智能体提交 · 75 个 Kaggle 竞赛 | Famou-Agent 2.0 · Gemini-3-Pro-Preview · 24h, **64.44%** | All (%) |
 | UGPhysics · 论文 v4 主表 · 33 个 LLM · 5,520 道中英双语题 | DeepSeek-R1, **56.34%** | Average (%) |
 | OlympicArena · 论文 v2 主表 · 3 种设置 · 7 个学科 | GPT-4o, **39.97%** | Overall (%) |
@@ -1658,7 +1658,7 @@ Each table below is copied from the official paper table, leaderboard or page li
 
 > 数值取自官方 PhyArena 排行榜页面（2026-12-08 抓取渲染后的表格；数据文件 data/hipho.json 标注版本 2025-09-16）。“平均分”为 13 场考试原始卷面分的算术平均（各场满分不同，与官网排序口径一致，我们已逐行复算核对）；金牌数为 13 场中达到官方人类金牌线的场次数。只评理论部分，实验题与作图题不计。每个模型跑 8 次取平均。P1 / P1-VL 系列与 PhysicsMinions 由上海人工智能实验室开发（即榜单维护方）。
 
-| Rank | Model / system | 平均分（13 场） (分) | 金牌场次（/13） (场) | IPhO 2025（满分 29.4） (分) |
+| Rank | Model / system | 平均分（13 场） (pts) | 金牌场次（/13） (golds) | IPhO 2025（满分 29.4） (pts) |
 | ---: | --- | ---: | ---: | ---: |
 | 1 | Gemini-3-Pro | 42.7 | 13 | 25.2 |
 | 2 | P1-VL-235B-A22B + PhysicsMinions | 40.9 | 12 | 22.1 |
@@ -1710,7 +1710,7 @@ Each table below is copied from the official paper table, leaderboard or page li
 
 [openai/mle-bench README 主排行榜（commit 507f92e）](https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/README.md#leaderboard) · 官方 GitHub 主榜 · 28 条智能体提交 · 75 个 Kaggle 竞赛 · sorted by **All** (higher is better).
 
-> 数值取自 MLE-bench 官方 README 主排行榜（固定在 commit 507f92e），指标为获得奖牌的竞赛比例（%），± 为官方给出的多种子标准误。条目按“智能体 · 所用 LLM · 运行时长”区分，同一智能体不同 LLM/时长分列。标“含补齐种子”的条目依官方脚注：未完成的随机种子按失败计分补齐。官方说明自 2026-04-24 起暂停接收新提交。README 中“Additional Leaderboard Submissions”（使用了测试集反馈、与主榜不可直接比较）未并入。注意 MLE-bench 是机器学习工程基准，不是自然科学基准，收录于本库的“AI 研究智能体”方向。
+> 数值取自 MLE-bench 官方 README 主排行榜（固定在 commit 507f92e），指标为获得奖牌的竞赛比例（%），± 为官方给出的多种子标准误。条目按“智能体 · 所用 LLM · 运行时长”区分，同一智能体不同 LLM/时长分列。标“padded seeds”的条目依官方脚注：未完成的随机种子按失败计分补齐。官方说明自 2026-04-24 起暂停接收新提交。README 中“Additional Leaderboard Submissions”（使用了测试集反馈、与主榜不可直接比较）未并入。注意 MLE-bench 是机器学习工程基准，不是自然科学基准，收录于本库的“AI 研究智能体”方向。
 
 | Rank | Model / system | All % | Low (= Lite) % | Medium % | High % |
 | ---: | --- | ---: | ---: | ---: | ---: |
@@ -1877,7 +1877,7 @@ Each table below is copied from the official paper table, leaderboard or page li
 
 > 数值由脚本从 arXiv v3 LaTeX 源码主表解析（表中每格为 \xxxscore{均值}{标准差} 宏，四次运行的均值 ± 标准差）。SA 为符号准确率（%），RMSLE 越低越好；“平均 SA”为 12 个领域、三种系统复杂度与三档难度的汇总平均，± 为论文给出的标准差。其余三列分别为 Vanilla Equation / Simple System / Complex System 设置下的 easy 档与 Complex System 的 hard 档。两种智能体配置分组排名，Token 消耗列未收录。
 
-| Rank | Model / system | 平均 SA % | 平均 RMSLE (越低越好) | Vanilla 方程 · easy SA % | 简单系统 · easy SA % | 复杂系统 · easy SA % | 复杂系统 · hard SA % |
+| Rank | Model / system | 平均 SA % | 平均 RMSLE (lower is better) | Vanilla 方程 · easy SA % | 简单系统 · easy SA % | 复杂系统 · easy SA % | 复杂系统 · hard SA % |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | | **Vanilla Agent（仅实验交互）** | | | | | | |
 | 1 | GPT-5 | 75.9 ± 1.260 | 0.2490 | 90.3 | 92.4 | 72.9 | 40.3 |

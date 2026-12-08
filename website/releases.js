@@ -1,0 +1,64 @@
+'use strict';
+
+// First verified public model release (including a public preview), not a
+// benchmark date or a later rollout. Date is UTC ISO calendar day. Aliases are
+// normalized names, not broad model families: a renamed model needs evidence.
+const MODEL_RELEASES = [
+  ['2026-11-18','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/','gemini 4 neon'],
+  ['2026-11-17','https://openai.com/index/introducing-gpt-6-2-astra-sol/','gpt 6.2 astra','gpt 6.2 sol'],
+  ['2026-11-16','https://docs.qwencloud.com/developer-guides/getting-started/latest-model?date=2026-11-16','qwen4 max','qwen 4 max'],
+  ['2026-11-09','https://www.anthropic.com/claude-fable-and-mythos-5-2','claude fable 5.2','claude mythos 5.2'],
+  ['2026-10-28','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/','gemini 4 carbon'],
+  ['2026-10-23','https://www.kimi.com/code/docs/en/kimi-code/whats-new.html','kimi k3.1 pro'],
+  ['2026-10-13','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/','gemini 4 argon'],
+  ['2026-10-12','https://research.meta.ai/blog/muse-wonder','muse wonder','muse wonder full'],
+  ['2026-10-07','https://www.anthropic.com/news/models','claude haiku 5.5'],
+  ['2026-09-29','https://openai.com/index/introducing-gpt-6-sol-and-luna/','gpt 6.1 sol'],
+  ['2026-09-28','https://www.anthropic.com/news/models','claude sonnet 5.5'],
+  ['2026-09-22','https://www.anthropic.com/claude-opus-5-5','claude opus 5.5'],
+  ['2026-09-22','https://openai.com/index/introducing-gpt-6-sol-and-luna/','gpt 6 sol','gpt 6 luna'],
+  ['2026-09-21','https://x.ai/news/grok-4-7','grok 4.7'],
+  ['2026-09-15','https://www.anthropic.com/news/models','claude fable 5.1','claude mythos 5.1'],
+  ['2026-09-10','https://api-docs.deepseek.com/news/news260910/','deepseek v4.1 flash'],
+  ['2026-09-03','https://openai.com/index/gpt-6-astra/','gpt 6 astra'],
+  ['2026-08-28','https://huggingface.co/zai-org/GLM-5.3/blob/7cda81930d6e4cef42f48555de830aa32ecdde28/README.md','glm 5.3'],
+  ['2026-08-11','https://developer.nvidia.com/blog/nvidia-nemotron-3-5-lightning-delivers-fast-accurate-specialized-task-execution-for-long-running-agents/','nemotron 3.5 lightning'],
+  ['2026-08-03','https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen3-8-max','qwen3.8 max','qwen 3.8 max'],
+  ['2026-07-31','https://www.minimax.io/blog/minimax-h3','minimax h3'],
+  ['2026-07-24','https://www.anthropic.com/news/models','claude opus 5'],
+  ['2026-07-16','https://www.kimi.com/en/help/agent/agent-overview','kimi k3'],
+  ['2026-06-26','https://openai.com/index/previewing-gpt-5-6-sol/','gpt 5.6 sol'],
+  ['2026-06-23','https://seed.bytedance.com/en/blog/seed2-1-officially-released-advancing-ai-productivity','seed2.1 pro','seed 2.1 pro','doubao seed2.1 pro','doubao seed 2.1 pro'],
+  ['2026-06-09','https://www.anthropic.com/news/models','claude fable 5','claude mythos 5'],
+  ['2026-06-01','https://www.minimax.io/blog/minimax-m3','minimax m3'],
+  ['2026-05-28','https://www.anthropic.com/news/models','claude opus 4.8'],
+  ['2026-05-19','https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/','gemini 3.5 flash'],
+  ['2026-04-24','https://api-docs.deepseek.com/news/news260424/','deepseek v4 pro','deepseek v4 flash'],
+  ['2026-04-23','https://openai.com/index/introducing-gpt-5-5/','gpt 5.5','gpt 5.5 pro'],
+  ['2026-02-19','https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/','gemini 3.1 pro'],
+  ['2025-12-02','https://docs.mistral.ai/resources/release-notes/2025-12-02-mistral-large-3-and-ministral-3-release','mistral large 3'],
+];
+
+const normalizeModel = name => name.normalize('NFKC').toLowerCase().replace(/[-_‐‑–—]+/g,' ').replace(/\s+/g,' ').trim();
+const RELEASE_PATTERNS = MODEL_RELEASES.flatMap(([date,url,...aliases]) => aliases.map(alias => {
+  const words = alias.split('.').join('\\.');
+  // Only match a complete model name. Keep variants and named snapshots
+  // unknown unless they have their own entry above.
+  const re = new RegExp('(?:^|[^\\w.])' + words + '(?=$|[^\\w.])(?! (?:preview|exp|experimental|full|pro|flash|mini|nano|lite|vision|max|plus|highspeed|latest|\\d{3,})(?:$|[^\\w.]))','i');
+  return {re,date,url};
+}));
+function findModelRelease(name) {
+  const label = normalizeModel(name);
+  const found = RELEASE_PATTERNS.filter(x => x.re.test(label));
+  if (!found.length || new Set(found.map(x => x.date+' '+x.url)).size > 1) return null;
+  const {date,url} = found[0];
+  return {date,url};
+}
+
+function sixMonthsBefore(now = new Date()) {
+  const y = now.getUTCFullYear(), m = now.getUTCMonth() - 6, day = now.getUTCDate();
+  const last = new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  return new Date(Date.UTC(y,m,Math.min(day,last))).toISOString().slice(0,10);
+}
+
+if (typeof module !== 'undefined') module.exports = {MODEL_RELEASES,findModelRelease,sixMonthsBefore};
