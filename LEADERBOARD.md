@@ -73,6 +73,9 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | SPIQA · 3 个测试集 · 14 个配置 | GPT-4o, **64.00** | test-A L3S (/ 100) |
 | SUPER · Expert 集 · 9 个智能体配置 | SWE-Agent · GPT-4o, **16.3%** | Accuracy (%) |
 | ScienceQA · 测试集 · 22 个配置 | GPT-3 (CoT) · 2-shot · QCM→ALE, **75.17%** | 平均 (%) |
+| BioMysteryBench · Anthropic 官方报告 · 5 个 Claude 模型 | Claude Mythos Preview, **82.6%** | Human-solvable (%) |
+| BixBench · 论文 v3 图 4 · 2 个模型 · 3 种作答方式 | Claude 3.5 Sonnet, **≈21.8%** | 开放作答 (%) |
+| DiscoveryBench · 4 种智能体 × 3 个 LLM | Reflexion (Oracle) · GPT-4o, **24.5** | DB-Real HMS (/ 100) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -1565,6 +1568,52 @@ Each table below is copied from the official paper table, leaderboard or page li
 | 20 | UnifiedQA SMALL · zero-shot · QCM→A | 45.79 | 47.78 | 40.49 | 46.00 |
 | 21 | C I only · train set · C I→A | 39.87 | 41.34 | 29.25 | 45.45 |
 | 22 | Q only · train set · Q→A | 39.85 | 41.34 | 27.22 | 47.00 |
+
+### BioMysteryBench
+
+[Anthropic 研究博客 · 图表数据标签](https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench) · Anthropic 官方报告 · 5 个 Claude 模型 · sorted by **Human-solvable** (higher is better).
+
+> 数值取自官方报告两张柱状图上印出的数据标签（非正文表格）；正文只明写了 Opus 4.6 约 77%，与图中 77.4% 一致。我们另用像素标定（0%/100% 网格线）量了柱长，与标签相差均不到 0.3 个百分点。Human-solvable 为 76 道至少一位专家能解的题，Human-difficult 为 23 道专家组没解出的题；均为每题 5 次的平均准确率，误差棒为 bootstrap（未收录）。只评测了 Claude 系列。
+
+| Rank | Model / system | Human-solvable % | Human-difficult % |
+| ---: | --- | ---: | ---: |
+| 1 | Claude Mythos Preview | 82.6 | 29.6 |
+| 2 | Claude Opus 4.7 | 78.9 | 27.0 |
+| 3 | Claude Opus 4.6 | 77.4 | 23.5 |
+| 4 | Claude Sonnet 4.6 | 71.8 | 19.1 |
+| 5 | Claude Haiku 4.5 | 36.8 | 5.2 |
+
+### BixBench
+
+[论文 v3 · 图 4（图表数字化）](https://arxiv.org/abs/2503.00096v3) · 论文 v3 图 4 · 2 个模型 · 3 种作答方式 · sorted by **开放作答** (higher is better).
+
+> 数值系从官方图表数字化读取的近似值，非官方公布的精确数字。原图：https://arxiv.org/html/2503.00096v3/figures/bixbenchresults_format_comparison.png （论文图 4）。做法：以 y 轴 0.0–0.4 刻度线做像素标定（约 17.6 像素 / 1 个百分点），量柱顶位置换算，保留一位小数，误差约 ±0.3 个百分点。正文只写了开放作答下 Claude 3.5 Sonnet 21%、GPT-4o 15%（四舍五入）。三列为开放作答、带拒答选项的选择题、无拒答选项的选择题；图中随机基线分别为 20% 和 25%（后两种）。仓库 Future-House/BixBench 的 v1.5 结果图与此图相同。
+
+| Rank | Model / system | 开放作答 % | 选择题（可拒答） % | 选择题（不可拒答） % |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Claude 3.5 Sonnet | ≈21.8 | ≈24.8 | ≈40.2 |
+| 2 | GPT-4o | ≈15.7 | ≈20.7 | ≈32.7 |
+
+### DiscoveryBench
+
+[论文 v1 · 图 4 左（PDF）](https://arxiv.org/pdf/2407.01725v1) · 4 种智能体 × 3 个 LLM · sorted by **DB-Real HMS** (higher is better).
+
+> HMS（假设匹配得分，0–100）。论文图 4 左侧其实是嵌在图里的数字表格，数值取自 PDF 文字层（精确值，非图表估读），已对照渲染图核对。DB-Real 为真实数据集任务，DB-Synth 为合成任务；Reflexion (Oracle) 在每轮结束后会拿到 oracle HMS 作反馈，不算公平对比。NoDataGuess 基线（不看数据只猜，DB-Real：GPT-4o 0.0、GPT-4p 4.7、Llama-3 11.5）没有 DB-Synth 成绩，未收录。
+
+| Rank | Model / system | DB-Real HMS (/ 100) | DB-Synth HMS (/ 100) |
+| ---: | --- | ---: | ---: |
+| 1 | Reflexion (Oracle) · GPT-4o | 24.5 | 15.7 |
+| 2 | Reflexion (Oracle) · Llama-3-70B | 22.5 | 23.2 |
+| 3 | Reflexion (Oracle) · GPT-4-0125-preview | 19.5 | 12.9 |
+| 4 | CodeGen · GPT-4-0125-preview | 16.3 | 8.7 |
+| 5 | React · GPT-4-0125-preview | 15.6 | 7.4 |
+| 6 | CodeGen · GPT-4o | 15.5 | 14.1 |
+| 7 | React · GPT-4o | 15.4 | 11.6 |
+| 7 | DataVoyager · GPT-4o | 15.4 | 5.7 |
+| 9 | DataVoyager · GPT-4-0125-preview | 13.9 | 6.9 |
+| 10 | React · Llama-3-70B | 13.5 | 12.0 |
+| 11 | CodeGen · Llama-3-70B | 12.1 | 10.9 |
+| 12 | DataVoyager · Llama-3-70B | 11.5 | 11.7 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 

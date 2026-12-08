@@ -4,7 +4,7 @@ const make=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefine
 const target=()=>SCORES.find(d=>d.id===location.hash.slice(1))||SCORES[4];
 let view=target(), metric=view.metric, asc=false;
 const zh={Biology:'生物学',Chemistry:'化学',Physics:'物理学',Astronomy:'天文学','Earth science':'地球科学',Engineering:'工程'};
-const fmt=(d,v,m)=>v.toFixed(d.dec?d.dec[m]:d.id==='stem'?3:d.id==='rxn'?2:1)+(d.units[m]==='%'?'%':'');
+const fmt=(d,v,m)=>(d.approx?'≈':'')+v.toFixed(d.dec?d.dec[m]:d.id==='stem'?3:d.id==='rxn'?2:1)+(d.units[m]==='%'?'%':'');
 const scaleEnd=(d,m,max)=>d.scale&&d.scale[m]?d.scale[m]:/^\/ \d+$/.test(d.units[m])&&+d.units[m].slice(2)<=10?+d.units[m].slice(2):d.id==='stem'?4:d.id==='rxn'?Math.ceil(max/5)*5||5:Math.ceil(max/20)*20||20;
 function choose(d,updateHash=true){
   view=d;metric=d.metric;asc=false;el('query').value='';
