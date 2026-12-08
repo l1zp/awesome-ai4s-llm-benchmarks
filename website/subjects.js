@@ -146,6 +146,15 @@ const SUBJECT_TAGS = {
   chemargus:'chemistry',
   mattools:'materials computing',
   weatherarchive:'earth',
+  agmmu:'biology',
+  agrobench:'biology',
+  seedbench:'biology',
+  mirage:'biology',
+  agromind:'biology earth',
+  agrieval:'biology',
+  agrocot:'biology',
+  agrotools:'biology',
+  agrigym:'biology',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }

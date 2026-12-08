@@ -1669,5 +1669,95 @@ const BENCH_DETAILS = {
       "scope": "We introduce WeatherArchive-Bench, the first benchmark for evaluating retrieval-augmented generation (RAG) systems on historical weather archives.",
       "access": ""
     }
+  },
+  "agmmu": {
+    "focus": "评估视觉语言模型在知识密集的农业领域的多模态理解能力。",
+    "scope": "题目来自真实农户与专家问答，覆盖病害、虫害、物种、管理与症状 5 类，分开放题与选择题；本页为 12 个 VLM 的得分。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Agricultural Multimodal Understanding Benchmark",
+      "scope": "We present AgMMU, a challenging real-world benchmark for evaluating and advancing vision-language models (VLMs) in the knowledge-intensive domain of agriculture.",
+      "access": ""
+    }
+  },
+  "agrobench": {
+    "focus": "以农学专家标注的题目评估视觉语言模型的农业能力。",
+    "scope": "覆盖病害识别与管理、害虫与杂草识别、作物管理、农机问答与传统方法 7 个主题；本页为 12 个 VLM 在图像输入下的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Vision-Language Model Benchmark in Agriculture",
+      "scope": "We introduce AgroBench (Agronomist AI Benchmark), a benchmark for evaluating VLM models across seven agricultural topics, covering key areas in agricultural engineering and relevant to real-world farming.",
+      "access": ""
+    }
+  },
+  "seedbench": {
+    "focus": "面向种子科学与育种的多任务 LLM 基准。",
+    "scope": "由育种专家参与构建，覆盖基因信息、基因功能与品种选育等 10 个子类、11 种题型；本页为 26 个 LLM 的平均得分。",
+    "access": "",
+    "en": {
+      "focus": "A Multi-task Benchmark for Evaluating Large Language Models in Seed Science",
+      "scope": "We introduce SeedBench -- the first multi-task benchmark specifically designed for seed science. ACL 2025.",
+      "access": ""
+    }
+  },
+  "mirage": {
+    "focus": "评估多模态模型在农业专家咨询场景中的识别与决策推理能力。",
+    "scope": "题目源自真实用户与农业专家的咨询对话，含物种识别与管理建议任务；本页为 MMST Standard 上 22 个 VLM 的识别准确率与管理综合分。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Multimodal Information-Seeking and Reasoning in Agricultural Expert-Guided Conversations",
+      "scope": "We introduce MIRAGE, a new benchmark for multimodal expert-level reasoning and decision-making in consultative interaction settings. NeurIPS 2025.",
+      "access": ""
+    }
+  },
+  "agromind": {
+    "focus": "评估多模态大模型对农业遥感场景的理解能力。",
+    "scope": "覆盖空间感知、物体理解、场景理解与场景推理 4 个维度 13 类任务；本页为 24 个多模态模型的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Can Large Multimodal Models Understand Agricultural Scenes? Benchmarking with AgroMind",
+      "scope": "We introduce AgroMind, a comprehensive agricultural remote sensing benchmark covering four task dimensions: spatial perception, object understanding, scene understanding, and scene reasoning, with a total of 13 task types, ranging from crop identification and health monitoring to environmental analysis. We curate a high-quality evaluation set by…",
+      "access": ""
+    }
+  },
+  "agrieval": {
+    "focus": "面向中文农业知识的综合 LLM 基准。",
+    "scope": "覆盖植物生产、水产、草学、中药材、林学与动物科学等领域；本页为 51 个 LLM 在零样本领域选择题上的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Chinese Agricultural Benchmark for Large Language Models",
+      "scope": "To mitigate this issue, we propose AgriEval, the first comprehensive Chinese agricultural benchmark with three main characteristics: (1) Comprehensive Capability Evaluation.",
+      "access": ""
+    }
+  },
+  "agrocot": {
+    "focus": "以带链式推理标注的农业视觉问答评估 VLM 的推理能力。",
+    "scope": "覆盖定量分析、空间分析、目标检测、作物管理与环境管理 5 个维度；本页为 26 个 VLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Chain-of-Thought Benchmark for Evaluating Reasoning in Vision-Language Models for Agriculture",
+      "scope": "We introduce AgroCoT, a VQA dataset that integrates Chain-of-Thought (CoT) reasoning, specifically designed to evaluate the reasoning capabilities of VLMs.",
+      "access": ""
+    }
+  },
+  "agrotools": {
+    "focus": "评估工具增强的多模态智能体完成农业任务的能力。",
+    "scope": "539 道题配合 1097 张农业图像与 14 个可执行农业工具，按逐步、无工具与端到端三种模式评测；本页为 13 个 VLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Tool-Augmented Multimodal Agents in Agriculture",
+      "scope": "AgroTools contains 539 question-answer instances paired with 1,097 heterogeneous agricultural images, spanning five task families and an executable environment of 14 agricultural tools.",
+      "access": ""
+    }
+  },
+  "agrigym": {
+    "focus": "在可执行环境中评估多模态智能体进行农业咨询时的证据落地与工具使用。",
+    "scope": "将农业咨询建模为多步智能体-环境交互，分别评估最终建议质量与过程可靠性；本页为 10 个 VLM 智能体的得分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Evidence-Grounded Tool-Use in Multimodal Agents for Agricultural Consultations",
+      "scope": "We introduce AgriGym, an executable benchmark that models agricultural consultation as a multi-step agent-environment interaction.",
+      "access": ""
+    }
   }
 };

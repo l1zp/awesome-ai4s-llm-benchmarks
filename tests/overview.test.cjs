@@ -231,12 +231,13 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   // Batch 3f adds SciHorizon-GENE and From Macro to Micro (biology-tagged, no Anthropic rows inside the recent window), so 41 boards are hidden.
   // Batch 3g adds SciPredict, BioPhys-Bridge and Bio-VQA (biology-tagged; no Anthropic rows dated inside the recent window), so 44 boards are hidden.
   // Batch 3h adds GenomeQA and PhageBench (biology-tagged; no Anthropic rows dated inside the recent window), so 46 boards are hidden.
+  // Batch 3i adds nine agriculture / plant-science boards tagged biology (AgMMU, AgroBench, SeedBench, MIRAGE, AgroMind, AgriEval, AgroCoT, AgroTools, AgriGym); none has Anthropic rows dated inside the recent window, so 55 boards are hidden.
   assert.equal(header.length,6);
   assert.ok(header.includes('tbscience'));
   assert.ok(header.includes('see')&&header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(!header.includes('stem')&&!header.includes('frontier'));
   assert.equal(el('ov-body').children.length,11);
-  assert.match(el('ov-count').textContent,/隐藏 46/);
+  assert.match(el('ov-count').textContent,/隐藏 55/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');
