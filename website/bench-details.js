@@ -1259,5 +1259,115 @@ const BENCH_DETAILS = {
       "scope": "We introduce SciVQR, a multimodal benchmark covering 54 subfields in mathematics, physics, chemistry, geography, astronomy, and biology.",
       "access": ""
     }
+  },
+  "physicsarena": {
+    "focus": "从变量识别、物理过程建模与解题推导三个维度评估多模态模型的物理推理。",
+    "scope": "多模态物理推理基准；本页为解题推导任务上 14 个 MLLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "The First Multimodal Physics Reasoning Benchmark Exploring Variable, Process, and Solution Dimensions",
+      "scope": "We introduce PhysicsArena, the first multimodal physics reasoning benchmark designed to holistically evaluate MLLMs across three critical dimensions: variable identification, physical process formulation, and solution derivation.",
+      "access": ""
+    }
+  },
+  "prismphysics": {
+    "focus": "以因果 DAG 对物理推理做过程级评测，同时考察步骤与最终答案。",
+    "scope": "复杂物理题的过程级评测框架，分易、中、难三档；本页为主表中文本 LLM 与多模态模型的步骤级与最终答案准确率。",
+    "access": "",
+    "en": {
+      "focus": "Causal DAG-Based Process Evaluation for Physics Reasoning",
+      "scope": "We introduce PRISM-Physics, a process-level evaluation framework and benchmark for complex physics reasoning problems.",
+      "access": ""
+    }
+  },
+  "insitubench": {
+    "focus": "考察多模态模型对原位科学过程观测的理解与推理。",
+    "scope": "基于原始观测的过程型科学理解任务，含多帧图像与视频两类输入；本页为主表 13 个 MLLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking MLLMs for In-Situ Scientific Process Understanding",
+      "scope": "We introduce InSitu-Bench, a dedicated benchmark for in-situ scientific process reasoning.",
+      "access": ""
+    }
+  },
+  "liveproteinbench": {
+    "focus": "以无污染的多模态任务评估 LLM 的蛋白质性质与功能预测能力。",
+    "scope": "12 项蛋白质任务，覆盖功能注释、结构定位与理化性质，数据取自主流模型知识截止之后；本页为 17 个模型的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Contamination-Free Benchmark for Assessing Models' Specialized Capabilities in Protein Science",
+      "scope": "To resolve these issues, we introduce LiveProteinBench, a contamination-free, multimodal benchmark of 12 tasks for evaluating LLM performance on protein property and function prediction.",
+      "access": ""
+    }
+  },
+  "discoverphysics": {
+    "focus": "考察 LLM 智能体在反事实模拟世界中发现运动定律的能力。",
+    "scope": "交互式基准：模拟世界的物理规律刻意偏离现实，智能体需通过实验发现规律；本页为 11 个 LLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking LLMs for Out-of-the-Box Scientific Thinking",
+      "scope": "We introduce DiscoverPhysics, an interactive benchmark that asks a LLM agent to discover the laws of motion of a simulated world whose physics deliberately deviates from our own.",
+      "access": ""
+    }
+  },
+  "astromlab1": {
+    "focus": "首个天文学专用基准，评估闭源与开源 LLM 的天文知识。",
+    "scope": "天文选择题基准；本页为论文表 1 与表 2 中闭源与开源权重模型的平均准确率。",
+    "access": "",
+    "en": {
+      "focus": "Astronomy knowledge QA for proprietary and open-weight LLMs",
+      "scope": "We present a comprehensive evaluation of proprietary and open-weights large language models using the first astronomy-specific benchmarking dataset.",
+      "access": ""
+    }
+  },
+  "weatherqa": {
+    "focus": "考察多模态模型综合多种气象要素推理并预测强对流天气的能力。",
+    "scope": "首个面向强对流天气推理的多模态数据集；本页为受影响区域选择题上 6 个多模态模型的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Can Multimodal Language Models Reason about Severe Weather?",
+      "scope": "We introduce WeatherQA, the first multimodal dataset designed for machines to reason about complex combinations of weather parameters (a.k.a., ingredients) and predict severe weather in real-world scenarios.",
+      "access": ""
+    }
+  },
+  "chemcost": {
+    "focus": "考察工具增强的 LLM 智能体估算化学反应采购成本的能力。",
+    "scope": "给定反应信息，智能体需检索并汇总各组分价格得出单位产物成本；本页为主表 12 个智能体在干净与加噪输入下的结果。",
+    "access": "",
+    "en": {
+      "focus": "Can Agents Price a Reaction? Evaluating LLMs on Chemical Cost Reasoning",
+      "scope": "Large Language Models (LLMs) have become increasingly capable as tool-using agents, with benchmarks spanning diverse general agentic tasks.",
+      "access": ""
+    }
+  },
+  "specvqa": {
+    "focus": "考察多模态模型对科学谱图的信息提取与领域推理能力。",
+    "scope": "620 张来自同行评审文献的谱图、3,100 道问答，分描述性与推理两级、中英双语；本页为论文排行榜的 20 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Spectral Understanding and Visual Question Answering in Scientific Images",
+      "scope": "SpecVQA contains 620 figures and 3100 QA pairs curated from peer-reviewed literature, targeting both direct information extraction and domain-specific reasoning.",
+      "access": ""
+    }
+  },
+  "polyreal": {
+    "focus": "以真实科研实践为基础，评估多模态模型在高分子实验全流程中的能力。",
+    "scope": "覆盖基础知识应用、实验室安全、实验机理、原始数据分析与性能应用 5 个环节；本页为论文主表的 15 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Real-World Polymer Science Workflows",
+      "scope": "We introduce PolyReal, a novel multimodal benchmark grounded in real-world scientific practices to evaluate MLLMs on the full lifecycle of polymer experimentation.",
+      "access": ""
+    }
+  },
+  "cheminsight": {
+    "focus": "考察 LLM 在需要多步推理与结构化化学理解的任务上的表现。",
+    "scope": "化学多步推理基准，以 Scope 与 Depth 两类归一化得分衡量；本页为论文表中各模型与推理模式的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Benchmark for Evaluating and Diagnosing Chemistry Understanding and Reasoning in Large Language Models",
+      "scope": "We introduce ChemInsight, a benchmark designed to evaluate large language models (LLMs) on chemistry tasks that require multi-step reasoning and structured chemical understanding.",
+      "access": ""
+    }
   }
 };

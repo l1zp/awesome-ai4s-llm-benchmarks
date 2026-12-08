@@ -105,6 +105,17 @@ const SUBJECT_TAGS = {
   physfieldbench:'physics',
   chemexplain:'chemistry',
   scivqr:'general math physics chemistry biology earth',
+  physicsarena:'physics',
+  prismphysics:'physics',
+  insitubench:'general chemistry materials',
+  liveproteinbench:'biology',
+  discoverphysics:'physics',
+  astromlab1:'physics',
+  weatherqa:'earth',
+  chemcost:'chemistry',
+  specvqa:'chemistry materials',
+  polyreal:'materials chemistry',
+  cheminsight:'chemistry',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }
