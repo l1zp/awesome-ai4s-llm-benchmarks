@@ -669,5 +669,25 @@ const BENCH_DETAILS = {
       "scope": "264 tasks across six domains, derived from published papers, plus 903 synthetic tasks for controlled complexity studies. Open-ended answers are scored with a facet-based evaluation.",
       "access": ""
     }
+  },
+  "tbscience": {
+    "focus": "评测终端智能体能否完成经过专家设计的科学研究工作。",
+    "scope": "0.1 版有 70 项任务，涵盖生命、物理、地球、数学和工程科学；按任务对应的测试评分。",
+    "access": "0.1 版任务有公开发布。这里展示首发公告的成绩，不将持续更新的 Harbor 榜单或独立测试混入。",
+    "en": {
+      "focus": "Terminal-based AI agents on expert-curated scientific research workflows (Stanford / Terminal-Bench & Harbor team)",
+      "scope": "Release 0.1 has 70 tasks across the life, physical, Earth, mathematical and engineering sciences, each graded by task-specific tests. A continuous benchmark: later releases add and retire tasks.",
+      "access": "The 0.1 task release is public. Scores here are from the launch announcement, not the rolling Harbor leaderboard or separate evaluations."
+    }
+  },
+  "critpt": {
+    "focus": "考察研究级的前沿物理推理，用可机器验证的答案评分。",
+    "scope": "初始数据含 71 项综合挑战、190 个检查点；现行 v2 榜单使用 70 个测试挑战。",
+    "access": "作者公开了数据入口和评测代码。本页成绩来自 v2 榜单，不与论文早期数据版本混排。",
+    "en": {
+      "focus": "Research-level frontier physics reasoning (Argonne / UIUC and 50+ physics researchers)",
+      "scope": "71 composite research challenges decomposed into 190 checkpoints, written from contributors' own unpublished research with machine-verifiable answers. The actively maintained v2 leaderboard uses 70 test challenges.",
+      "access": "The authors provide a public data release and evaluation code. This page uses the v2 leaderboard, not the paper’s earlier dataset."
+    }
   }
 };

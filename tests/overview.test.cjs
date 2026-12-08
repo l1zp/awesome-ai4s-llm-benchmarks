@@ -227,10 +227,11 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   select('ov-provider','Anthropic');
   select('ov-subject','biology');
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
-  assert.equal(header.length,3);
+  assert.equal(header.length,4);
+  assert.ok(header.includes('tbscience'));
   assert.ok(header.includes('see'));
   assert.ok(!header.includes('stem')&&!header.includes('frontier'));
-  assert.equal(el('ov-body').children.length,4);
+  assert.equal(el('ov-body').children.length,6);
   assert.match(el('ov-count').textContent,/隐藏 28/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
@@ -253,4 +254,22 @@ test('matching columns respect both candidate order and the retained rows',()=>{
   const result=compactMatrix(columns,[a,b]);
   assert.deepEqual(result.columns.map(x=>x.board.id),['a']);
   assert.deepEqual(result.models,[a]);
+});
+
+
+test('TB-Science and CritPt preserve published score snapshots and render bilingual profiles',()=>{
+  const {el,tab}=page('#tbscience');
+  const tb=scores.find(x=>x.id==='tbscience'), cp=scores.find(x=>x.id==='critpt');
+  assert.equal(tb.rows.length,9); assert.equal(cp.rows.length,11);
+  assert.match(el('bench-data').textContent,/70 项任务/);
+  assert.match(flat(el('rows')),/30\.0%/);
+  el('lang-en').on.click();
+  assert.match(el('bench-metric').textContent,/Resolution rate/);
+  assert.match(el('note').textContent,/three independent trials/);
+  tab('critpt');
+  assert.match(el('bench-metric').textContent,/Challenge accuracy/);
+  assert.match(flat(el('rows')),/83\.1%/);
+  assert.match(el('note').textContent,/five runs on each of 70/);
+  assert.match(flat(el('bench-subjects')),/Physics/);
+  assert.equal(findModelRelease('gpt-6-1-sol')?.date,findModelRelease('GPT-6.1 Sol')?.date);
 });

@@ -76,6 +76,8 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | BioMysteryBench · Anthropic 官方报告 · 5 个 Claude 模型 | Claude Mythos Preview, **82.6%** | Human-solvable (%) |
 | BixBench · 2 个模型 · 3 种作答方式 · 选择题两列为图表估读 | Claude 3.5 Sonnet, **21%** | 开放作答 (%) |
 | DiscoveryBench · 3 种常规智能体 × 3 个 LLM · Oracle 配置单列 | CodeGen · GPT-4-0125-preview, **16.3** | DB-Real HMS (/ 100) |
+| Terminal-Bench-Science · TB-Science 0.1 · 70 个任务 · 9 个模型 + 智能体 | Claude Opus 5 · Claude Code, **30.0%** | 解决率 (%) |
+| CritPt · CritPt v2 · 70 个测试挑战 · 11 个模型 | gpt-6-astra, **83.1%** | 挑战准确率 (%) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -1618,6 +1620,44 @@ Each table below is copied from the official paper table, leaderboard or page li
 | — | Reflexion (Oracle) · GPT-4o | 24.5 | 15.7 |
 | — | Reflexion (Oracle) · Llama-3-70B | 22.5 | 23.2 |
 | — | Reflexion (Oracle) · GPT-4-0125-preview | 19.5 | 12.9 |
+
+### Terminal-Bench-Science
+
+[官方公告 · 成绩表](https://www.tbench.ai/news/terminal-bench-science-0-1) · TB-Science 0.1 · 70 个任务 · 9 个模型 + 智能体 · sorted by **解决率** (higher is better).
+
+> 取自官方公告（TB-Science 0.1）的成绩表：每行为“模型 · 智能体”，分数为解决率（resolution rate），每个模型在全部 70 个任务上各跑 3 次独立试验。任务覆盖生命、物理、地球、数学和工程科学，由 Stanford 研究者牵头、Terminal-Bench / Harbor 团队与各领域科学家共建。注意：官方 Harbor leaderboard（https://hub.harborframework.com/orgs/terminal-bench-science/datasets/terminal-bench-science?leaderboard=v0-1-eval&tab=leaderboard）会持续加入更新模型的分数；Artificial Analysis（https://artificialanalysis.ai/evaluations/terminal-bench-science）另用 mini-swe-agent harness 做了独立评测（pass@1，三次平均）。三者的 harness 和模型集不同，此处只收公告表，不与另外两处的分数混排。
+
+| Rank | Model / system | 解决率 % |
+| ---: | --- | ---: |
+| 1 | Claude Opus 5 · Claude Code | 30.0 |
+| 2 | GPT-5.6 Sol · Codex | 22.4 |
+| 3 | Claude Fable 5 · Claude Code | 21.4 |
+| 4 | Claude Opus 4.8 · Claude Code | 10.5 |
+| 5 | GPT-5.6 Terra · Codex | 8.6 |
+| 6 | GLM 5.3 · Claude Code | 8.1 |
+| 7 | Kimi K3 · Claude Code | 7.1 |
+| 7 | Grok 4.6 · Grok Build | 7.1 |
+| 9 | GPT-5.6 Luna · Codex | 3.3 |
+
+### CritPt
+
+[官方排行榜（GitHub / critpt.com）](https://github.com/CritPt-Benchmark/CritPt) · CritPt v2 · 70 个测试挑战 · 11 个模型 · sorted by **挑战准确率** (higher is better).
+
+> 取自 CritPt 官方 v2 排行榜（GitHub README，与 critpt.com 同表）：挑战准确率为 70 个测试挑战各跑 5 次的平均准确率。模型名照抄官方写法。题目由 50 多位物理研究者依据自己未发表的研究编写，覆盖凝聚态、量子、天体、高能等方向。论文（arXiv:2509.26574）表 3 是旧版数据集上的早期结果，Artificial Analysis 另有独立评测（https://artificialanalysis.ai/evaluations/critpt-v2），口径不同，均未混入。
+
+| Rank | Model / system | 挑战准确率 % |
+| ---: | --- | ---: |
+| 1 | gpt-6-astra | 83.1 |
+| 2 | gpt-6-1-sol | 82.0 |
+| 3 | claude-opus-5-5 | 77.7 |
+| 4 | gpt-5-6-sol | 74.9 |
+| 5 | muse-wonder-full | 73.1 |
+| 6 | gemini-4-argon | 72.9 |
+| 7 | claude-fable-5-1 | 72.0 |
+| 8 | muse-wonder | 69.7 |
+| 9 | grok-4-7 | 50.6 |
+| 10 | deepseek-v4-1-flash-1017 | 50.0 |
+| 11 | gpt-5 | 28.9 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
