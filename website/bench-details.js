@@ -1369,5 +1369,105 @@ const BENCH_DETAILS = {
       "scope": "We introduce ChemInsight, a benchmark designed to evaluate large language models (LLMs) on chemistry tasks that require multi-step reasoning and structured chemical understanding.",
       "access": ""
     }
+  },
+  "qiskithumaneval": {
+    "focus": "评估代码 LLM 用 Qiskit 量子 SDK 生成可运行量子程序的能力。",
+    "scope": "101 道人工整理的 Qiskit 编程题，以单元测试判定；本页为 6 个代码 LLM 的 pass@1，并列通用 HumanEval 作对照。",
+    "access": "",
+    "en": {
+      "focus": "An Evaluation Benchmark For Quantum Code Generative Models",
+      "scope": "We introduce and use the Qiskit HumanEval dataset, a hand-curated collection of tasks designed to benchmark the ability of Large Language Models (LLMs) to produce quantum code using Qiskit - a quantum SDK.",
+      "access": ""
+    }
+  },
+  "qiskitquantumkatas": {
+    "focus": "把微软 QuantumKatas 量子计算练习改编为 Qiskit 任务，评估 LLM 的量子编程能力。",
+    "scope": "350 道任务、26 个类别，覆盖基础量子门、Grover 等算法、纠错、密钥分发与量子博弈；本页为 16 个 LLM 的最佳配置与平均通过率。",
+    "access": "",
+    "en": {
+      "focus": "Adapting Microsoft's Quantum Computing exercises for LLM evaluation",
+      "scope": "The resulting benchmark comprises 350 tasks across 26 categories, spanning fundamental gates through advanced algorithms (Grover's, Simon's, Deutsch-Jozsa), error correction, key distribution, and quantum games.",
+      "access": ""
+    }
+  },
+  "cllmate": {
+    "focus": "以环境新闻与 ERA5 再分析数据对齐，评估多模态模型的天气与气候事件预测。",
+    "scope": "首个天气气候事件预测多模态数据集，基于 26,156 篇环境新闻；本页为 18 个 MLLM 在现象与后果分类上的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Benchmark for Weather and Climate Events Forecasting",
+      "scope": "We present CLLMate, the first multimodal dataset for WCEF, using 26,156 environmental news articles aligned with ERA5 reanalysis data.",
+      "access": ""
+    }
+  },
+  "terrabench": {
+    "focus": "考察 LLM 智能体在异构地球系统数据上调用科学工具进行有据推理的能力。",
+    "scope": "基于 TerraAgent 可执行框架，覆盖环境数据检索、地理空间处理、模拟与计算；本页为主表 17 个 LLM 的工具使用与数值答案得分。",
+    "access": "",
+    "en": {
+      "focus": "Can Agents Reason Over Heterogeneous Earth-System Data?",
+      "scope": "We introduce TerraBench, a benchmark for grounded Earth-science reasoning, built on TerraAgent, a ReAct-style executable framework that interleaves reasoning, tool calls, and observations to couple LLM planning with scientific tools for environmental retrieval, geospatial processing, simulation, and artifact-backed computation.",
+      "access": ""
+    }
+  },
+  "wximpactbench": {
+    "focus": "评估 LLM 理解灾害性天气社会影响的能力。",
+    "scope": "基于历史文献构建的灾害性天气影响多标签分类基准，覆盖 6 类社会影响；本页为 11 个 LLM 在零样本与单样本设置下的 F1。",
+    "access": "",
+    "en": {
+      "focus": "A Disruptive Weather Impact Understanding Benchmark for Evaluating Large Language Models",
+      "scope": "Then, we propose WXImpactBench, the first benchmark for evaluating the capacity of LLMs on disruptive weather impacts. ACL 2025.",
+      "access": ""
+    }
+  },
+  "arcticqa": {
+    "focus": "评估 LLM 在北极科学问答中正确回答与在证据缺失时恰当拒答的能力。",
+    "scope": "ArcticQA 含 194 道源自北极一手研究的题目，并设置答案缺失条件；本页为 8 个 LLM 的准确率与拒答指标。",
+    "access": "",
+    "en": {
+      "focus": "A Dataset and Benchmark for LLM Abstention in Arctic Science",
+      "scope": "We introduce ArcticQA, a dataset of 194 questions derived from primary Arctic research, with automated checks of answer support and distractor contradiction against source evidence.",
+      "access": ""
+    }
+  },
+  "molquest": {
+    "focus": "以真实化学实验数据评估 LLM 智能体在分子结构解析中的溯因推理。",
+    "scope": "智能体需多轮获取谱图等实验数据并推断分子结构；本页为主表 12 个 LLM 在智能体与基线设置下的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Agentic Evaluation of Abductive Reasoning in Chemical Structure Elucidation",
+      "scope": "We introduce MolQuest, a novel agent-based evaluation framework for molecular structure elucidation built upon authentic chemical experimental data.",
+      "access": ""
+    }
+  },
+  "scihorizongene": {
+    "focus": "评估 LLM 从基因知识到功能理解的生命科学推理能力。",
+    "scope": "整合 19 万余个人类基因知识、54 万余道题，覆盖细胞类型注释、功能解释与机制分析等场景；本页为主表 24 个通用与生物医学 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking LLM for Life Sciences Inference from Gene Knowledge to Functional Understanding",
+      "scope": "The benchmark integrates curated knowledge for over 190K human genes and comprises more than 540K questions covering diverse gene-to-function reasoning scenarios relevant to cell type annotation, functional interpretation, and mechanism-oriented analysis.",
+      "access": ""
+    }
+  },
+  "macromicro": {
+    "focus": "评估视觉语言模型在分子层面的微观空间智能。",
+    "scope": "16.3 万道问答、58.7 万张图像，来自约 4,000 个分子结构，含 9 类任务；本页为主表 10 个 VLM 的各任务得分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Microscopic Spatial Intelligence on Molecules via Vision-Language Models",
+      "scope": "This framework features over 163,000 question-answer pairs and 587,000 images derived from approximately 4,000 molecular structures, covering nine complementary tasks that evaluate abilities ranging from elementary spatial transformations to complex relational identifications.",
+      "access": ""
+    }
+  },
+  "climateviz": {
+    "focus": "以真实科学图表为证据，评估多模态模型的气候科学事实核查能力。",
+    "scope": "基于气候科学图表的事实核查基准；本页为 6 个 MLLM 在零样本与少样本、两种输入与两种输出格式下的准确率与 F1。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Statistical Reasoning and Fact Verification on Scientific Charts",
+      "scope": "ClimateViz contains 49,862 claims linked to 2,896 visualizations, each labeled as support, refute, or not enough information.",
+      "access": ""
+    }
   }
 };

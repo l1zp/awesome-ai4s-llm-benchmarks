@@ -116,6 +116,16 @@ const SUBJECT_TAGS = {
   specvqa:'chemistry materials',
   polyreal:'materials chemistry',
   cheminsight:'chemistry',
+  qiskithumaneval:'computing physics',
+  qiskitquantumkatas:'computing physics',
+  cllmate:'earth',
+  terrabench:'earth',
+  wximpactbench:'earth',
+  arcticqa:'earth',
+  molquest:'chemistry',
+  scihorizongene:'biology',
+  macromicro:'chemistry biology',
+  climateviz:'earth',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }
