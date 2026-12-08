@@ -34,3 +34,9 @@ The “大厂模型总览” in `overview.js` reads the same `SCORES` array as t
 Each benchmark card opens a short task description, evaluation scope, access caveat and score interpretation before the results. The general profiles come from the root README catalogue; selected benchmarks have Chinese editorial notes in `scripts/build-bench-details.cjs`. If access is not verified in a profile, the UI says so rather than inferring availability from a paper or code link.
 
 After editing the catalogue or adding a scored benchmark, run `node scripts/build-bench-details.cjs` from the repo root. GitHub Pages regenerates the metadata before its tests and deploy. If a score board uses a short label, map its stable board ID to the exact catalogue row in the generator's aliases.
+
+## Language switch
+
+Chinese is the default. The English/中文 control saves the preference in browser storage without resetting the selected benchmark, metric or filters. A shared URL can initialize the locale with `?lang=en` or `?lang=zh`; benchmark hashes still work. Proper names, dataset IDs, citations and scores are not translated.
+
+UI labels live in `website/index.html` (with `data-en*` equivalents), and the behavior is in `website/i18n.js`. Each scored benchmark needs a complete English entry in `website/bench-locales.js`; profile localization is generated from the root catalogue and the bilingual generator. Run the generator and regression tests before committing benchmark changes.

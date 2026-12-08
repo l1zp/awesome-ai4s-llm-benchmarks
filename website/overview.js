@@ -82,7 +82,7 @@ function mountOverview(boards) {
   for (const p of providers) ui('provider').append(new Option(p, p));
   const detail = ui('detail');
   function detailLink(board) {
-    const link = node('a', '打开单项榜单', 'ov-next');
+    const link = node('a', T('打开单项榜单','Open benchmark leaderboard'), 'ov-next');
     link.href = '#' + board.id;
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -95,26 +95,27 @@ function mountOverview(boards) {
     });
     return link;
   }
-  function explain(board, model, entries) {
-    const h = node('strong', board.name + ' · ' + model.name);
+  let currentCell=null;
+  function explain(board, model, entries, focus=true) {
+    currentCell={board,model,entries};
+    const h = node('strong', board.name + ' · ' + rowLabel(model.name));
     const list = node('ul');
     for (const {row, cohort} of entries) {
       const value = fmt(board, row[1][board.metric], board.metric);
-      list.append(node('li', board.metrics[board.metric] + '：' + value +
+      list.append(node('li', translated(board,'metrics')[board.metric] + T('：',': ') + value +
         (board.units[board.metric] === '%' ? '' : ' ' + (board.units[board.metric] || '')) +
-        ' ｜ ' + row[0] + (cohort ? ' ｜ ' + cohort.label : '')));
+        ' | ' + rowLabel(row[0]) + (cohort ? ' | ' + groupLabel(cohort) : '')));
     }
     detail.replaceChildren(h, list, detailLink(board));
     detail.hidden = false;
-    detail.focus({preventScroll: true});
-    detail.scrollIntoView({block: 'nearest'});
+    if(focus){detail.focus({preventScroll: true});detail.scrollIntoView({block: 'nearest'});}
   }
-  function render() {
+  function render(keepDetail=false) {
     const modelQ = ui('model').value.trim().toLowerCase();
     const benchQ = ui('bench').value.trim().toLowerCase();
     const p = ui('provider').value;
-    const columns = data.columns.filter(({board}) => [board.name, board.category, board.id].some(s => s.toLowerCase().includes(benchQ)));
-    let models = data.models.filter(m => (!p || p === m.provider) && m.name.toLowerCase().includes(modelQ));
+    const columns = data.columns.filter(({board}) => [board.name, board.category, translated(board,'category'), board.id].some(s => s.toLowerCase().includes(benchQ)));
+    let models = data.models.filter(m => (!p || p === m.provider) && [m.name,rowLabel(m.name)].some(n=>n.toLowerCase().includes(modelQ)));
     const covered = m => columns.filter(({board}) => m.cells.has(board.id)).length;
     if (benchQ) models = models.filter(m => covered(m));
     const mode = ui('period').value || 'recent';
@@ -123,45 +124,47 @@ function mountOverview(boards) {
     const undated = models.filter(m=>!m.release).length;
     models = models.filter(m=>releaseFilter(m,mode,cutoff,today)).sort(releaseOrder);
     ui('period-note').textContent = mode === 'recent' ?
-      '日期范围：' + cutoff + ' 至 ' + today + '（UTC）。' + (undated ? undated + ' 个匹配配置日期未核实，可切换「全部」查看。' : '') :
-      mode === 'unknown' ? '只显示尚未核实发布日期的配置。' : '全部配置；日期未核实的配置排在末尾。';
+      T('日期范围：'+cutoff+' 至 '+today+'（UTC）。','Date range: '+cutoff+' to '+today+' (UTC).') +
+      (undated ? T(undated+' 个匹配配置日期未核实，可切换「全部」查看。',' '+undated+' matching configurations have unverified dates; choose All dates to see them.') : '') :
+      mode === 'unknown' ? T('只显示尚未核实发布日期的配置。','Showing only configurations with unverified release dates.') :
+      T('全部配置；日期未核实的配置排在末尾。','All configurations; unverified release dates appear last.');
     const h = node('tr');
-    const modelHeader = node('th', '模型 / 报告配置', 'ov-pin'); modelHeader.scope='col';
-    modelHeader.append(node('small','模型发布日期 ↓'));
+    const modelHeader = node('th', T('模型 / 报告配置','Model / reported configuration'), 'ov-pin'); modelHeader.scope='col';
+    modelHeader.append(node('small',T('模型发布日期 ↓','Model release date ↓')));
     h.append(modelHeader);
     for (const {board,noteOnly} of columns) {
       const th = node('th'); th.scope = 'col';
       const title = detailLink(board); title.textContent = board.name;
-      th.append(title, node('small', noteOnly ? '无整表' : board.metrics[board.metric]));
-      th.title = noteOnly || board.scope;
+      th.append(title, node('small', noteOnly ? T('无整表','No full table') : translated(board,'metrics')[board.metric]));
+      th.title = noteOnly ? T(noteOnly,'Only domain leaders are available, not a full model table.') : translated(board,'scope');
       h.append(th);
     }
     ui('head').replaceChildren(h);
     const fragment = document.createDocumentFragment();
     for (const m of models) {
       const tr = node('tr');
-      const name = node('th', m.name, 'ov-pin');name.scope='row';
-      name.append(node('small', m.provider + ' · ' + covered(m) + ' 项'));
+      const name = node('th', rowLabel(m.name), 'ov-pin');name.scope='row';
+      name.append(node('small', m.provider + ' · ' + covered(m) + T(' 项',' benchmarks')));
       if (m.release) {
         const link = node('a',m.release.date,'ov-release');
         link.href = m.release.url;link.target = '_blank';link.rel = 'noopener noreferrer';
-        link.setAttribute('aria-label',m.name + ' 发布于 ' + m.release.date + '，查看官方来源');
+        link.setAttribute('aria-label',T(m.name+' 发布于 '+m.release.date+'，查看官方来源',rowLabel(m.name)+' released '+m.release.date+'; official source'));
         name.append(link);
-      } else name.append(node('small','发布日期待核实'));
+      } else name.append(node('small',T('发布日期待核实','Release date unverified')));
       tr.append(name);
       for (const {board,noteOnly} of columns) {
         const entries = m.cells.get(board.id);
         const td = node('td', undefined, entries ? 'ov-hit' : 'ov-missing');
         if (entries) {
-          const text = entries.length === 1 ? fmt(board, entries[0].row[1][board.metric], board.metric) : entries.length + ' 条';
+          const text = entries.length === 1 ? fmt(board, entries[0].row[1][board.metric], board.metric) : entries.length + T(' 条',' results');
           const button = node('button', text);
           button.type = 'button';
-          button.setAttribute('aria-label', board.name + '，' + m.name + '，' + text + '，查看评测设置');
+          button.setAttribute('aria-label', board.name + ', ' + rowLabel(m.name) + ', ' + text + T('，查看评测设置',', view evaluation settings'));
           button.addEventListener('click', () => explain(board,m,entries));
           td.append(button);
         } else {
           td.textContent = '·';
-          td.setAttribute('aria-label', noteOnly || '未收录该配置的可比成绩');
+          td.setAttribute('aria-label', noteOnly ? T(noteOnly,'Only domain leaders are available, not a full model table.') : T('未收录该配置的可比成绩','No comparable score listed for this configuration'));
         }
         tr.append(td);
       }
@@ -169,11 +172,13 @@ function mountOverview(boards) {
     }
     ui('body').replaceChildren(fragment);
     ui('window').hidden = !columns.length || !models.length;
-    detail.hidden = true;
-    ui('count').textContent = !columns.length ? '没有匹配的基准。' : !models.length ? '这组筛选没有可展示的模型成绩。' :
-      '显示 ' + models.length + ' 个匹配配置 · ' + columns.length + ' / ' + data.columns.length + ' 套基准';
+    if(keepDetail===true && currentCell){const {board,model,entries}=currentCell;explain(board,model,entries,false);}
+    else { detail.hidden = true;currentCell=null; }
+    ui('count').textContent = !columns.length ? T('没有匹配的基准。','No matching benchmarks.') : !models.length ? T('这组筛选没有可展示的模型成绩。','No model scores match these filters.') :
+      T('显示 ','Showing ') + models.length + T(' 个匹配配置 · ',' matching configurations · ') + columns.length + ' / ' + data.columns.length + T(' 套基准',' benchmarks');
   }
   for (const key of ['model','bench','provider','period']) ui(key).addEventListener(key==='model'||key==='bench'?'input':'change',render);
+  document.addEventListener?.('ai4s-language',()=>render(true));
   render();
 }
 if (typeof document !== 'undefined' && typeof SCORES !== 'undefined') mountOverview(SCORES);

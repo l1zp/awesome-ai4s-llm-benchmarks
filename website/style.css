@@ -52,3 +52,9 @@
 .track-results{margin:1.2rem 1.55rem 0;scroll-margin-top:1rem}
 #track-title{scroll-margin-top:1rem}
 @media(max-width:760px){.bench-facts{grid-template-columns:1fr}.bench-detail{margin-inline:.85rem;padding:.85rem}.track-results{margin-inline:.85rem}}
+.lang-picker{display:inline-flex;gap:.15rem;padding:.16rem;border:1px solid #49604b;border-radius:7px;margin-left:.5rem}
+.lang-picker button{color:#b9cdb9;background:none;border:0;padding:.35rem .52rem;border-radius:4px;font-size:.82rem;line-height:1.2}
+.lang-picker button[aria-pressed=true]{background:#c4f691;color:#162218;font-weight:750}
+.top-inner .repo{margin-left:auto}
+.hero h1 em{overflow-wrap:anywhere}
+@media(max-width:480px){.lang-picker{margin-left:.25rem}.lang-picker button{padding:.28rem .31rem}.top-inner .repo{font-size:.71rem;padding:.3rem}.top-inner .wordmark{font-size:.7rem;gap:.25rem;letter-spacing:.02em}.top-inner .wordmark svg{width:20px}}

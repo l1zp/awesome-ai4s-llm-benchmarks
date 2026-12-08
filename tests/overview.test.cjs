@@ -42,18 +42,25 @@ class E {
   append(...xs){this.children.push(...xs.flatMap(x=>x.fragment?x.children:[x]));}
   replaceChildren(...xs){this.children=[];this.append(...xs);}
   setAttribute(k,v){this.attrs[k]=v;}
+  getAttribute(k){return this.attrs[k];}
   addEventListener(k,f){this.on[k]=f;}
   querySelectorAll(){return this.children[0].children.flatMap(x=>x.children).filter(x=>x.onClick || x.onclick);}
   focus(){} scrollIntoView(){}
 }
 const flat=e=>String(e.textContent)+e.children.map(flat).join(' ');
-function page(hash) {
+function page(hash,search='',storage=new Map()) {
   const elements={};const el=k=>elements[k]??=new E;
-  const ctx={document:{getElementById:el,createElement:()=>new E,createDocumentFragment:()=>Object.assign(new E,{fragment:true})},
+  const handlers={};
+  const label=el('ov-title');label.textContent='大厂模型总览';label.dataset.en='Major model providers';
+  const ctx={document:{getElementById:el,documentElement:el('root'),querySelectorAll:()=>[label],
+    addEventListener:(name,cb)=>(handlers[name]??=[]).push(cb),dispatchEvent:event=>(handlers[event.type]||[]).forEach(cb=>cb()),
+    createElement:()=>new E,createDocumentFragment:()=>Object.assign(new E,{fragment:true})},
+    URLSearchParams,URL,Event:class {constructor(type){this.type=type}},
+    localStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
     Option:class extends E {constructor(t,v){super();this.textContent=t;this.value=v;}},
     Date:class extends Date {constructor(...a){super(...(a.length?a:['2026-12-08T12:00:00Z']));}},
-    location:{hash},history:{replaceState(){}},addEventListener(){}};
-  vm.runInNewContext(['data.js','bench-details.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
+    location:{hash,search,href:'https://example.test/'+search+hash},history:{replaceState(){}},addEventListener(){}};
+  vm.runInNewContext(['data.js','bench-details.js','bench-locales.js','i18n.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
   return {el,tab:key=>el('tabs').children.find(e=>e.dataset.id===key).onclick()};
 }
 test('live data matrix renders all columns and filters model, benchmark and provider', () => {
@@ -128,4 +135,44 @@ test('every board has a profile and selecting tabs updates scope, access and met
   tab('curie');
   assert.match(el('bench-access').textContent,/未单独核实/);
   assert.ok(el('bench-focus').textContent.length>10);
+});
+
+
+test('language toggle localizes content without resetting metric, search, date or benchmark',()=>{
+  const storage=new Map(), {el,tab}=page('#rxn','',storage);
+  assert.equal(el('root').attrs.lang,'zh-CN');
+  assert.equal(el('ov-title').textContent,'大厂模型总览');
+  el('query').value='doubao';el('query').on.input();
+  el('metric').on.change({currentTarget:{value:0}});
+  el('ov-period').value='all';el('ov-period').on.change();
+  el('lang-en').on.click();
+  assert.equal(el('root').attrs.lang,'en');
+  assert.equal(el('ov-title').textContent,'Major model providers');
+  assert.equal(el('track-title').textContent,'RxnExBench');
+  assert.match(el('bench-metric').textContent,/Selected metric: C1 F1/);
+  assert.match(el('count').textContent,/Showing 1 \/ 9 entries/);
+  assert.equal(el('query').value,'doubao');
+  assert.equal(el('ov-period').value,'all');
+  assert.match(el('ov-period-note').textContent,/unverified release dates appear last/);
+  for(const id of ['ov-head','ov-body','ov-count']) assert.doesNotMatch(flat(el(id)),/\p{Script=Han}/u,id);
+  tab('anew');
+  assert.match(el('bench-access').textContent,/private 50-task study/);
+  assert.match(el('note').textContent,/Seven terminal refusals/);
+  assert.equal(page('#stem','',storage).el('root').attrs.lang,'en');
+  assert.equal(page('#stem','?lang=zh',storage).el('root').attrs.lang,'zh-CN');
+  el('lang-zh').on.click();
+  assert.equal(el('ov-title').textContent,'大厂模型总览');
+  assert.match(el('bench-data').textContent,/50 个私有任务/);
+});
+
+test('all scored benchmarks have complete bilingual labels and English views contain no Chinese prose',()=>{
+  const en=vm.runInNewContext(src('bench-locales.js')+'\nBENCH_EN');
+  assert.equal(Object.keys(en).length,scores.length);
+  const {el,tab}=page('#rxn','?lang=en');
+  for(const d of scores){
+    assert.equal(en[d.id]?.[2].split('|').length,d.metrics.length,d.id);
+    tab(d.id);
+    for(const k of ['track-scope','bench-focus','bench-data','bench-access','note','bench-metric','direction','head','rows','chart'])
+      assert.doesNotMatch(flat(el(k)),/\p{Script=Han}/u,d.id+' '+k+' '+flat(el(k)).slice(0,100));
+  }
 });
