@@ -1879,5 +1879,45 @@ const BENCH_DETAILS = {
       "scope": "We present FEABench, a benchmark to evaluate the ability of large language models (LLMs) and LLM agents to simulate and solve physics, mathematics and engineering problems using finite element analysis (FEA). NeurIPS 2024.",
       "access": ""
     }
+  },
+  "scihorizon": {
+    "focus": "从知识、理解、推理、多模态与价值观五个维度评估 LLM 在多个自然科学学科上的 AI4Science 就绪度。",
+    "scope": "覆盖生命科学、化学、地球科学、数学与物理五个学科，并同时评估 AI-ready 科学数据；本页为 55 个 LLM 的总分与分学科得分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking AI-for-Science Readiness from Scientific Data to Large Language Models",
+      "scope": "Therefore, in this study, we propose SciHorizon, a comprehensive assessment framework designed to benchmark the readiness of AI4Science from both scientific data and LLM perspectives.",
+      "access": ""
+    }
+  },
+  "genomebench": {
+    "focus": "以基因组编辑专家论坛讨论构建的题目评估 LLM 的基因组工程推理能力。",
+    "scope": "题目来自十余年 CRISPR 等基因组编辑论坛问答，以多选题形式考察实验设计与故障排查；本页为 10 个商用 LLM 与 5 个开源基座模型的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Genome-engineering reasoning distilled from expert forum discussions",
+      "scope": "Focusing on the genomics domain, we develop an automated pipeline to extract trainable data and introduce Genome-Bench, a new benchmark constructed from over a decade of scientific forum discussions on genome engineering.",
+      "access": ""
+    }
+  },
+  "genotex": {
+    "focus": "评估 LLM 智能体自动分析基因表达数据、发现基因与性状关联的能力。",
+    "scope": "包含数据集筛选、预处理与统计分析的完整流程，以人工专家整理的结果为标准；本页为 GenoAgent 框架下 11 个 LLM 骨干的端到端结果。",
+    "access": "",
+    "en": {
+      "focus": "An LLM Agent Benchmark for Automated Gene Expression Data Analysis",
+      "scope": "We introduce GenoTEX, a benchmark dataset for the automated analysis of gene expression data.",
+      "access": ""
+    }
+  },
+  "biocoder": {
+    "focus": "评估 LLM 生成生物信息学代码的能力。",
+    "scope": "从生物信息学开源项目与 Rosalind 问题中构建，以模糊测试检验生成代码；本页为 Rosalind 表中 10 个 LLM 的 Pass@K。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Bioinformatics Code Generation with Large Language Models",
+      "scope": "We present BioCoder, a benchmark developed to evaluate LLMs in generating bioinformatics-specific code. Size: 253 examples.",
+      "access": ""
+    }
   }
 };

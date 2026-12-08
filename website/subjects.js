@@ -167,6 +167,10 @@ const SUBJECT_TAGS = {
   dreamfolding:'biology',
   physdesign:'physics engineering',
   feabench:'physics engineering',
+  scihorizon:'general',
+  genomebench:'biology',
+  genotex:'biology',
+  biocoder:'biology computing',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }
