@@ -7,7 +7,7 @@ const MODEL_PROVIDERS = [
   ['OpenAI', /\b(?:gpt[ ._-]*(?:\d+(?:o)?|oss)|o[134]|chatgpt)(?=$|[^\w])/i],
   ['Anthropic', /\bclaude(?=[ ._-]|\d|$)/i],
   ['Google', /\b(?:gemini|gemma|palm)(?=[ ._-]|\d|$)/i],
-  ['Meta', /\bllama(?=[ ._-]|\d|$)/i],
+  ['Meta', /\b(?:llama(?=[ ._-]|\d|$)|muse[ -]wonder\b)/i],
   ['xAI', /\bgrok(?=[ ._-]|\d|$)/i],
   ['Alibaba', /\b(?:qwen|qwq|qvq)(?=[ ._-]|\d|$)/i],
   ['DeepSeek', /\bdeep[ -]?seek(?=[ ._-]|\d|$)/i],
@@ -66,7 +66,20 @@ function releaseFilter(model, mode, start, today) {
   return !!date && date >= start && date <= today;
 }
 
-if (typeof module !== 'undefined') module.exports = {modelProvider, buildOverview, releaseOrder, releaseFilter};
+function compactMatrix(candidates, models) {
+  const ids = new Set(candidates.map(({board})=>board.id));
+  const populated = new Set();
+  const retained = models.filter(model=>{
+    let hasScore=false;
+    for(const [id,entries] of model.cells){
+      if(ids.has(id) && entries.length){populated.add(id);hasScore=true;}
+    }
+    return hasScore;
+  });
+  return {columns:candidates.filter(({board})=>populated.has(board.id)),models:retained};
+}
+
+if (typeof module !== 'undefined') module.exports = {modelProvider, buildOverview, releaseOrder, releaseFilter, compactMatrix};
 
 function mountOverview(boards) {
   const ui = id => document.getElementById('ov-' + id);
@@ -114,15 +127,16 @@ function mountOverview(boards) {
     const modelQ = ui('model').value.trim().toLowerCase();
     const benchQ = ui('bench').value.trim().toLowerCase();
     const p = ui('provider').value;
-    const columns = data.columns.filter(({board}) => [board.name, board.category, translated(board,'category'), board.id].some(s => s.toLowerCase().includes(benchQ)));
+    const candidates = data.columns.filter(({board}) => inSubject(board,activeSubject)&&[board.name, board.category, translated(board,'category'), board.id].some(s => s.toLowerCase().includes(benchQ)));
     let models = data.models.filter(m => (!p || p === m.provider) && [m.name,rowLabel(m.name)].some(n=>n.toLowerCase().includes(modelQ)));
-    const covered = m => columns.filter(({board}) => m.cells.has(board.id)).length;
-    if (benchQ) models = models.filter(m => covered(m));
+    models=compactMatrix(candidates,models).models;
     const mode = ui('period').value || 'recent';
     const now = new Date(), today = now.toISOString().slice(0,10);
     const cutoff = overviewReleases.sixMonthsBefore(now);
     const undated = models.filter(m=>!m.release).length;
-    models = models.filter(m=>releaseFilter(m,mode,cutoff,today)).sort(releaseOrder);
+    const compact=compactMatrix(candidates,models.filter(m=>releaseFilter(m,mode,cutoff,today)).sort(releaseOrder));
+    const columns=compact.columns; models=compact.models;
+    const covered = m => columns.filter(({board}) => m.cells.has(board.id)).length;
     ui('period-note').textContent = mode === 'recent' ?
       T('日期范围：'+cutoff+' 至 '+today+'（UTC）。','Date range: '+cutoff+' to '+today+' (UTC).') +
       (undated ? T(undated+' 个匹配配置日期未核实，可切换「全部」查看。',' '+undated+' matching configurations have unverified dates; choose All dates to see them.') : '') :
@@ -133,7 +147,7 @@ function mountOverview(boards) {
     modelHeader.append(node('small',T('模型发布日期 ↓','Model release date ↓')));
     h.append(modelHeader);
     for (const {board,noteOnly} of columns) {
-      const th = node('th'); th.scope = 'col';
+      const th = node('th'); th.scope = 'col'; th.dataset.board=board.id;
       const title = detailLink(board); title.textContent = board.name;
       th.append(title, node('small', noteOnly ? T('无整表','No full table') : translated(board,'metrics')[board.metric]));
       th.title = noteOnly ? T(noteOnly,'Only domain leaders are available, not a full model table.') : translated(board,'scope');
@@ -174,11 +188,18 @@ function mountOverview(boards) {
     ui('window').hidden = !columns.length || !models.length;
     if(keepDetail===true && currentCell){const {board,model,entries}=currentCell;explain(board,model,entries,false);}
     else { detail.hidden = true;currentCell=null; }
-    ui('count').textContent = !columns.length ? T('没有匹配的基准。','No matching benchmarks.') : !models.length ? T('这组筛选没有可展示的模型成绩。','No model scores match these filters.') :
-      T('显示 ','Showing ') + models.length + T(' 个匹配配置 · ',' matching configurations · ') + columns.length + ' / ' + data.columns.length + T(' 套基准',' benchmarks');
+    const hiddenColumns=candidates.length-columns.length;
+    const recentHint = mode==='recent' && hiddenColumns && !undated ? T('。也可切换「全部」查看更早的成绩。','. Try All dates for earlier scores.') : '';
+    const hiddenNote=hiddenColumns?T('，已隐藏 '+hiddenColumns+' 套无成绩基准',', '+hiddenColumns+' empty benchmarks hidden'):'';
+    const summary=T('显示 '+models.length+' 个配置','Showing '+models.length+' configurations')+' · '+
+      T(columns.length+' / '+candidates.length+' 套基准有收录成绩',columns.length+' / '+candidates.length+' benchmarks with reported scores')+hiddenNote;
+    ui('count').textContent = !candidates.length ? T('没有匹配的基准。','No matching benchmarks.') :
+      !models.length ? T('这组筛选下没有可显示的成绩。','No scores match these filters.')+recentHint :
+      summary+recentHint;
   }
   for (const key of ['model','bench','provider','period']) ui(key).addEventListener(key==='model'||key==='bench'?'input':'change',render);
   document.addEventListener?.('ai4s-language',()=>render(true));
+  document.addEventListener?.('ai4s-subject',()=>render());
   render();
 }
 if (typeof document !== 'undefined' && typeof SCORES !== 'undefined') mountOverview(SCORES);

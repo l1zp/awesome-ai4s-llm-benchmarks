@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const {buildOverview, modelProvider, releaseOrder, releaseFilter} = require('../website/overview.js');
+const {buildOverview, modelProvider, releaseOrder, releaseFilter, compactMatrix} = require('../website/overview.js');
 const {MODEL_RELEASES, findModelRelease, sixMonthsBefore} = require('../website/releases.js');
 const src = f => fs.readFileSync(path.join(__dirname,'../website',f),'utf8');
 const scores = vm.runInNewContext(src('data.js')+'\nSCORES');
@@ -60,14 +60,15 @@ function page(hash,search='',storage=new Map()) {
     Option:class extends E {constructor(t,v){super();this.textContent=t;this.value=v;}},
     Date:class extends Date {constructor(...a){super(...(a.length?a:['2026-12-08T12:00:00Z']));}},
     location:{hash,search,href:'https://example.test/'+search+hash},history:{replaceState(){}},addEventListener(){}};
-  vm.runInNewContext(['data.js','bench-details.js','bench-locales.js','i18n.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
+  vm.runInNewContext(['data.js','bench-details.js','bench-locales.js','i18n.js','subjects.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
   return {el,tab:key=>el('tabs').children.find(e=>e.dataset.id===key).onclick()};
 }
 test('live data matrix renders all columns and filters model, benchmark and provider', () => {
   const {el}=page('#rxn');
-  assert.equal(el('ov-head').children[0].children.length,scores.length+1);
   const expected = buildOverview(scores).models.filter(m=>releaseFilter(m,'recent','2026-06-08','2026-12-08'));
   assert.equal(el('ov-body').children.length,expected.length);
+  const expectedColumns=new Set(expected.flatMap(m=>[...m.cells.keys()]));
+  assert.equal(el('ov-head').children[0].children.length,expectedColumns.size+1);
   assert.equal(el('ov-body').children[0].children[0].textContent,expected[0].name);
   assert.match(el('ov-period-note').textContent,/2026-06-08/);
   el('ov-period').value='all';el('ov-period').on.change();
@@ -175,4 +176,81 @@ test('all scored benchmarks have complete bilingual labels and English views con
     for(const k of ['track-scope','bench-focus','bench-data','bench-access','note','bench-metric','direction','head','rows','chart'])
       assert.doesNotMatch(flat(el(k)),/\p{Script=Han}/u,d.id+' '+k+' '+flat(el(k)).slice(0,100));
   }
+});
+
+
+test('subject mapping covers each scored benchmark without treating General as All',()=>{
+  const {tagsFor,inSubject,SUBJECTS}=require('../website/subjects.js');
+  for(const d of scores) {
+    assert.ok(tagsFor(d).length,d.id);
+    assert.ok(tagsFor(d).every(tag=>Object.hasOwn(SUBJECTS,tag)),d.id);
+  }
+  const lookup=id=>scores.find(d=>d.id===id);
+  assert.equal(inSubject(lookup('rxn'),'chemistry'),true);
+  assert.equal(inSubject(lookup('rxn'),'general'),false);
+  assert.equal(inSubject(lookup('frontier'),'biology'),true);
+  assert.equal(inSubject(lookup('frontier'),'chemistry'),true);
+  assert.equal(inSubject(lookup('wmdp'),'safety'),true);
+  assert.equal(inSubject(lookup('wmdp'),'biology'),false);
+  assert.equal(inSubject(lookup('rxn'),'all'),true);
+});
+test('subject chips and matrix dropdown stay in sync, including after changing language',()=>{
+  const {el}=page('#rxn');
+  const chip=k=>el('subject-chips').children.find(e=>e.dataset.subject===k);
+  chip('biology').on.click();
+  assert.equal(el('ov-subject').value,'biology');
+  assert.equal(chip('biology').attrs['aria-pressed'],'true');
+  assert.equal(el('tabs').children.find(x=>x.dataset.id==='rxn').hidden,true);
+  assert.notEqual(el('track-title').textContent,'RxnExBench');
+  el('lang-en').on.click();
+  assert.match(chip('biology').textContent,/Biology/);
+  assert.equal(el('ov-subject').value,'biology');
+  assert.match(el('ov-count').textContent,/benchmarks with reported scores/);
+  el('ov-subject').value='chemistry';el('ov-subject').on.change();
+  assert.equal(chip('chemistry').attrs['aria-pressed'],'true');
+  assert.equal(el('tabs').children.find(x=>x.dataset.id==='rxn').hidden,false);
+  assert.ok(el('ov-head').children[0].children.length<scores.length+1);
+});
+test('Meta Muse Wonder Full is a dated configuration with its original FantasticML score',()=>{
+  const model=buildOverview(scores).models.find(x=>x.name==='Muse Wonder Full');
+  assert.equal(model.provider,'Meta');
+  assert.equal(model.release.date,'2026-10-12');
+  assert.equal(model.cells.get('fantastic')[0].row[1][0],14.2);
+  assert.equal(findModelRelease('Muse Wonder')?.date,'2026-10-12');
+  assert.equal(findModelRelease('Muse Wonder Full')?.date,'2026-10-12');
+});
+
+
+test('matrix removes empty rows and columns after combined filters but keeps real zero scores',()=>{
+  const {el}=page('#rxn');
+  const select=(id,value)=>{el(id).value=value;el(id).on.change();};
+  select('ov-provider','Anthropic');
+  select('ov-subject','biology');
+  const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
+  assert.equal(header.length,3);
+  assert.ok(header.includes('see'));
+  assert.ok(!header.includes('stem')&&!header.includes('frontier'));
+  assert.equal(el('ov-body').children.length,4);
+  assert.match(el('ov-count').textContent,/隐藏 28/);
+  assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
+
+  select('ov-subject','all');
+  select('ov-period','all');
+  select('ov-provider','OpenAI');
+  el('ov-model').value='GPT-4o';el('ov-model').on.input();
+  el('ov-bench').value='rxnexbench';el('ov-bench').on.input();
+  assert.deepEqual(el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board),['rxn']);
+  assert.match(flat(el('ov-body')),/0\.00%/);
+  select('ov-provider','Anthropic');
+  assert.equal(el('ov-window').hidden,true);
+  assert.equal(el('ov-head').children[0].children.length,1);
+  assert.match(el('ov-count').textContent,/没有可显示的成绩/);
+});
+test('matching columns respect both candidate order and the retained rows',()=>{
+  const columns=['b','a','c'].map(id=>({board:{id}}));
+  const a={cells:new Map([['a',[{row:['model',[0]]}]],['nomatch',[{}]]])};
+  const b={cells:new Map([['b',[]],['nomatch',[{}]]])};
+  const result=compactMatrix(columns,[a,b]);
+  assert.deepEqual(result.columns.map(x=>x.board.id),['a']);
+  assert.deepEqual(result.models,[a]);
 });
