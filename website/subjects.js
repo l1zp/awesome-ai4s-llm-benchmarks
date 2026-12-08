@@ -17,6 +17,7 @@ const SUBJECTS = {
   safety:['安全与风险评估','Safety & risk evaluation'],
 };
 const SUBJECT_TAGS = {
+  tbscience:'general biology physics earth math engineering', critpt:'physics',
   fantastic:'general computing', delta:'general',
   sciexam:'general',
   stem:'general biology chemistry physics earth engineering', rxn:'chemistry',

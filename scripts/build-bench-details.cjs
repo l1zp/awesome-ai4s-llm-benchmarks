@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const source = p => fs.readFileSync(path.join(root,p),'utf8');
 const scores = JSON.parse(source('website/data.js').trim().replace(/^const SCORES\s*=\s*/, '').replace(/;$/, ''));
-const aliases = {stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)"};
+const aliases = {tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)"};
 const catalogue = new Map(source('README.md').split(/\r?\n/).flatMap(line => {
   const m = /^\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/.exec(line);
   if (!m) return [];
@@ -31,6 +31,8 @@ const zh = {
   scienceqa:['根据题干、图像及背景材料回答多选科学题。','约 2.1 万题；包括只含文本和含图像的题。本页采用原论文的成绩快照。','作者项目页与数据卡的许可标注冲突，不能把数据卡作为商用授权。'],
 };
 const zhOther = {
+  tbscience:['评测终端智能体能否完成经过专家设计的科学研究工作。','0.1 版有 70 项任务，涵盖生命、物理、地球、数学和工程科学；按任务对应的测试评分。'],
+  critpt:['考察研究级的前沿物理推理，用可机器验证的答案评分。','初始数据含 71 项综合挑战、190 个检查点；现行 v2 榜单使用 70 个测试挑战。'],
   paperbench:['评测模型能否从零复现机器学习论文。','20 篇 ICML 2024 论文，8,316 个可单独评分的项目；另有较轻量的 Code-Dev 变体。'],
   biomystery:['测试智能体处理真实生物信息学数据并得出可核验结论的能力。','原报告含 99 题；v11 公开完整集有 90 题，另有 5 题预览。评测框架未发布。'],
   curie:['测试模型对长篇科研文献的理解、推理与信息抽取。','基于 429 份文献构造 580 组输入与答案，共 10 项任务、6 个学科。'],
@@ -110,11 +112,15 @@ for (const score of scores) {
   const custom = zh[score.id];
   const translated = custom || zhOther[score.id];
   if (!translated) throw new Error('Missing Chinese profile: ' + score.id);
-  const accessEn = custom && score.id === 'anew' ? 'Author results come from the private 50-task study, not the gated 10-task example set or an independent rerun.' :
+  const explicitAccess = {
+    tbscience:['0.1 版任务有公开发布。这里展示首发公告的成绩，不将持续更新的 Harbor 榜单或独立测试混入。','The 0.1 task release is public. Scores here are from the launch announcement, not the rolling Harbor leaderboard or separate evaluations.'],
+    critpt:['作者公开了数据入口和评测代码。本页成绩来自 v2 榜单，不与论文早期数据版本混排。','The authors provide a public data release and evaluation code. This page uses the v2 leaderboard, not the paper’s earlier dataset.'],
+  }[score.id];
+  const accessEn = explicitAccess?.[1] || (custom && score.id === 'anew' ? 'Author results come from the private 50-task study, not the gated 10-task example set or an independent rerun.' :
     custom && score.id === 'scienceqa' ? 'The author site and mirror disagree on license terms. Do not assume commercial use is authorized.' :
     base.access.includes('受限') ? 'The catalogue marks the dataset as gated. Provider access requirements apply.' :
-    base.access ? 'A full public task release has not been verified; a public paper does not establish dataset access.' : '';
-  details[score.id] = {focus:translated[0],scope:translated[1],access:custom?.[2]||base.access,
+    base.access ? 'A full public task release has not been verified; a public paper does not establish dataset access.' : '');
+  details[score.id] = {focus:translated[0],scope:translated[1],access:explicitAccess?.[0]||custom?.[2]||base.access,
     en:{focus:base.focus,scope:base.scope,access:accessEn}};
 
 }

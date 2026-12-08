@@ -1,5 +1,7 @@
 // English display text keyed by stable bench ID. Scores and setup IDs are not translated.
 const BENCH_EN = {
+tbscience:['Scientific workflow agents','TB-Science 0.1 · 70 tasks · 9 model-agent configurations','Resolution rate','The release announcement reports resolution rates over three independent trials per task across all 70 tasks. Each row represents a model-agent configuration. Rolling and independent evaluations are not included.'],
+critpt:['Frontier physics reasoning','CritPt v2 · 70 test challenges · 11 models','Challenge accuracy','The official v2 leaderboard reports average challenge accuracy across five runs on each of 70 test challenges. Earlier paper results and independent evaluations are not mixed in.'],
 fantastic:['Research discovery','AI for Science · 6 tasks','AI for Science','Only 6 of the 48 tasks here. The human reference score on this subset is 15.0. The authors substitute another model on refusals.'],
 delta:['Research workflows','v1.0 · 65 tasks × 5 attempts','Mean score|Passed at least once|Passed all 5 attempts','Each model and harness pair is one configuration. Mean score, at-least-one pass rate and five-of-five pass rate measure different things.'],
 sciexam:['Research workflows','v1 · 120 tasks · Claude Code','Final score|Pass rate @0.95','The score combines executable checks and model judging. Pass rates are calculated per task and averaged with equal task weight. Error bars are standard errors, not 95% confidence intervals.'],
