@@ -94,6 +94,17 @@ const SUBJECT_TAGS = {
   mac:'general biology',
   matqna:'materials',
   omniearthbench:'earth',
+  superchem:'chemistry',
+  hydrosebench:'earth engineering',
+  feynmanbench:'physics',
+  toxreason:'chemistry safety',
+  reactbench:'chemistry',
+  crystalxrdbench:'materials',
+  omnimatbench:'materials',
+  nuclearqav2:'physics engineering',
+  physfieldbench:'physics',
+  chemexplain:'chemistry',
+  scivqr:'general math physics chemistry biology earth',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }

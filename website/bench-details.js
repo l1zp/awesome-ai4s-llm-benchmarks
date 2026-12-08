@@ -1149,5 +1149,115 @@ const BENCH_DETAILS = {
       "scope": "Therefore, we introduce OmniEarth-Bench, the first multimodal benchmark that systematically spans all six spheres: atmosphere, lithosphere, oceanosphere, cryosphere, biosphere, and human-activity sphere, and cross-spheres. Size: 16 tasks.",
       "access": ""
     }
+  },
+  "superchem": {
+    "focus": "以专家编写的高推理强度化学题考察模型的化学推理能力。",
+    "scope": "500 道专家编写的化学推理题，覆盖多个子领域，提供多模态与纯文本两种形式；本页为 SUPERChem-All 上 12 个模型配置的 pass@1 准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Reasoning Benchmark in Chemistry",
+      "scope": "We introduce SUPERChem, a benchmark of 500 expert-curated reasoning-intensive chemistry problems, covering diverse subfields and provided in both multimodal and text-only formats.",
+      "access": ""
+    }
+  },
+  "hydrosebench": {
+    "focus": "评估 LLM 在水科学与水利工程领域的知识与应用能力。",
+    "scope": "4,000 道选择题，分基础概念、工程应用、推理计算 3 类题型；本页为论文表中 16 个 LLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Hydro-Science and Engineering Knowledge of Large Language Models",
+      "scope": "We propose the Hydro-SE LLM evaluation benchmark (Hydro-SE Bench), which contains 4,000 multiple-choice questions.",
+      "access": ""
+    }
+  },
+  "feynmanbench": {
+    "focus": "考察多模态模型基于费曼图进行粒子物理推理的能力。",
+    "scope": "2,000 余个以费曼图为核心的任务，覆盖标准模型的电磁、弱和强相互作用；本页为 19 个模型的 5 个检查点通过率。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Multimodal LLMs on Diagrammatic Physics Reasoning",
+      "scope": "We introduce FeynmanBench, a benchmark of over 2,000 tasks centered on Feynman diagrams spanning the electromagnetic, weak, and strong interactions of the Standard Model.",
+      "access": ""
+    }
+  },
+  "toxreason": {
+    "focus": "基于不良结局通路（AOP）考察 LLM 的器官级化学毒性机理推理。",
+    "scope": "覆盖肾、心血管、肝等器官的毒性预测与机理推理；本页为论文主表中 11 个通用 LLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Mechanistic Chemical Toxicity Reasoning via Adverse Outcome Pathway",
+      "scope": "We introduce ToxReason, a benchmark grounded in the Adverse Outcome Pathway (AOP) that evaluates organ-level toxicity reasoning across multiple organs. ACL 2026.",
+      "access": ""
+    }
+  },
+  "reactbench": {
+    "focus": "考察多模态模型对化学反应图结构与拓扑关系的推理能力。",
+    "scope": "基于化学反应图的问答，分定位、抽取、追踪、推理 4 类任务；本页为论文主表的 24 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Topological Reasoning in MLLMs on Chemical Reaction Diagrams",
+      "scope": "We introduce ReactBench, a benchmark that reveals fundamental limitations in structural reasoning through chemical reaction diagrams. EMNLP 2026.",
+      "access": ""
+    }
+  },
+  "crystalxrdbench": {
+    "focus": "考察视觉语言模型从 XRD 衍射图谱中指标化最强峰晶面的能力。",
+    "scope": "来自 10 个公开晶体学数据库的 250 个样本，要求还原最强峰对应的全部 HKL 晶面指数；本页为 7 个 VLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Vision-Language Models for XRD Peak Indexing Across Diverse Crystalline Materials",
+      "scope": "We introduce CrystalXRD-Bench, a 250-sample benchmark built from 10 public crystallographic databases for a single task: recover the full set of HKLs contributing to the highest-intensity peak in an XRD pattern.",
+      "access": ""
+    }
+  },
+  "omnimatbench": {
+    "focus": "以人类校准的多模态推理题全面评估模型的材料科学能力。",
+    "scope": "覆盖 19 个材料科学子领域，包含问答题与计算题；本页为论文总表中 13 个 MLLM 的总分。",
+    "access": "",
+    "en": {
+      "focus": "A Human-Calibrated Multimodal Reasoning Benchmark Across 19 Materials Science Subfields",
+      "scope": "We present OmniMatBench, a human-calibrated multimodal reasoning benchmark for materials science.",
+      "access": ""
+    }
+  },
+  "nuclearqav2": {
+    "focus": "评估 LLM 在核科学领域的专业知识与推理能力。",
+    "scope": "约 1,240 道问答，分布尔题、数值题、文字题 3 类；本页为论文表中 9 个 LLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Structured Benchmark for Evaluating Domain-Science Competence in Large Language Models",
+      "scope": "The benchmark comprises approximately 1,240 question-answer pairs spanning three categories: boolean, numeric, and verbal.",
+      "access": ""
+    }
+  },
+  "physfieldbench": {
+    "focus": "考察多模态模型理解物理场图像并进行机制、控制与结果推断的能力。",
+    "scope": "24 个任务、1,160 个样例，覆盖受控方程场、模拟物理场与观测物理场；本页为论文主表中 12 个 MLLM 的机会归一化分数。",
+    "access": "",
+    "en": {
+      "focus": "Can Multimodal Models Understand Physical Fields?",
+      "scope": "We introduce PhysFieldBench, a benchmark comprising 24 tasks and 1,160 evaluation examples across controlled equation fields, simulated physical fields, and observed physical fields.",
+      "access": ""
+    }
+  },
+  "chemexplain": {
+    "focus": "以来自论文的选择题考察多模态模型的化学解释性推理能力。",
+    "scope": "1,180 道选择题，取自 383 篇同行评审论文，涉及机理、设计、条件推理；本页为论文主表的 12 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Benchmark for Explanatory Chemical Reasoning",
+      "scope": "We introduce ChemExplain, a benchmark of 1,180 multiple-choice chemistry questions drawn from 383 peer-reviewed papers.",
+      "access": ""
+    }
+  },
+  "scivqr": {
+    "focus": "在多学科科学场景中考察多模态模型的高阶视觉推理能力。",
+    "scope": "覆盖数学、物理、化学、地理、天文、生物 6 个学科 54 个子领域；本页为 CoT 设置下 15 个 MLLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Multidisciplinary Multimodal Benchmark for Advanced Scientific Reasoning Evaluation",
+      "scope": "We introduce SciVQR, a multimodal benchmark covering 54 subfields in mathematics, physics, chemistry, geography, astronomy, and biology.",
+      "access": ""
+    }
   }
 };

@@ -233,7 +233,7 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   assert.ok(header.includes('see')&&header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(!header.includes('stem')&&!header.includes('frontier'));
   assert.equal(el('ov-body').children.length,11);
-  assert.match(el('ov-count').textContent,/隐藏 37/);
+  assert.match(el('ov-count').textContent,/隐藏 38/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');
