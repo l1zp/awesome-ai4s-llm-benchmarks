@@ -136,6 +136,16 @@ const SUBJECT_TAGS = {
   qcaleval:'physics computing',
   frontiermat:'materials',
   biovqa:'biology',
+  omniphys:'physics',
+  genomeqa:'biology',
+  phagebench:'biology',
+  sympybench:'physics',
+  phreeqcmcq:'earth chemistry',
+  macbench:'chemistry materials',
+  labopbench:'chemistry materials',
+  chemargus:'chemistry',
+  mattools:'materials computing',
+  weatherarchive:'earth',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }

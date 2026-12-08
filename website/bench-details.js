@@ -1569,5 +1569,105 @@ const BENCH_DETAILS = {
       "scope": "Bio-VQA contains 1.86M questions over 217K images from 11 public datasets, and extends right-or-wrong scoring to graded scoring, so a near-miss counts for more than a distant one.",
       "access": ""
     }
+  },
+  "omniphys": {
+    "focus": "以统一的多模态基准评估模型的物理理解与解题能力，同时考察答案与过程。",
+    "scope": "覆盖声学、光学、力学、热学、电学 5 个领域，含客观题与开放题；本页为主表 26 个 MLLM 的答案准确率、过程分与严格掌握率。",
+    "access": "",
+    "en": {
+      "focus": "A Unified Multimodal Benchmark for Physics Understanding and Generation from Chinese Educational Corpora",
+      "scope": "OmniPhys consists of 15,246 questions and 19,850 images, accompanied by detailed annotations that support fine-grained analysis of reasoning processes and knowledge usage. EMNLP 2026.",
+      "access": ""
+    }
+  },
+  "genomeqa": {
+    "focus": "评估通用 LLM 直接理解原始 DNA 序列的能力。",
+    "scope": "6 项基因组任务（增强子与启动子、剪接位点、物种分类、组蛋白修饰、TFBS、TF 基序），分二选一与多选题型；本页为 6 个通用 LLM 的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking General Large Language Models for Genome Sequence Understanding",
+      "scope": "GenomeQA comprises 5,200 samples drawn from multiple biological databases, with sequence lengths ranging from 6 to 1,000 base pairs (bp), spanning six task families: Enhancer and Promoter Identification, Splice Site Identification, Taxonomic Classification, Histone Mark Prediction, Transcription Factor Binding Site Prediction, and TF Motif Prediction.",
+      "access": ""
+    }
+  },
+  "phagebench": {
+    "focus": "评估 LLM 能否理解原始噬菌体基因组序列。",
+    "scope": "5 项噬菌体基因组任务：识别、污染、完整性、生活方式与宿主预测；本页为 8 个 LLM 的零样本 CoT 准确率。",
+    "access": "",
+    "en": {
+      "focus": "Can LLMs Understand Raw Bacteriophage Genomes?",
+      "scope": "We introduce PhageBench, the first benchmark designed to evaluate phage genome understanding by mirroring the workflow of bioinformatics experts.",
+      "access": ""
+    }
+  },
+  "sympybench": {
+    "focus": "以可执行的参数化物理题动态评估 LLM 的科学推理与一致性。",
+    "scope": "用 SymPy 生成可变参数与多种表述的物理题；本页为 9 个 LLM 的精确匹配、部分正确、一致性与失败率。",
+    "access": "",
+    "en": {
+      "focus": "A Dynamic Benchmark for Scientific Reasoning with Executable Python Code",
+      "scope": "We introduce, a large-scale synthetic benchmark of 15,045 university-level physics problems (90/10% train/test split).",
+      "access": ""
+    }
+  },
+  "phreeqcmcq": {
+    "focus": "评估 LLM 借助 PHREEQC 地球化学模拟器完成科学推理的能力。",
+    "scope": "200 道需要地球化学模拟的选择题；本页为 6 个 LLM 在直接作答、CoT 与两种智能体设置下的准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Diagnostic Benchmark for Tool-Augmented Scientific Simulator Agents",
+      "scope": "We introduce PHREEQC-MCQ-200, a benchmark for evaluating tool-augmented agents on deterministic aqueous-geochemistry simulations.",
+      "access": ""
+    }
+  },
+  "macbench": {
+    "focus": "评估视觉语言模型在化学与材料科学全流程任务中的能力。",
+    "scope": "覆盖数据提取、实验执行与数据解读三大支柱的多模态任务；本页为附录总表中 4 个 VLM 的总体得分。",
+    "access": "",
+    "en": {
+      "focus": "Probing the limitations of multimodal language models for chemistry and materials research",
+      "scope": "We introduce MaCBench, a comprehensive benchmark for evaluating how vision-language models handle real-world chemistry and materials science tasks across three core aspects: data extraction, experimental understanding, and results interpretation.",
+      "access": ""
+    }
+  },
+  "labopbench": {
+    "focus": "以有机合成实验证据评估多模态模型的实验操作推理能力。",
+    "scope": "由一线实验人员编写的实验准备、监测、后处理、表征与材料科学题目，按评分细则打分；本页为 8 个多模态模型。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Benchmark for Evidence-Grounded Laboratory Decision Making",
+      "scope": "We present LabOPBench, a multimodal benchmark of 756 expert-authored, independently reviewed questions in organic synthesis and materials science.",
+      "access": ""
+    }
+  },
+  "chemargus": {
+    "focus": "评估模型对实验室级多模态化学数据的诊断能力。",
+    "scope": "题目需综合谱图等实验图像进行化学诊断；本页为扩展模型名单在多模态、纯文本与文本 + 读取器三种输入下的得分。",
+    "access": "",
+    "en": {
+      "focus": "Automated Scientific Diagnostics for Lab-Grade Multimodal Chemistry Reasoning: A Frontier Benchmark",
+      "scope": "We present ChemArgus, a competition-level chemistry benchmark drawn from chemistry competition material, textbooks, and research papers, whose scoring replaces the answer endpoint with three measurement properties.",
+      "access": ""
+    }
+  },
+  "mattools": {
+    "focus": "评估 LLM 对材料模拟工具（pymatgen）的掌握程度。",
+    "scope": "由 pymatgen 代码与文档生成的问答题；本页为 12 个非推理 LLM 在代码题与文档题上的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Large Language Models for Materials Science Tools",
+      "scope": "The QA benchmark, derived from the pymatgen (Python Materials Genomics) codebase and documentation, comprises 69,225 QA pairs that assess the ability of an LLM to understand materials science tools. The real-world benchmark contains 49 tasks (138 subtasks) requiring the generation of functional Python code for materials property calculations.",
+      "access": ""
+    }
+  },
+  "weatherarchive": {
+    "focus": "以历史天气档案评估 LLM 分析社会气候脆弱性与韧性的能力。",
+    "scope": "基于历史报纸天气档案，按脆弱性（暴露度、敏感性、适应能力）与韧性（时间、功能、空间）指标分类；本页为 14 个 LLM 的 F1。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Retrieval-Augmented Reasoning for Historical Weather Archives",
+      "scope": "We introduce WeatherArchive-Bench, the first benchmark for evaluating retrieval-augmented generation (RAG) systems on historical weather archives.",
+      "access": ""
+    }
   }
 };
