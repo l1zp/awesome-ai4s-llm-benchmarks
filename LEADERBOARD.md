@@ -87,6 +87,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | CharXiv · 论文 v1 主表 · 验证集 · 24 个 MLLM · arXiv 论文图表 | GPT-4o, **47.10%** | 推理题 · 总体 (%) |
 | EMMA · 论文 v1 主表 · 全集 2,788 题 · 7 个 MLLM（直接作答/CoT）+ 1 个推理模型 | Claude 3.5 Sonnet, **35.08%** | EMMA 总体 (%) |
 | SeePhys · 论文 v8 · 9 个 LLM + 19 个 MLLM · 初中至博士资格考试 8 个知识层级 | DeepSeek-R1, **42.2%** | 总体 (%) |
+| BioBasicsBench · OpenAI 官方页面 · 7 个模型 · xhigh 推理强度 · 100 项任务 × 每项 5 次尝试 | GPT-6 Astra, **66.7%** | 平均奖励（xhigh） (%) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -2001,6 +2002,22 @@ Each table below is copied from the official paper table, leaderboard or page li
 | 17 | Phi-4-multimodal | 7.6 | 20.6 | 12.4 | 12.1 | 4.4 | 7.0 | 5.0 | 8.3 | 4.9 |
 | 18 | InternVL2.5-8B | 6.2 | 17.6 | 12.4 | 9.3 | 2.9 | 5.6 | 3.2 | 4.1 | 5.1 |
 | 19 | LLaVA-OneVision-7B | 6.1 | 20.6 | 10.8 | 12.1 | 2.7 | 5.4 | 2.3 | 6.2 | 5.4 |
+
+### BioBasicsBench
+
+[OpenAI 官方页面（2026-11-06）· “Performance at xhigh reasoning effort” 表](https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/) · OpenAI 官方页面 · 7 个模型 · xhigh 推理强度 · 100 项任务 × 每项 5 次尝试 · sorted by **平均奖励（xhigh）** (higher is better).
+
+> 数值全部取自 OpenAI 官方页面“Performance at xhigh reasoning effort”表，仅收录该表列出的 7 个模型。平均奖励（Mean reward）为任务得分占可得分数的百分比，每个模型均为 100 项任务 × 5 次尝试；数值下方小字为官方给出的 95% 置信区间（按整任务重抽样得到，是置信区间而非标准误）。官方说明 xhigh 是全部 7 个模型都报告过的最高推理强度档位；页面另有 37 种模型×推理强度设置及 max 强度结果，仅以图表形式给出，未收录。该基准由 OpenAI 与 Ligo 合作构建，覆盖蛋白质方法、成像与流式、定量与检测、核酸方法、分子克隆 5 个领域。
+
+| Rank | Model / system | 平均奖励（xhigh） % | 每任务输出 Token () |
+| ---: | --- | ---: | ---: |
+| 1 | GPT-6 Astra | 66.7 | 4704 |
+| 2 | GPT-6.1 Sol | 62.0 | 5238 |
+| 3 | GPT-5.6 Sol | 43.8 | 9099 |
+| 4 | GPT-6 Luna | 38.3 | 13120 |
+| 5 | GPT-5.5 | 35.4 | 11135 |
+| 6 | GPT-5.4 | 33.2 | 13717 |
+| 7 | GPT-5.2 | 31.2 | 27620 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
