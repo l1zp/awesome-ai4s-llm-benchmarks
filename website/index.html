@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1412"><meta name="description" content="独立查看六十七套 AI4S 基准的官方成绩与评测设置。"><title>AI4S Leaderboard · 科研智能体榜单</title><link rel="stylesheet" href="./style.css"><script src="./data.js" defer></script><script src="./app.js" defer></script><script src="./releases.js" defer></script><script src="./overview.js" defer></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1412"><meta name="description" content="独立查看六十七套 AI4S 基准的官方成绩与评测设置。"><title>AI4S Leaderboard · 科研智能体榜单</title><link rel="stylesheet" href="./style.css"><script src="./data.js" defer></script><script src="./bench-details.js" defer></script><script src="./app.js" defer></script><script src="./releases.js" defer></script><script src="./overview.js" defer></script></head>
 <body>
 <a class="skip" href="#overview">跳到模型总览</a>
 <header class="top"><div class="wrap top-inner"><a class="wordmark" href="./" aria-label="AI4S Leaderboard 主页"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M16 3 29 16 16 29 3 16ZM16 9l7 7-7 7-7-7Z"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg><span>AI4S<span class="muted"> / </span>BENCHMARKS</span></a><a class="repo" href="https://github.com/l1zp/awesome-ai4s-llm-benchmarks/tree/main">GitHub 索引</a></div></header>
@@ -35,12 +35,22 @@
 <nav id="tabs" class="tabs" aria-label="选择基准"></nav>
 <section class="panel" aria-labelledby="track-title">
 <div class="panel-head"><div><p id="track-scope" class="scope"></p><h3 id="track-title"></h3></div><a id="source" class="source"></a></div>
+<section class="bench-detail" id="bench-detail" aria-labelledby="bench-detail-title">
+<div class="bench-detail-top"><div><p class="eyebrow">BENCHMARK PROFILE</p><h4 id="bench-detail-title">基准简介</h4></div><a class="ov-next" href="#track-results">跳到成绩 ↓</a></div>
+<dl class="bench-facts">
+<div><dt>测什么</dt><dd id="bench-focus"></dd></div>
+<div><dt>任务与规模</dt><dd id="bench-data"></dd></div>
+<div id="bench-access-block"><dt>数据开放情况 / 使用限制</dt><dd id="bench-access"></dd></div>
+</dl>
+<div class="bench-method"><div><h5>成绩怎么读</h5><span id="bench-metric" class="bench-metric"></span></div><p id="note"></p></div>
+</section>
+<div id="track-results" class="track-results" tabindex="-1"><p class="eyebrow">RESULTS</p><h4>评测成绩</h4></div>
 <div id="chart" class="chart" aria-label="当前指标前三项"></div>
 <div class="toolbar"><label>搜索<span class="input-wrap"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m14 14 5 5" stroke="currentColor" stroke-width="1.8"/></svg><input id="query" type="search" placeholder="模型、框架或学科"></span></label>
 <label>按指标排序<span class="select-wrap"><select id="metric"></select></span></label>
 <button type="button" class="direction" id="direction">分数从高到低</button><p class="count" id="count" role="status"></p></div>
 <div class="table-wrap" tabindex="0" aria-label="可横向滚动的成绩表"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
-<p id="note" class="note"></p>
+
 </section>
 </section>
 <aside class="aside"><div><p class="eyebrow">CATALOGUE NOTE</p><h2>AnewDesignBench</h2><p>榜单成绩为作者在 50 题私有集上的自评结果，不是公开 10 题示例集的成绩，也不是本项目复跑。</p></div><a href="https://github.com/l1zp/awesome-ai4s-llm-benchmarks/blob/main/README.md">查看索引</a></aside>

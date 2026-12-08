@@ -28,3 +28,9 @@ The “大厂模型总览” in `overview.js` reads the same `SCORES` array as t
 - Add model aliases, ISO dates and official first-release sources to `releases.js`. Do not guess a date from a name suffix or substitute a later rollout, benchmark entry or data-file timestamp. Distinct variants and dated snapshots need separate evidence; effort and harness suffixes can share the base model’s date.
 - A missing cell is not zero. Multiple results for one label are expandable; no best result is cherry-picked. Oracle-only rows are excluded; STEMBench120 has a column and source drill-down but no matrix scores because its launch snapshot is a list of domain leaders rather than a full model table.
 - Serving on GitHub Pages requires `releases.js` and `overview.js` alongside the other assets. Validate the matrix with `node --test tests/overview.test.cjs`.
+
+## Benchmark profiles
+
+Each benchmark card opens a short task description, evaluation scope, access caveat and score interpretation before the results. The general profiles come from the root README catalogue; selected benchmarks have Chinese editorial notes in `scripts/build-bench-details.cjs`. If access is not verified in a profile, the UI says so rather than inferring availability from a paper or code link.
+
+After editing the catalogue or adding a scored benchmark, run `node scripts/build-bench-details.cjs` from the repo root. GitHub Pages regenerates the metadata before its tests and deploy. If a score board uses a short label, map its stable board ID to the exact catalogue row in the generator's aliases.

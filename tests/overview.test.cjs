@@ -53,7 +53,7 @@ function page(hash) {
     Option:class extends E {constructor(t,v){super();this.textContent=t;this.value=v;}},
     Date:class extends Date {constructor(...a){super(...(a.length?a:['2026-12-08T12:00:00Z']));}},
     location:{hash},history:{replaceState(){}},addEventListener(){}};
-  vm.runInNewContext(['data.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
+  vm.runInNewContext(['data.js','bench-details.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
   return {el,tab:key=>el('tabs').children.find(e=>e.dataset.id===key).onclick()};
 }
 test('live data matrix renders all columns and filters model, benchmark and provider', () => {
@@ -110,4 +110,22 @@ test('six calendar months clamp month-end, include boundaries, and put unknown l
   assert.deepEqual(select('recent'),['Today','Boundary']);
   assert.deepEqual(select('unknown'),['Unknown']);
   assert.deepEqual(select('all'),['Future','Today','Boundary','Old','Unknown']);
+});
+
+
+test('every board has a profile and selecting tabs updates scope, access and metric', () => {
+  const metadata=vm.runInNewContext(src('bench-details.js')+'\nBENCH_DETAILS');
+  assert.equal(Object.keys(metadata).length,scores.length);
+  const {el,tab}=page('#anew');
+  assert.match(el('bench-data').textContent,/50 个私有任务.*10 道/);
+  assert.match(el('bench-access').textContent,/不是 10 题示例/);
+  tab('rxn');
+  assert.match(el('bench-focus').textContent,/提取/);
+  assert.match(el('bench-data').textContent,/266 张图/);
+  assert.match(el('bench-metric').textContent,/C3/);
+  el('metric').on.change({currentTarget:{value:0}});
+  assert.match(el('bench-metric').textContent,/C1/);
+  tab('curie');
+  assert.match(el('bench-access').textContent,/未单独核实/);
+  assert.ok(el('bench-focus').textContent.length>10);
 });

@@ -13,12 +13,18 @@ function choose(d,updateHash=true){
   for(const btn of el('tabs').children)btn.setAttribute('aria-pressed',String(btn.dataset.id===d.id));
   el('track-title').textContent=d.name;el('track-scope').textContent=d.scope;
   const s=el('source');s.href=d.url;s.textContent='官方来源';s.title=d.source;
+  const info=typeof BENCH_DETAILS!=='undefined' ? BENCH_DETAILS[d.id] : null;
+  el('bench-focus').textContent=info?.focus||d.category;
+  el('bench-data').textContent=info?.scope||d.scope;
+  el('bench-access').textContent=info?.access||'本页未单独核实数据获取条件，请参考官方来源。';
   el('note').textContent=d.note;
   el('metric').replaceChildren(...d.metrics.map((label,i)=>{const n=make('option',label);n.value=i;return n;}));
   draw();
 }
 function draw(){
   const d=view,q=el('query').value.trim().toLowerCase();
+  const unit=d.units[metric];
+  el('bench-metric').textContent='所选指标：'+d.metrics[metric]+(unit?' · '+unit:'');
   const low=!!(d.lower&&d.lower[metric]);
   const ascending=asc!==low;
   const tie=d.tie?d.tie[metric]:null;
@@ -53,5 +59,5 @@ function draw(){
   top.append(make('span',d.metrics[metric]+' · '+(d.id==='stem'?'前三学科':'前 3 项')+(d.groups?' · '+(groups[chartGroup].short||groups[chartGroup].label):''),'chart-title'),make('span','0–'+max+(d.units[metric]==='%'?'%':''),'scale'));c.append(top,chartRows);
   for(const r of best){const line=make('div',undefined,'bar-line'),lbl=make('span',zh[r[0]]||r[0],'bar-label'),tr=make('div',undefined,'track'),fill=make('div',undefined,'bar-fill');lbl.title=lbl.textContent;fill.style.width=(Math.min(r[1][metric]/max,1)*100)+'%';tr.setAttribute('aria-hidden','true');tr.append(fill);line.append(lbl,tr,make('span',fmt(d,r[1][metric],metric),'bar-value'));chartRows.append(line);}
 }
-for(const d of SCORES){const b=make('button',d.name,'tab');b.type='button';b.dataset.id=d.id;b.append(make('small',d.category));b.onclick=()=>choose(d);el('tabs').append(b);}
+for(const d of SCORES){const b=make('button',d.name,'tab');b.type='button';b.dataset.id=d.id;b.append(make('small',d.category));b.onclick=e=>{choose(d);if(e?.detail>0){const profile=el('track-title');if(profile.getBoundingClientRect().bottom>window.innerHeight)profile.scrollIntoView({block:'start'});}};el('tabs').append(b);}
 el('query').addEventListener('input',draw);el('metric').addEventListener('change',e=>{metric=+e.currentTarget.value;asc=false;draw();});el('direction').onclick=()=>{asc=!asc;draw();};addEventListener('hashchange',()=>choose(target(),false));choose(view,false);
