@@ -829,5 +829,115 @@ const BENCH_DETAILS = {
       "scope": "376 expert-validated questions from real publications across 9 chemistry sub-disciplines, annotated with text/image/table evidence and three complexity levels; evaluates LLMs, RAG and multi-agent systems.",
       "access": ""
     }
+  },
+  "tpbench": {
+    "focus": "考察理论物理推理，题目从本科到科研级。",
+    "scope": "57 道高能理论与宇宙学方向的原创题，分 5 个难度档；本页为论文表中的 10 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Theoretical Physics Benchmark (TPBench) -- a Dataset and Study of AI Reasoning Capabilities in Theoretical Physics",
+      "scope": "The first iteration of our benchmark consists of 57 problems of varying difficulty, from undergraduate to research level.",
+      "access": ""
+    }
+  },
+  "abenchphysics": {
+    "focus": "考察研究生与奥赛级物理推理，并用动态变体检验稳健性。",
+    "scope": "Phy_A 为 400 道静态题，Phy_B 为 100 道带自动变体引擎的动态题；本页为论文主表的 15 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Physical Reasoning in LLMs via High-Difficulty and Dynamic Physics Problems",
+      "scope": "ABench-Physics consists of two components: Phy_A, a static set of 400 graduate- or Olympiad-level problems; and Phy_B, a dynamic subset of 100 problems equipped with an automatic variation engine to test model robustness across changing conditions.",
+      "access": ""
+    }
+  },
+  "microvqa": {
+    "focus": "考察基于显微图像的科研推理：图像理解、假设生成和实验方案设计。",
+    "scope": "1,042 道由生物学专家编写的显微图像选择题；本页为论文主表的 19 个多模态模型。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Reasoning Benchmark for Microscopy-Based Scientific Research",
+      "scope": "We introduce MicroVQA, a visual-question answering (VQA) benchmark designed to assess three reasoning capabilities vital in research workflows: expert image understanding, hypothesis generation, and experiment proposal. CVPR 2025.",
+      "access": ""
+    }
+  },
+  "physelite": {
+    "focus": "考察奥赛级物理推理，中英双语、含图示。",
+    "scope": "大规模奥赛级物理题，按力学、电磁学、近代物理、热学和光学分类，并评估解题过程；本页为论文主表的 18 个模型。",
+    "access": "",
+    "en": {
+      "focus": "How Far Are LLMs from Solving Olympiad-Level Physics Problems?",
+      "scope": "We present PhysElite, a large-scale bilingual multimodal benchmark for Olympiad-level physics reasoning.",
+      "access": ""
+    }
+  },
+  "frontierphysics": {
+    "focus": "评估智能体端到端完成真实物理科研任务的能力。",
+    "scope": "42 位物理学者依据自己的研究编写的 56 项任务，覆盖理论、计算与实验物理 9 个领域；本页为 26 种模型配置。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Agents for End-to-End Physics Research",
+      "scope": "We introduce FrontierPhysics, an end-to-end benchmark with 56 tasks made by 42 physicists based on their own research, covering nine domains across theoretical, computational, and experimental physics.",
+      "access": ""
+    }
+  },
+  "prlbench": {
+    "focus": "考察 LLM 在前沿理论与计算物理科研任务上的能力。",
+    "scope": "覆盖天体、凝聚态、高能、量子与统计物理 5 个方向的科研型任务；本页为论文评测的 6 个前沿模型。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Benchmark Evaluating LLMs' Capabilities in Frontier Physics Research",
+      "scope": "We present research-oriented evaluations in theoretical and computational physics, a natural testbed with comprehensive domain knowledge, complex reasoning, and verifiable end-to-end workflows without reliance on experiments.",
+      "access": ""
+    }
+  },
+  "scicueval": {
+    "focus": "考察 LLM 理解科学语境（表格、知识图谱、文本）并据此作答的能力。",
+    "scope": "10 个子数据集，覆盖材料、核数据、分子、蛋白、药理、生物文本等；本页为 14 个通用模型与 4 个科学领域模型。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Dataset for Evaluating Scientific Context Understanding in Large Language Models",
+      "scope": "We construct SciCUEval, a comprehensive benchmark dataset tailored to assess the scientific context understanding capability of LLMs.",
+      "access": ""
+    }
+  },
+  "atmoscibench": {
+    "focus": "考察大气科学推理与计算。",
+    "scope": "水文、大气动力学、大气物理、地球物理和物理海洋学 5 类题，含符号扰动；本页为 MCQ10 选择题集上的 26 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating the Recent Advance of Large Language Model for Atmospheric Science",
+      "scope": "We present AtmosSci-Bench, a novel benchmark designed to systematically assess LLM performance across five core categories of atmospheric science problems: hydrology, atmospheric dynamics, atmospheric physics, geophysics, and physical oceanography.",
+      "access": ""
+    }
+  },
+  "matvqa": {
+    "focus": "考察材料科学中结合图像的结构–性能推理。",
+    "scope": "1,325 道题，分因果、比较、定量和假设变化 4 类任务；本页为论文表中的 17 个视觉语言模型。",
+    "access": "",
+    "en": {
+      "focus": "MatVQA for Challenging Visual-Scientific Reasoning in Materials Science",
+      "scope": "We introduce MatVQA, a scalable benchmark specifically designed to address this gap. Size: 1325 questions.",
+      "access": ""
+    }
+  },
+  "scida": {
+    "focus": "考察奥赛级科学数值计算，用随机初始化参数避免记忆固定答案。",
+    "scope": "1,000 多道多学科数值计算题，分固定参数与随机参数两种设置；本页为论文表中的 14 个模型端点。",
+    "access": "",
+    "en": {
+      "focus": "Scientific Dynamic Assessor of LLMs",
+      "scope": "We propose SciDA, a multidisciplinary benchmark that consists exclusively of over 1k Olympic-level numerical computation problems, allowing randomized numerical initializations for each inference round to avoid reliance on fixed numerical patterns.",
+      "access": ""
+    }
+  },
+  "physgym": {
+    "focus": "评估 LLM 在交互式物理环境中通过实验发现规律的能力，并控制先验信息多少。",
+    "scope": "交互式物理模拟环境，按 L1–L4 四档先验信息评测；本页为论文表中的 6 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking LLMs in Interactive Physics Discovery with Controlled Priors",
+      "scope": "We introduce PhysGym, a novel benchmark suite and simulation platform for rigorously assessing LLM-based scientific reasoning in interactive physics environments. PhysGym's primary contribution lies in its sophisticated control over the level of prior knowledge provided to the agent.",
+      "access": ""
+    }
   }
 };

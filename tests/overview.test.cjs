@@ -227,13 +227,13 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   select('ov-provider','Anthropic');
   select('ov-subject','biology');
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
-  // Batch 2 adds biology-tagged boards with recent Anthropic rows (HLE-Diamond, FrontierExperiment).
+  // Batch 2 adds biology-tagged boards with recent Anthropic rows (HLE-Diamond, FrontierExperiment); MicroVQA, SciCUEval and SciDA add hidden biology boards.
   assert.equal(header.length,6);
   assert.ok(header.includes('tbscience'));
   assert.ok(header.includes('see')&&header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(!header.includes('stem')&&!header.includes('frontier'));
   assert.equal(el('ov-body').children.length,11);
-  assert.match(el('ov-count').textContent,/隐藏 31/);
+  assert.match(el('ov-count').textContent,/隐藏 34/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');

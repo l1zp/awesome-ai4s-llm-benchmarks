@@ -62,6 +62,17 @@ const SUBJECT_TAGS = {
   biobasicsbench:'biology',
   frontierexperiment:'general chemistry biology materials physics',
   chempaperbench:'chemistry',
+  tpbench:'physics',
+  abenchphysics:'physics',
+  microvqa:'biology',
+  physelite:'physics',
+  frontierphysics:'physics',
+  prlbench:'physics',
+  scicueval:'general chemistry biology materials physics',
+  atmoscibench:'earth physics',
+  matvqa:'materials',
+  scida:'general physics chemistry biology math',
+  physgym:'physics',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }
