@@ -227,20 +227,14 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   select('ov-provider','Anthropic');
   select('ov-subject','biology');
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
-  // Batch 2 adds biology-tagged boards with recent Anthropic rows (HLE-Diamond, FrontierExperiment); MicroVQA, SciCUEval and SciDA add hidden biology boards.
-  // Batch 3f adds SciHorizon-GENE and From Macro to Micro (biology-tagged, no Anthropic rows inside the recent window), so 41 boards are hidden.
-  // Batch 3g adds SciPredict, BioPhys-Bridge and Bio-VQA (biology-tagged; no Anthropic rows dated inside the recent window), so 44 boards are hidden.
-  // Batch 3h adds GenomeQA and PhageBench (biology-tagged; no Anthropic rows dated inside the recent window), so 46 boards are hidden.
-  // Batch 3i adds nine agriculture / plant-science boards tagged biology (AgMMU, AgroBench, SeedBench, MIRAGE, AgroMind, AgriEval, AgroCoT, AgroTools, AgriGym); none has Anthropic rows dated inside the recent window, so 55 boards are hidden.
-  // Batch 3k adds Genome-Bench, GenoTEX and BioCoder (biology-tagged, no Anthropic rows inside the recent window), so 58 boards are hidden.
-  // Batch 3j adds VIALS and Dream-Folding-Bench (biology-tagged, with recent Claude rows), so the Anthropic + biology matrix gains those two columns and 13 Claude rows; no new hidden biology board.
+  // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
   assert.equal(header.length,8);
   assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
-  assert.ok(header.includes('tbscience'));
-  assert.ok(header.includes('see')&&header.includes('hlediamond')&&header.includes('frontierexperiment'));
+  assert.ok(header.includes('tbscience')&&header.includes('biophysbridge'));
+  assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(!header.includes('stem')&&!header.includes('frontier'));
-  assert.equal(el('ov-body').children.length,13);
-  assert.match(el('ov-count').textContent,/隐藏 58/);
+  assert.equal(el('ov-body').children.length,14);
+  assert.match(el('ov-count').textContent,/隐藏 57/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');
@@ -255,6 +249,51 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   assert.equal(el('ov-head').children[0].children.length,1);
   assert.match(el('ov-count').textContent,/没有可显示的成绩/);
 });
+test('HLE-Diamond pooled results stay in General and All, with discovery tags unchanged',()=>{
+  for (const lang of ['zh','en']) {
+    const {el}=page('#hlediamond','?lang='+lang);
+    const select=(id,value)=>{el(id).value=value;el(id).on.change();};
+    const ids=()=>el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
+    select('ov-provider','Anthropic');
+    el('ov-bench').value='HLE-Diamond';el('ov-bench').on.input();
+    for (const subject of ['all','general','biology','chemistry','physics','math']) {
+      select('ov-subject',subject);
+      assert.deepEqual(ids(),['all','general'].includes(subject)?['hlediamond']:[]);
+      assert.ok(el('tabs').children.some(e=>e.dataset.id==='hlediamond'&&!e.hidden),subject);
+    }
+  }
+});
+
+test('source-specific model shorthand restores scores without rewriting labels or matching harnesses',()=>{
+  const {models}=buildOverview(scores);
+  for (const [id,names] of Object.entries({
+    qftbench:['Opus-5.5','Sonnet-5.5','Opus-5','Sonnet-5','Opus-4.6','Haiku-4.5'],
+    physdesign:['Opus 5.5 (Claude Code)','Fable 5.1 (Claude Code)','Sonnet 5.5 (high) (Claude Code)'],
+    sympybench:['Anthropic Sonnet-3.7'],
+    qcstark:['Sonnet 5','Opus 4.1'],
+  })) for (const name of names) {
+    const model=models.find(m=>m.name===name&&m.cells.has(id));
+    assert.equal(model?.provider,'Anthropic',name);
+    assert.ok(model.release?.date,name);
+    assert.equal(model.cells.get(id)[0].row[0],name);
+  }
+  assert.equal(modelProvider('Opus-5.5'),null);
+  assert.equal(modelProvider('Custom model (Claude Code)'),null);
+  assert.equal(findModelRelease('Claude Sonnet 5 5')?.date,'2026-09-28');
+  assert.equal(findModelRelease('Claude Sonnet 5 6'),null);
+
+  const {el}=page('#qftbench');
+  const select=(id,value)=>{el(id).value=value;el(id).on.change();};
+  select('ov-provider','Anthropic');
+  el('ov-bench').value='qft-bench';el('ov-bench').on.input();
+  assert.match(flat(el('ov-body')),/Opus-5\.5.*98\.7%/);
+  assert.doesNotMatch(flat(el('ov-body')),/Haiku-4\.5/);
+  select('ov-period','all');
+  assert.match(flat(el('ov-body')),/Haiku-4\.5.*50\.7%/);
+  el('ov-bench').value='physdesignbench';el('ov-bench').on.input();
+  assert.match(flat(el('ov-body')),/Opus 5\.5 \(Claude Code\).*39\.72/);
+});
+
 test('matching columns respect both candidate order and the retained rows',()=>{
   const columns=['b','a','c'].map(id=>({board:{id}}));
   const a={cells:new Map([['a',[{row:['model',[0]]}]],['nomatch',[{}]]])};

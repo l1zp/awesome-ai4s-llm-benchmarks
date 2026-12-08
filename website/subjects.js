@@ -175,6 +175,12 @@ const SUBJECT_TAGS = {
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }
 function inSubject(board, key) { return key==='all' || tagsFor(board).includes(key); }
+// Coverage tags are for discovery. Only the pooled HLE-Diamond scores are
+// reported here, so do not present them as discipline-specific matrix results.
+const SCORE_SUBJECT_TAGS = {hlediamond:['general']};
+function inScoreSubject(board, key) {
+  return key==='all' || (SCORE_SUBJECT_TAGS[board.id] || tagsFor(board)).includes(key);
+}
 function subjectLabel(key) {
   const pair = key==='all' ? ['全部学科','All subjects'] : SUBJECTS[key]||UNCLASSIFIED;
   return T(...pair);
