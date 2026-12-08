@@ -84,6 +84,16 @@ const SUBJECT_TAGS = {
   astrommbench:'physics',
   ainsteinbench:'computing physics chemistry',
   moleculeqa:'chemistry',
+  earthverse:'earth',
+  scivideobench:'biology chemistry physics health',
+  atlas:'general physics chemistry biology',
+  multiphysics:'physics',
+  rxnbench:'chemistry',
+  matcha:'materials',
+  sciver:'general computing',
+  mac:'general biology',
+  matqna:'materials',
+  omniearthbench:'earth',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }

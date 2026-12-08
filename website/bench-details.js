@@ -1049,5 +1049,105 @@ const BENCH_DETAILS = {
       "scope": "We present MoleculeQA, a novel question answering (QA) dataset which possesses 62K QA pairs over 23K molecules.",
       "access": ""
     }
+  },
+  "earthverse": {
+    "focus": "评估科研智能体在动态地球系统与自然灾害任务中的端到端科研能力。",
+    "scope": "面向地球系统与自然灾害的智能体任务，同时评估答案、过程与单位；本页为论文排行榜表中的 25 种模型与控制框架组合。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Scientific Agents Across Dynamic Earth Systems and Natural Hazards",
+      "scope": "We introduce EarthVerse, a benchmark that evaluates scientific agents through package-scoped investigations.",
+      "access": ""
+    }
+  },
+  "scivideobench": {
+    "focus": "考察大型多模态模型对科学实验视频的深度推理能力。",
+    "scope": "1,000 道基于科研实验视频的选择题，覆盖概念、假设、定量三类推理和生物、化学、医学、物理 4 个学科；本页为论文主表结果。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Scientific Video Reasoning in Large Multimodal Models",
+      "scope": "We introduce SciVideoBench, a rigorous benchmark specifically designed to assess advanced video reasoning in scientific contexts.",
+      "access": ""
+    }
+  },
+  "atlas": {
+    "focus": "以高难度、跨学科的原创题目评估前沿模型的科学推理能力。",
+    "scope": "约 800 道由领域专家原创的高难度科学题，覆盖数学、物理、化学、生物、计算机、地球科学与材料科学 7 个领域；本页为测试集与验证集的 10 个模型。",
+    "access": "",
+    "en": {
+      "focus": "A High-Difficulty, Multidisciplinary Benchmark for Frontier Scientific Reasoning",
+      "scope": "We introduce ATLAS (AGI-Oriented Testbed for Logical Application in Science), a large-scale, high-difficulty, and cross-disciplinary evaluation suite composed of approximately 800 original problems.",
+      "access": ""
+    }
+  },
+  "multiphysics": {
+    "focus": "考察多模态模型解答中文多学科物理题的能力。",
+    "scope": "1,412 道带图的中文物理选择题，覆盖 11 个物理子学科；本页为 20 个 MLLM 在有图与无图输入下的总体准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Benchmark for Multimodal LLMs Reasoning on Chinese Multi-Subject Physics Problems",
+      "scope": "Therefore, we introduce \\textbf {Multi-Physics} for Chinese physics reasoning, a comprehensive benchmark that includes 5 difficulty levels, featuring 1,412 image-associated, multiple-choice questions spanning 11 high-school physics subjects.",
+      "access": ""
+    }
+  },
+  "rxnbench": {
+    "focus": "考察多模态模型从化学文献中理解反应图式与反应信息的能力。",
+    "scope": "包含单图问答 SF-QA 与全文档问答 FD-QA；本页为 SF-QA 中英双语版本中 41 个 MLLM 的完整结果。",
+    "access": "",
+    "en": {
+      "focus": "A Multimodal Benchmark for Evaluating Large Language Models on Chemical Reaction Understanding from Scientific Literature",
+      "scope": "RxnBench comprises two tasks: Single-Figure QA (SF-QA), which tests fine-grained visual perception and mechanistic reasoning using 1,525 questions derived from 305 curated reaction schemes, and Full-Document QA (FD-QA), which challenges models to synthesize information from 108 articles, requiring cross-modal integration of text, schemes, and tables.",
+      "access": ""
+    }
+  },
+  "matcha": {
+    "focus": "考察多模态模型理解材料表征图像的能力。",
+    "scope": "1,500 道材料表征图像问答，覆盖工艺关联、形貌、结构与性能分析等 21 类任务；本页为论文主表的 15 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "Can Multimodal LLMs See Materials Clearly? A Multimodal Benchmark on Materials Characterization",
+      "scope": "We present MatCha, the first benchmark for materials characterization image understanding, comprising 1,500 questions that demand expert-level domain expertise.",
+      "access": ""
+    }
+  },
+  "sciver": {
+    "focus": "考察多模态基础模型依据科学论文中的图表与文字核验科学论断的能力。",
+    "scope": "3,000 个专家标注的论断核验样例，分直接、并行、顺序、分析 4 类推理；本页为论文主表的 21 个模型。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Foundation Models for Multimodal Scientific Claim Verification",
+      "scope": "We introduce SciVer, the first benchmark specifically designed to evaluate the ability of foundation models to verify claims within a multimodal scientific context.",
+      "access": ""
+    }
+  },
+  "mac": {
+    "focus": "以持续更新的期刊封面考察多模态模型的科学理解能力。",
+    "scope": "基于 Nature、Science、Cell 等顶级期刊的封面构造图文互选任务；本页为 MAC-2025 理解任务中 8 个 MLLM 的准确率与校准误差。",
+    "access": "",
+    "en": {
+      "focus": "A Live Benchmark for Multimodal Large Language Models in Scientific Understanding",
+      "scope": "We introduce the Multimodal Academic Cover benchmark (MAC), a live benchmark that could continuously evolve with scientific advancement and model progress. Size: 25,000 image.",
+      "access": ""
+    }
+  },
+  "matqna": {
+    "focus": "考察多模态模型对材料表征实验数据的分析与问答能力。",
+    "scope": "覆盖 XPS、XRD、SEM、TEM 等 10 种材料表征技术的问答数据集；本页为客观题上 5 个多模态模型的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark Dataset for Multi-modal Large Language Models in Materials Characterization and Analysis",
+      "scope": "We present MatQnA, the first multi-modal benchmark dataset specifically designed for material characterization techniques.",
+      "access": ""
+    }
+  },
+  "omniearthbench": {
+    "focus": "从地球六大圈层及跨圈层交互全面评估多模态模型的地球科学理解。",
+    "scope": "覆盖大气圈、岩石圈、海洋圈、冰冻圈、生物圈、人类活动圈与跨圈层的多模态问答；本页为选择题与开放题 VQA 结果。",
+    "access": "",
+    "en": {
+      "focus": "Towards Holistic Evaluation of Earth's Six Spheres and Cross-Spheres Interactions with Multimodal Observational Earth Data",
+      "scope": "Therefore, we introduce OmniEarth-Bench, the first multimodal benchmark that systematically spans all six spheres: atmosphere, lithosphere, oceanosphere, cryosphere, biosphere, and human-activity sphere, and cross-spheres. Size: 16 tasks.",
+      "access": ""
+    }
   }
 };
