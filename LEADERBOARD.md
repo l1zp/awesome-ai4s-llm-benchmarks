@@ -88,6 +88,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | EMMA · 论文 v1 主表 · 全集 2,788 题 · 7 个 MLLM（直接作答/CoT）+ 1 个推理模型 | Claude 3.5 Sonnet, **35.08%** | EMMA 总体 (%) |
 | SeePhys · 论文 v8 · 9 个 LLM + 19 个 MLLM · 初中至博士资格考试 8 个知识层级 | DeepSeek-R1, **42.2%** | 总体 (%) |
 | BioBasicsBench · OpenAI 官方页面 · 7 个模型 · xhigh 推理强度 · 100 项任务 × 每项 5 次尝试 | GPT-6 Astra, **66.7%** | 平均奖励（xhigh） (%) |
+| FrontierExperiment · Deep Principle 官方榜 · 18 个智能体 · 56 条共同完成的实验记录（共 100 条，化学/生命科学/材料/物理） | Claude Fable 5.2 · Claude Code, **28.6%** | 总通过率 (%) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -2018,6 +2019,33 @@ Each table below is copied from the official paper table, leaderboard or page li
 | 5 | GPT-5.5 | 35.4 | 11135 |
 | 6 | GPT-5.4 | 33.2 | 13717 |
 | 7 | GPT-5.2 | 31.2 | 27620 |
+
+### FrontierExperiment
+
+[FrontierExperiment 官方排行榜（Overall ranking，页面内嵌数据，2026-12-08 抓取）](https://blog.deepprinciple.com/frontierexperiment-leaderboard/) · Deep Principle 官方榜 · 18 个智能体 · 56 条共同完成的实验记录（共 100 条，化学/生命科学/材料/物理） · sorted by **总通过率** (higher is better).
+
+> 数值取自 Deep Principle 官方 FrontierExperiment 排行榜页面内嵌的 Overall ranking 数据（2026-12-08 抓取；介绍文章见 blog.deepprinciple.com/introducing-frontierexperiment/）。排名口径为所有上榜智能体都完整作答的 56 条实验记录，每个智能体 168 道题（每条记录 3 个阶段各 1 题）；“总通过率”=通过题数/168，下方小字为官方给出的 95% bootstrap 区间（按记录重抽样 10,000 次）。阶段列为各阶段通过题数/56：Q1 实验设计、Q2 方案规划、Q3 数据分析。行名中 · 后为官方标注的智能体框架（Claude Code / Codex）；除 Hy4 flash、Seed-Evolving、Gemini 4 Argon 为 high 推理强度外均为 max。官方排除了完成记录不足的 MiniMax-M4，此处同样不列入；页面另有“直接作答模型”对比（仅 Q1/Q2），未收录。
+
+| Rank | Model / system | 总通过率 % | Q1 实验设计 % | Q2 方案规划 % | Q3 数据分析 % |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Claude Fable 5.2 · Claude Code | 28.6 | 30.4 | 21.4 | 33.9 |
+| 2 | GPT-6.2 Astra · Codex | 25.0 | 19.6 | 25.0 | 30.4 |
+| 3 | Kimi K3.1 Pro · Claude Code | 23.8 | 12.5 | 23.2 | 35.7 |
+| 4 | GPT-6 Astra · Codex | 23.2 | 8.9 | 25.0 | 35.7 |
+| 5 | Gemini 4 Neon · Claude Code | 19.0 | 8.9 | 35.7 | 12.5 |
+| 5 | GPT-6.1 Sol · Codex | 19.0 | 5.4 | 19.6 | 32.1 |
+| 5 | GPT-6.2 Sol · Codex | 19.0 | 3.6 | 16.1 | 37.5 |
+| 8 | Gemini 4 Carbon · Claude Code | 18.5 | 5.4 | 35.7 | 14.3 |
+| 9 | Hy4 · Claude Code | 17.3 | 7.1 | 19.6 | 25.0 |
+| 10 | Claude Opus 5.5 · Claude Code | 16.1 | 10.7 | 16.1 | 21.4 |
+| 11 | Hy4 flash · Claude Code | 14.9 | 7.1 | 16.1 | 21.4 |
+| 11 | Seed-Evolving · Claude Code | 14.9 | 8.9 | 14.3 | 21.4 |
+| 13 | Qwen-4-Max · Claude Code | 14.3 | 7.1 | 21.4 | 14.3 |
+| 14 | DeepSeek-V4.1-Flash · Claude Code | 13.1 | 3.6 | 16.1 | 19.6 |
+| 14 | Gemini 4 Argon · Claude Code | 13.1 | 14.3 | 17.9 | 7.1 |
+| 16 | MiMo V2.6 Pro · Claude Code | 12.5 | 8.9 | 14.3 | 14.3 |
+| 17 | GLM-5.3 · Claude Code | 10.7 | 8.9 | 17.9 | 5.4 |
+| 18 | GLM-5.4 · Claude Code | 8.9 | 0.0 | 16.1 | 10.7 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
