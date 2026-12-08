@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1412"><meta name="description" content="独立查看六十七套 AI4S 基准的官方成绩与评测设置。"><title>AI4S Leaderboard · 科研智能体榜单</title><link rel="stylesheet" href="./style.css"><script src="./data.js" defer></script><script src="./app.js" defer></script><script src="./overview.js" defer></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1412"><meta name="description" content="独立查看六十七套 AI4S 基准的官方成绩与评测设置。"><title>AI4S Leaderboard · 科研智能体榜单</title><link rel="stylesheet" href="./style.css"><script src="./data.js" defer></script><script src="./app.js" defer></script><script src="./releases.js" defer></script><script src="./overview.js" defer></script></head>
 <body>
 <a class="skip" href="#overview">跳到模型总览</a>
 <header class="top"><div class="wrap top-inner"><a class="wordmark" href="./" aria-label="AI4S Leaderboard 主页"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M16 3 29 16 16 29 3 16ZM16 9l7 7-7 7-7-7Z"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg><span>AI4S<span class="muted"> / </span>BENCHMARKS</span></a><a class="repo" href="https://github.com/l1zp/awesome-ai4s-llm-benchmarks/tree/main">GitHub 索引</a></div></header>
@@ -15,14 +15,15 @@
 </section>
 <section class="board overview" id="overview" aria-labelledby="ov-title">
 <div class="section-top"><div><p class="eyebrow">MODEL × BENCHMARK</p><h2 id="ov-title">大厂模型总览</h2></div><a class="ov-next" href="#board">看单项榜单 ↓</a></div>
-<p class="ov-intro">每行是发布方报告的模型或运行配置，每列是一套基准的默认指标。颜色只标有没有成绩，不代表跨基准强弱。默认每家展示覆盖最多的两个配置，不是得分最高的两个。</p>
+<p class="ov-intro">每行是发布方报告的模型或运行配置，每列是一套基准的默认指标。颜色只标有没有成绩，不代表跨基准强弱。按模型首次可核实的公开发布日期从新到旧排列，默认只看近半年。</p>
 <div class="ov-controls toolbar">
 <label>厂商 <select id="ov-provider"><option value="">全部厂商</option></select></label>
 <label>模型 <input type="search" id="ov-model" placeholder="如 GPT-5.5、Gemini"></label>
 <label>基准 <input type="search" id="ov-bench" placeholder="名称或类别"></label>
-<label class="ov-check"><input type="checkbox" id="ov-all">显示所有配置</label>
+<label>发布日期 <select id="ov-period"><option value="recent" selected>近半年</option><option value="all">全部</option><option value="unknown">日期待核实</option></select></label>
 </div>
 <p class="ov-legend"><span class="ov-key">有收录成绩</span><span>· 未收录可比成绩，不等于零</span><span>多条成绩点开查看，不取最高分</span></p>
+<p class="ov-count" id="ov-period-note"></p>
 <p class="ov-count" id="ov-count" aria-live="polite"></p>
 <div id="ov-window" class="ov-window" tabindex="0" role="region" aria-label="可横向和纵向滚动的模型基准矩阵">
 <table id="ov-table"><caption class="ov-sr">模型配置与基准成绩覆盖矩阵，显示各榜单的原始默认指标</caption><thead id="ov-head"></thead><tbody id="ov-body"></tbody></table>

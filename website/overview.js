@@ -2,6 +2,7 @@
 
 // Provider means the named model developer, not the author of the harness.
 // Deliberately classify conservatively. Preserve the source configuration label.
+const overviewReleases = typeof module === 'undefined' ? {findModelRelease,sixMonthsBefore} : require('./releases.js');
 const MODEL_PROVIDERS = [
   ['OpenAI', /\b(?:gpt[ ._-]*(?:\d+(?:o)?|oss)|o[134]|chatgpt)(?=$|[^\w])/i],
   ['Anthropic', /\bclaude(?=[ ._-]|\d|$)/i],
@@ -24,7 +25,7 @@ const MODEL_PROVIDERS = [
 ];
 
 function modelProvider(label) {
-  const matches = MODEL_PROVIDERS.filter(([, re]) => re.test(label));
+  const matches = MODEL_PROVIDERS.filter(([, re]) => re.test(label.replace(/\bclaude[ _-]+code\b/ig,'')));
   return matches.length === 1 ? matches[0][0] : null;
 }
 
@@ -42,7 +43,7 @@ function buildOverview(boards) {
       const cohort = board.groups?.find(g => g.key === row[4]);
       if (!provider || cohort?.ranked === false || /\boracle\b/i.test(name) || !Number.isFinite(row[1][board.metric])) continue;
       const key = provider + ':' + name.toLowerCase().replace(/\s+/g, ' ');
-      if (!models.has(key)) models.set(key, {name, provider, cells: new Map()});
+      if (!models.has(key)) models.set(key, {name, provider, release: overviewReleases.findModelRelease(name), cells: new Map()});
       const cells = models.get(key).cells;
       if (!cells.has(board.id)) cells.set(board.id, []);
       cells.get(board.id).push({row, cohort});
@@ -50,11 +51,22 @@ function buildOverview(boards) {
   }
   return {
     columns,
-    models: [...models.values()].sort((a, b) => b.cells.size - a.cells.size || a.name.localeCompare(b.name, 'en')),
+    models: [...models.values()].sort((a, b) => releaseOrder(a,b)),
   };
 }
 
-if (typeof module !== 'undefined') module.exports = {modelProvider, buildOverview};
+function releaseOrder(a,b) {
+  const aDate = a.release?.date || '', bDate = b.release?.date || '';
+  return bDate.localeCompare(aDate) || a.name.localeCompare(b.name, 'en');
+}
+function releaseFilter(model, mode, start, today) {
+  const date = model.release?.date;
+  if (mode === 'all') return true;
+  if (mode === 'unknown') return !date;
+  return !!date && date >= start && date <= today;
+}
+
+if (typeof module !== 'undefined') module.exports = {modelProvider, buildOverview, releaseOrder, releaseFilter};
 
 function mountOverview(boards) {
   const ui = id => document.getElementById('ov-' + id);
@@ -105,19 +117,17 @@ function mountOverview(boards) {
     let models = data.models.filter(m => (!p || p === m.provider) && m.name.toLowerCase().includes(modelQ));
     const covered = m => columns.filter(({board}) => m.cells.has(board.id)).length;
     if (benchQ) models = models.filter(m => covered(m));
-    models.sort((a,b) => covered(b) - covered(a) || a.name.localeCompare(b.name,'en'));
-    const total = models.length;
-    if (!ui('all').checked && !p && !modelQ) {
-      const picked = new Map();
-      models = models.filter(m => {
-        const count = picked.get(m.provider) || 0;
-        if (count >= 2) return false;
-        picked.set(m.provider, count + 1);
-        return true;
-      });
-    }
+    const mode = ui('period').value || 'recent';
+    const now = new Date(), today = now.toISOString().slice(0,10);
+    const cutoff = overviewReleases.sixMonthsBefore(now);
+    const undated = models.filter(m=>!m.release).length;
+    models = models.filter(m=>releaseFilter(m,mode,cutoff,today)).sort(releaseOrder);
+    ui('period-note').textContent = mode === 'recent' ?
+      '日期范围：' + cutoff + ' 至 ' + today + '（UTC）。' + (undated ? undated + ' 个匹配配置日期未核实，可切换「全部」查看。' : '') :
+      mode === 'unknown' ? '只显示尚未核实发布日期的配置。' : '全部配置；日期未核实的配置排在末尾。';
     const h = node('tr');
     const modelHeader = node('th', '模型 / 报告配置', 'ov-pin'); modelHeader.scope='col';
+    modelHeader.append(node('small','模型发布日期 ↓'));
     h.append(modelHeader);
     for (const {board,noteOnly} of columns) {
       const th = node('th'); th.scope = 'col';
@@ -132,6 +142,12 @@ function mountOverview(boards) {
       const tr = node('tr');
       const name = node('th', m.name, 'ov-pin');name.scope='row';
       name.append(node('small', m.provider + ' · ' + covered(m) + ' 项'));
+      if (m.release) {
+        const link = node('a',m.release.date,'ov-release');
+        link.href = m.release.url;link.target = '_blank';link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label',m.name + ' 发布于 ' + m.release.date + '，查看官方来源');
+        name.append(link);
+      } else name.append(node('small','发布日期待核实'));
       tr.append(name);
       for (const {board,noteOnly} of columns) {
         const entries = m.cells.get(board.id);
@@ -155,9 +171,9 @@ function mountOverview(boards) {
     ui('window').hidden = !columns.length || !models.length;
     detail.hidden = true;
     ui('count').textContent = !columns.length ? '没有匹配的基准。' : !models.length ? '这组筛选没有可展示的模型成绩。' :
-      '显示 ' + models.length + ' / ' + total + ' 个匹配配置 · ' + columns.length + ' / ' + data.columns.length + ' 套基准';
+      '显示 ' + models.length + ' 个匹配配置 · ' + columns.length + ' / ' + data.columns.length + ' 套基准';
   }
-  for (const key of ['model','bench','provider','all']) ui(key).addEventListener(key==='model'||key==='bench'?'input':'change',render);
+  for (const key of ['model','bench','provider','period']) ui(key).addEventListener(key==='model'||key==='bench'?'input':'change',render);
   render();
 }
 if (typeof document !== 'undefined' && typeof SCORES !== 'undefined') mountOverview(SCORES);

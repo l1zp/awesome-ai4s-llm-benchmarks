@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const {buildOverview, modelProvider} = require('../website/overview.js');
+const {buildOverview, modelProvider, releaseOrder, releaseFilter} = require('../website/overview.js');
+const {MODEL_RELEASES, findModelRelease, sixMonthsBefore} = require('../website/releases.js');
 const src = f => fs.readFileSync(path.join(__dirname,'../website',f),'utf8');
 const scores = vm.runInNewContext(src('data.js')+'\nSCORES');
 
@@ -14,7 +15,7 @@ test('provider aliases are conservative; developer is not inferred from harness 
     ['Llama3-8B','Meta'],['Grok-4.6','xAI'],['Qwen3.8-Max','Alibaba'],['DeepSeek-V4-Pro','DeepSeek'],
     ['Seed2.1 Pro','ByteDance'],['Kimi K3.1 Pro','Moonshot'],['GLM-5.3','Zhipu'],
     ['MiniMax-M3','MiniMax'],['Phi-4','Microsoft'],['Nemotron-3.5','NVIDIA'],
-    ['ResearchHarness',null],['Codex CLI',null],['GPT-5 + Claude Code',null],
+    ['Claude Code / Kimi K3','Moonshot'],['ResearchHarness',null],['Codex CLI',null],['GPT-5 + Claude Code','OpenAI'],['GPT-5 + Claude Opus 5',null],
   ]) assert.equal(modelProvider(name),p,name);
 });
 test('all board columns survive; keep zero, settings, duplicate evidence and blanks distinct', () => {
@@ -50,15 +51,20 @@ function page(hash) {
   const elements={};const el=k=>elements[k]??=new E;
   const ctx={document:{getElementById:el,createElement:()=>new E,createDocumentFragment:()=>Object.assign(new E,{fragment:true})},
     Option:class extends E {constructor(t,v){super();this.textContent=t;this.value=v;}},
+    Date:class extends Date {constructor(...a){super(...(a.length?a:['2026-12-08T12:00:00Z']));}},
     location:{hash},history:{replaceState(){}},addEventListener(){}};
-  vm.runInNewContext(['data.js','app.js','overview.js'].map(src).join('\n'),ctx);
+  vm.runInNewContext(['data.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
   return {el,tab:key=>el('tabs').children.find(e=>e.dataset.id===key).onclick()};
 }
 test('live data matrix renders all columns and filters model, benchmark and provider', () => {
   const {el}=page('#rxn');
   assert.equal(el('ov-head').children[0].children.length,scores.length+1);
-  const providers = buildOverview(scores).models.reduce((n,m)=>n.set(m.provider,(n.get(m.provider)||0)+1),new Map());
-  assert.equal(el('ov-body').children.length,[...providers.values()].reduce((n,count)=>n+Math.min(2,count),0));
+  const expected = buildOverview(scores).models.filter(m=>releaseFilter(m,'recent','2026-06-08','2026-12-08'));
+  assert.equal(el('ov-body').children.length,expected.length);
+  assert.equal(el('ov-body').children[0].children[0].textContent,expected[0].name);
+  assert.match(el('ov-period-note').textContent,/2026-06-08/);
+  el('ov-period').value='all';el('ov-period').on.change();
+  assert.equal(el('ov-body').children.length,buildOverview(scores).models.length);
   el('ov-model').value='GPT-4o';el('ov-model').on.input();
   el('ov-bench').value='rxnexbench';el('ov-bench').on.input();
   assert.equal(el('ov-head').children[0].children.length,2);
@@ -79,4 +85,29 @@ test('direction and ARIA agree for crash rates; chart falls back to a ranked gro
   assert.match(flat(el('chart')),/Claude-Opus-4\.7/);
   tab('discoverybench');el('query').value='Reflexion';el('query').on.input();
   assert.match(flat(el('chart')),/不参与排名/);
+});
+
+
+test('release registry resolves named models, not later snapshots or configuration dates',()=> {
+  assert.equal(findModelRelease('GPT-6.2 Astra + Codex')?.date,'2026-11-17');
+  assert.equal(findModelRelease('GPT-6 Astra (Max)')?.date,'2026-09-03');
+  assert.equal(findModelRelease('Kimi-K3.1 Pro')?.date,'2026-10-23');
+  assert.equal(findModelRelease('Claude Opus 5.5 (Max)*')?.date,'2026-09-22');
+  assert.equal(findModelRelease('GLM-5.3-Flash'),null);
+  assert.equal(findModelRelease('GPT-5.5 Pro')?.date,'2026-04-23');
+  assert.equal(findModelRelease('Gemini 4 Neon 20261201'),null);
+  for(const [date,url] of MODEL_RELEASES){
+    assert.equal(new Date(date+'T00:00:00Z').toISOString().slice(0,10),date);
+    assert.equal(new URL(url).protocol,'https:');
+  }
+});
+test('six calendar months clamp month-end, include boundaries, and put unknown last',()=> {
+  assert.equal(sixMonthsBefore(new Date('2026-08-31T12:00:00Z')),'2026-02-28');
+  assert.equal(sixMonthsBefore(new Date('2024-08-31T12:00:00Z')),'2024-02-29');
+  assert.equal(sixMonthsBefore(new Date('2026-01-10T12:00:00Z')),'2025-07-10');
+  const records=[{name:'Unknown',release:null},{name:'Old',release:{date:'2026-06-07'}},{name:'Boundary',release:{date:'2026-06-08'}},{name:'Today',release:{date:'2026-12-08'}},{name:'Future',release:{date:'2026-12-09'}}];
+  const select=mode=>records.filter(x=>releaseFilter(x,mode,'2026-06-08','2026-12-08')).sort(releaseOrder).map(x=>x.name);
+  assert.deepEqual(select('recent'),['Today','Boundary']);
+  assert.deepEqual(select('unknown'),['Unknown']);
+  assert.deepEqual(select('all'),['Future','Today','Boundary','Old','Unknown']);
 });

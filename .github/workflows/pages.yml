@@ -35,7 +35,7 @@ jobs:
           node --check website/data.js
           node --test tests/overview.test.cjs
           mkdir _site
-          cp website/index.html website/style.css website/app.js website/data.js website/overview.js _site/
+          cp website/index.html website/style.css website/app.js website/data.js website/releases.js website/overview.js _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

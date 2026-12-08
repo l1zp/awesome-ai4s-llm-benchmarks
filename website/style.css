@@ -17,8 +17,7 @@
 .ov-next{color:var(--lime);font-size:.85rem}
 .ov-controls{padding:.9rem 0 .65rem;align-items:flex-end}
 .ov-controls input[type=search]{height:42px;padding:.45rem .65rem;background:#101a14;color:var(--ink);border:1px solid #445749;border-radius:7px;max-width:100%}
-.ov-controls .ov-check{display:flex;align-items:center;gap:.35rem;min-height:42px}
-.ov-controls .ov-check input{accent-color:#bcee8f}
+
 .ov-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.4rem 0;color:#b5c8b4;font-size:.8rem}
 .ov-key::before{content:'';display:inline-block;width:.65rem;height:.65rem;background:#688952;border-radius:2px;margin-right:.4rem}
 .ov-count{font-size:.81rem;color:#c4d5c4;margin:.6rem 0}
@@ -37,3 +36,5 @@
 .ov-detail ul{margin:.35rem 0;padding-left:1.25rem}
 .ov-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:600px){.overview{padding:.9rem}.ov-window .ov-pin{width:8.8rem;min-width:8.8rem;max-width:8.8rem}.ov-window thead th{min-width:6.2rem}.ov-controls label{min-width:0;flex-basis:calc(50% - .4rem)}.ov-controls input[type=search],.ov-controls select{width:100%;min-width:0}}
+
+.ov-release{display:inline-block;font:500 .73rem/1.35 var(--mono);color:#bce8a7;margin-top:.16rem}
