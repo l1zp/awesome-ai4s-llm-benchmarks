@@ -76,6 +76,9 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | BioMysteryBench · Anthropic 官方报告 · 5 个 Claude 模型 | Claude Mythos Preview, **82.6%** | Human-solvable (%) |
 | BixBench · 2 个模型 · 3 种作答方式 · 选择题两列为图表估读 | Claude 3.5 Sonnet, **21%** | 开放作答 (%) |
 | DiscoveryBench · 3 种常规智能体 × 3 个 LLM · Oracle 配置单列 | CodeGen · GPT-4-0125-preview, **16.3** | DB-Real HMS (/ 100) |
+| HLE-Diamond · 官方公布 · 10 个模型 · 不使用工具 | Claude Fable 5.2, **74.3%** | Overall (%) |
+| HiPhO · 官方 PhyArena 榜 · 45 个模型/系统 · 13 场 2024–2025 奥赛 | Gemini-3-Pro, **42.7** | 平均分（13 场） (分) |
+| MLE-bench · 官方 GitHub 主榜 · 28 条智能体提交 · 75 个 Kaggle 竞赛 | Famou-Agent 2.0 · Gemini-3-Pro-Preview · 24h, **64.44%** | All (%) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -1618,6 +1621,116 @@ Each table below is copied from the official paper table, leaderboard or page li
 | — | Reflexion (Oracle) · GPT-4o | 24.5 | 15.7 |
 | — | Reflexion (Oracle) · Llama-3-70B | 22.5 | 23.2 |
 | — | Reflexion (Oracle) · GPT-4-0125-preview | 19.5 | 12.9 |
+
+### HLE-Diamond
+
+[lastexam.ai 官方博客（2026-09-22）· 主结果表](https://lastexam.ai/blog/hle-diamond) · 官方公布 · 10 个模型 · 不使用工具 · sorted by **Overall** (higher is better).
+
+> HLE-Diamond 是 Humanity's Last Exam 的 1,000 题精炼子集（500 道推理题 + 500 道知识题），涵盖数学、自然科学及人文等学科，并非纯科学基准。数值全部取自官方博客主结果表：所有模型均为 reasoning high、输出上限 128k token、不使用工具。总分与两类子分的平均值一致（已校验）。博客另有一张“使用工具（web+code）”的对比表，模型集合不同，未并入本榜。
+
+| Rank | Model / system | Overall % | Reasoning % | Knowledge % |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Claude Fable 5.2 | 74.3 | 79.4 | 69.2 |
+| 2 | GPT-6.2 Astra | 66.6 | 78.8 | 54.4 |
+| 3 | Gemini 4 Neon | 65.2 | 76.4 | 54.0 |
+| 4 | Gemini 4 Carbon | 63.6 | 72.0 | 55.2 |
+| 5 | GPT-6.2 Sol | 58.3 | 69.0 | 47.6 |
+| 6 | Claude Opus 5.5 | 54.6 | 62.4 | 46.8 |
+| 7 | Muse Wonder | 34.7 | 43.2 | 26.2 |
+| 8 | Claude Sonnet 5.5 | 33.1 | 42.4 | 23.8 |
+| 9 | Kimi K3.1 Pro | 29.5 | 33.6 | 25.4 |
+| 10 | Grok 4.7 | 22.8 | 31.2 | 14.4 |
+
+### HiPhO
+
+[PhyArena 官方排行榜（HiPhO 页）](https://phyarena.github.io/) · 官方 PhyArena 榜 · 45 个模型/系统 · 13 场 2024–2025 奥赛 · sorted by **平均分（13 场）** (higher is better).
+
+> 数值取自官方 PhyArena 排行榜页面（2026-12-08 抓取渲染后的表格；数据文件 data/hipho.json 标注版本 2025-09-16）。“平均分”为 13 场考试原始卷面分的算术平均（各场满分不同，与官网排序口径一致，我们已逐行复算核对）；金牌数为 13 场中达到官方人类金牌线的场次数。只评理论部分，实验题与作图题不计。每个模型跑 8 次取平均。P1 / P1-VL 系列与 PhysicsMinions 由上海人工智能实验室开发（即榜单维护方）。
+
+| Rank | Model / system | 平均分（13 场） (分) | 金牌场次（/13） (场) | IPhO 2025（满分 29.4） (分) |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Gemini-3-Pro | 42.7 | 13 | 25.2 |
+| 2 | P1-VL-235B-A22B + PhysicsMinions | 40.9 | 12 | 22.1 |
+| 3 | GPT-5.2 (high) | 40.6 | 12 | 22.3 |
+| 4 | P1-VL-235B-A22B | 39.3 | 12 | 21.0 |
+| 5 | P1-235B-A22B + PhysicsMinions | 38.4 | 12 | 23.2 |
+| 6 | Gemini-2.5-Pro | 37.7 | 12 | 22.7 |
+| 7 | GPT-5 | 37.4 | 11 | 22.3 |
+| 8 | DeepSeek-V3.2-Thinking | 36.9 | 11 | 20.2 |
+| 9 | P1-235B-A22B | 35.9 | 12 | 21.2 |
+| 10 | Grok-4 | 35.8 | 10 | 18.7 |
+| 11 | o3 | 35.3 | 11 | 15.7 |
+| 12 | P1-VL-30B-A3B | 35.0 | 9 | 17.9 |
+| 13 | Qwen3-VL-235B-A22B-Thinking | 33.9 | 10 | 19.8 |
+| 14 | Qwen3-235B-A22B-Thinking-2507 | 33.5 | 10 | 17.1 |
+| 15 | P1-30B-A3B | 32.5 | 8 | 18.5 |
+| 16 | GPT-OSS-120B (high) | 32.4 | 12 | 20.5 |
+| 17 | o4-mini (high) | 32.2 | 6 | 16.0 |
+| 18 | Gemini-2.5-Flash-Thinking | 32.1 | 12 | 20.2 |
+| 19 | DeepSeek-R1 | 31.7 | 8 | 18.5 |
+| 20 | o4-mini | 30.5 | 7 | 15.4 |
+| 21 | Qwen3-235B-A22B | 30.2 | 8 | 17.8 |
+| 22 | Kimi-K2-Thinking | 30.2 | 6 | 19.1 |
+| 23 | Claude-4-Sonnet-Thinking | 30.0 | 8 | 19.0 |
+| 24 | Qwen3-30B-A3B-Thinking-2507 | 29.9 | 6 | 15.6 |
+| 25 | Qwen3-VL-30B-A3B-Thinking | 29.7 | 8 | 15.7 |
+| 26 | Qwen3-32B | 29.5 | 7 | 15.7 |
+| 27 | Kimi-K2-Instruct | 29.1 | 5 | 16.5 |
+| 28 | GPT-OSS-120B | 28.7 | 5 | 16.9 |
+| 29 | Intern-S1 | 28.3 | 4 | 15.9 |
+| 30 | Claude-4-Sonnet | 26.5 | 2 | 15.7 |
+| 31 | Qwen3-30B-A3B | 24.7 | 2 | 13.6 |
+| 32 | DeepSeek-V3 | 24.0 | 1 | 13.6 |
+| 33 | Mistral-Medium-3 | 20.4 | 1 | 14.2 |
+| 34 | InternVL3-78B-Instruct | 18.3 | 0 | 12.9 |
+| 35 | GLM-4.5V | 18.2 | 0 | 11.9 |
+| 36 | LLaMA4-Scout-17B | 16.8 | 0 | 9.7 |
+| 37 | GPT-4o | 16.2 | 1 | 10.2 |
+| 38 | Qwen3-8B | 15.8 | 0 | 10.6 |
+| 39 | Qwen2.5-VL-32B-Instruct | 15.1 | 0 | 9.9 |
+| 40 | Qwen2.5-VL-72B-Instruct | 14.7 | 0 | 10.6 |
+| 41 | InternVL3-38B-Instruct | 13.8 | 0 | 8.9 |
+| 42 | InternVL3-9B-Instruct | 7.9 | 0 | 4.7 |
+| 43 | Qwen2.5-VL-7B-Instruct | 6.5 | 0 | 3.5 |
+| 44 | Phi-4-multimodal | 5.5 | 0 | 2.0 |
+| 45 | DeepSeek-VL2 | 4.1 | 0 | 1.8 |
+
+### MLE-bench
+
+[openai/mle-bench README 主排行榜（commit 507f92e）](https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/README.md#leaderboard) · 官方 GitHub 主榜 · 28 条智能体提交 · 75 个 Kaggle 竞赛 · sorted by **All** (higher is better).
+
+> 数值取自 MLE-bench 官方 README 主排行榜（固定在 commit 507f92e），指标为获得奖牌的竞赛比例（%），± 为官方给出的多种子标准误。条目按“智能体 · 所用 LLM · 运行时长”区分，同一智能体不同 LLM/时长分列。标“含补齐种子”的条目依官方脚注：未完成的随机种子按失败计分补齐。官方说明自 2026-04-24 起暂停接收新提交。README 中“Additional Leaderboard Submissions”（使用了测试集反馈、与主榜不可直接比较）未并入。注意 MLE-bench 是机器学习工程基准，不是自然科学基准，收录于本库的“AI 研究智能体”方向。
+
+| Rank | Model / system | All % | Low (= Lite) % | Medium % | High % |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 1 | Famou-Agent 2.0 · Gemini-3-Pro-Preview · 24h | 64.44 ± 1.18 | 80.30 | 64.04 | 42.22 |
+| 2 | AIBuildAI · Claude-Opus-4.6 · 24h | 63.11 ± 0.44 | 77.27 | 61.40 | 46.67 |
+| 3 | CAIR MARS+ · Gemini-3-Pro-Preview · 24h | 62.67 ± 0.77 | 78.79 | 60.53 | 44.44 |
+| 4 | MLEvolve · Gemini-3-Pro-Preview · 12h | 61.33 ± 1.33 | 80.30 | 57.89 | 42.22 |
+| 4 | PiEvolve (Fractal AI Research) · Gemini-3-Pro-Preview · 24h | 61.33 ± 0.77 | 80.30 | 58.77 | 40.00 |
+| 6 | Famou-Agent 2.0 · Gemini-2.5-Pro · 24h | 59.56 ± 0.89 | 75.76 | 57.89 | 40.00 |
+| 7 | ML-Master 2.0 · Deepseek-V3.2-Speciale · 24h | 56.44 ± 2.47 | 75.76 | 50.88 | 42.22 |
+| 8 | CAIR MARS · Gemini-3-Pro-Preview · 24h | 56.00 ± 1.54 | 74.24 | 52.63 | 37.78 |
+| 9 | PiEvolve (Fractal AI Research) · Gemini-3-Pro-Preview · 12h | 52.00 ± 0.77 | 74.24 | 45.61 | 35.55 |
+| 10 | Leeroo · Gemini-3-Pro-Preview · 24h | 50.67 ± 1.33 | 68.18 | 44.74 | 40.00 |
+| 11 | Thesis · gpt-5-codex · 24h | 48.44 ± 3.64 | 65.15 | 45.61 | 31.11 |
+| 12 | CAIR MLE-STAR-Pro-1.5 · Gemini-2.5-Pro · 24h | 44.00 ± 1.33 | 68.18 | 34.21 | 33.33 |
+| 13 | Famou-Agent · Gemini-2.5-Pro · 24h | 43.56 ± 0.89 | 62.12 | 36.84 | 33.33 |
+| 14 | Operand ensemble · gpt-5 (low verbosity/effort) · 24h | 39.56 ± 0.44 | 63.64 | 33.33 | 20.00 |
+| 15 | CAIR MLE-STAR-Pro-1.0 · Gemini-2.5-Pro · 12h | 38.67 ± 0.77 | 66.67 | 25.44 | 31.11 |
+| 16 | InternAgent · deepseek-r1 · 12h | 36.44 ± 1.18 | 62.12 | 26.32 | 24.44 |
+| 17 | R&D-Agent · gpt-5 · 12h | 35.11 ± 0.44 | 68.18 | 21.05 | 22.22 |
+| 18 | Neo multi-agent · undisclosed · 36h | 34.22 ± 0.89 | 48.48 | 29.82 | 24.44 |
+| 19 | AIRA-dojo · o3 · 24h | 31.60 ± 0.82 | 55.00 | 21.97 | 21.67 |
+| 20 | R&D-Agent · o3 + GPT-4.1 · 24h | 30.22 ± 0.89 | 51.52 | 19.30 | 26.67 |
+| 21 | ML-Master · deepseek-r1 · 12h | 29.33 ± 0.77 | 48.48 | 20.18 | 24.44 |
+| 22 | R&D-Agent · o1-preview · 24h | 22.40 ± 0.50 | 48.18 | 8.95 | 18.67 |
+| 23 | AIDE · o1-preview · 24h | 17.12 ± 0.61 | 35.91 | 8.45 | 11.67 |
+| 24 | AIDE · gpt-4o-2024-08-06 · 24h | 8.63 ± 0.54 | 18.55 | 3.06 | 8.15 |
+| 25 | AIDE · claude-3-5-sonnet-20240620 · 24h | 7.56 ± 1.60 | 19.70 | 2.63 | 2.22 |
+| 26 | OpenHands · gpt-4o-2024-08-06 · 24h | 4.89 ± 0.44 | 12.12 | 1.75 | 2.22 |
+| 27 | AIDE · llama-3.1-405b-instruct · 24h | 3.33 ± 0.38 | 10.23 | 0.66 | 0.00 |
+| 28 | MLAB · gpt-4o-2024-08-06 · 24h | 1.60 ± 0.27 | 4.55 | 0.00 | 0.00 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
