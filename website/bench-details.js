@@ -939,5 +939,115 @@ const BENCH_DETAILS = {
       "scope": "We introduce PhysGym, a novel benchmark suite and simulation platform for rigorously assessing LLM-based scientific reasoning in interactive physics environments. PhysGym's primary contribution lies in its sophisticated control over the level of prior knowledge provided to the agent.",
       "access": ""
     }
+  },
+  "gravitybench": {
+    "focus": "评估智能体在双星引力模拟环境中规划观测、推断物理量的科学发现能力。",
+    "scope": "基于双星系统模拟的引力物理任务，分 100 次观测预算与完整观测表两种设置；本页为论文表中的 5 个模型。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark on Gravitational Physics Discovery for Agents",
+      "scope": "We present Gravity-Bench-v1, an environment-based benchmark that challenges AI agents on tasks that parallel this historical development. ICML 2025.",
+      "access": ""
+    }
+  },
+  "chemeval": {
+    "focus": "从基础知识到科学推演，多层级评估 LLM 的化学能力。",
+    "scope": "4 个递进层级、12 个能力维度、42 类化学任务；本页为 0-shot 主表中 12 个模型的各层级准确率。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Multi-Level Chemical Evaluation for Large Language Models",
+      "scope": "Four progressive levels and 12 dimensions over 42 chemistry tasks built from open data and expert-written items; 12 mainstream LLMs evaluated zero- and few-shot.",
+      "access": ""
+    }
+  },
+  "fgbench": {
+    "focus": "考察 LLM 在官能团层面理解分子结构与性质关系的能力。",
+    "scope": "覆盖单官能团、多官能团相互作用和分子比较 3 类任务，含布尔题与数值题；本页为论文主表的 9 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "A Dataset and Benchmark for Molecular Property Reasoning at Functional Group-Level in Large Language Models",
+      "scope": "We introduce FGBench, a dataset comprising 625K molecular property reasoning problems with functional group information. NeurIPS 2025.",
+      "access": ""
+    }
+  },
+  "molerr2fix": {
+    "focus": "考察 LLM 发现并修正分子描述中化学错误的可靠性。",
+    "scope": "分子描述纠错四步任务：检测、定位、解释、修正；本页为论文主表的零样本与 5-shot 结果。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking LLM Trustworthiness in Chemistry via Modular Error Detection, Localization, Explanation, and Revision",
+      "scope": "We present the MolErr2Fix benchmark, designed to assess LLMs on error detection and correction in molecular descriptions.",
+      "access": ""
+    }
+  },
+  "physreason": {
+    "focus": "考察基于物理定理的多步推理，同时评估答案与解题步骤。",
+    "scope": "1,200 道物理题，分知识题与易、中、难推理题，含图像；本页为论文主表的 15 个模型。",
+    "access": "",
+    "en": {
+      "focus": "A Comprehensive Benchmark towards Physics-Based Reasoning",
+      "scope": "We present PhysReason, a 1,200-problem benchmark comprising knowledge-based (25%) and reasoning-based (75%) problems, where the latter are divided into three difficulty levels (easy, medium, hard).",
+      "access": ""
+    }
+  },
+  "physunibench": {
+    "focus": "考察本科物理的多模态理解与解题能力。",
+    "scope": "3,304 道来自大学课程的物理题，含选择题与开放题，覆盖 8 个分支；本页为论文主表的 10 个模型。",
+    "access": "",
+    "en": {
+      "focus": "A Multi-Modal Physics Reasoning Benchmark at Undergraduate Level",
+      "scope": "We present PhysUniBench, a large-scale multimodal benchmark designed to evaluate and improve the reasoning capabilities of multimodal large language models (MLLMs) specifically on undergraduate-level physics problems.",
+      "access": ""
+    }
+  },
+  "qftbench": {
+    "focus": "考察 LLM 在研究生水平量子场论问题上的推理与计算能力。",
+    "scope": "覆盖 8 个量子场论主题，按最终答案与符号验证评分；本页为论文主表的 39 个 LLM。",
+    "access": "",
+    "en": {
+      "focus": "Part I, Quantum Field Theory",
+      "scope": "As a first step toward pushing LLMs in high-energy theoretical physics, we introduce QFT-Bench, a benchmark of 75 graduate- to research-level problems requiring extensive reasoning and derivation across core Quantum Field Theory (QFT) subareas.",
+      "access": ""
+    }
+  },
+  "tomgbench": {
+    "focus": "评估 LLM 按文本要求进行开放域分子生成（编辑、优化、定制）的能力。",
+    "scope": "分子编辑、分子优化与定制分子生成 3 类任务；本页为论文附录的官方排行榜 31 个模型。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating LLMs in Open-domain Natural Language-Driven Molecule Generation",
+      "scope": "We propose Speak-to-Structure (S²-Bench), the first benchmark to evaluate LLMs in open-domain natural language-driven molecule generation. KDD 2026.",
+      "access": ""
+    }
+  },
+  "astrommbench": {
+    "focus": "考察多模态模型对天体物理图像与问题的理解能力。",
+    "scope": "621 道题，覆盖 6 个天体物理子领域；本页为论文表中的 3 个闭源与 22 个开源模型。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Evaluating Multimodal Large Language Models Capabilities in Astronomy",
+      "scope": "AstroMMBench comprises 621 multiple-choice questions across six astrophysical subfields, curated and reviewed by 15 domain experts for quality and relevance.",
+      "access": ""
+    }
+  },
+  "ainsteinbench": {
+    "focus": "评估编程智能体在真实科学计算代码仓库中解决问题的能力。",
+    "scope": "任务取自数值相对论、量子信息、分子动力学、量子化学和化学信息学 5 个领域的科学仓库；本页为 11 个模型的解决率。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Coding Agents on Scientific Repositories",
+      "scope": "We introduce AInsteinBench, a large-scale benchmark for evaluating whether large language model (LLM) agents can operate as scientific computing development agents within real research software ecosystems.",
+      "access": ""
+    }
+  },
+  "moleculeqa": {
+    "focus": "考察语言模型对分子事实（结构、来源、性质、应用）的掌握程度。",
+    "scope": "基于权威分子描述构建的选择题集；本页为论文主表的微调模型与 10-shot LLM。",
+    "access": "",
+    "en": {
+      "focus": "A Dataset to Evaluate Factual Accuracy in Molecular Comprehension",
+      "scope": "We present MoleculeQA, a novel question answering (QA) dataset which possesses 62K QA pairs over 23K molecules.",
+      "access": ""
+    }
   }
 };

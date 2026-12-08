@@ -73,6 +73,17 @@ const SUBJECT_TAGS = {
   matvqa:'materials',
   scida:'general physics chemistry biology math',
   physgym:'physics',
+  gravitybench:'physics',
+  chemeval:'chemistry',
+  fgbench:'chemistry',
+  molerr2fix:'chemistry',
+  physreason:'physics',
+  physunibench:'physics',
+  qftbench:'physics',
+  tomgbench:'chemistry',
+  astrommbench:'physics',
+  ainsteinbench:'computing physics chemistry',
+  moleculeqa:'chemistry',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }

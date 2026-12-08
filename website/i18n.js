@@ -29,7 +29,7 @@ function groupLabel(group,short=false) {
 function rowLabel(name) {
   if (language === 'zh') return zh[name] || name;
   return name.replaceAll('全部题','All questions').replaceAll('纯文本子集','Text-only subset').replaceAll('微调','fine-tuned')
-    .replace(/\s*[（(]纯文本[）)]/g,' (text-only)').replace(/\s*[（(]图像描述 \+ LLM[）)]/g,' (image captions + LLM)').replace(/\s*[（(]代码辅助[）)]/g,' (code-assisted)').replace(/（CoT）/g,' (CoT)');
+    .replace(/\s*[（(]纯文本[）)]/g,' (text-only)').replace(/\s*[（(]图像描述 \+ LLM[）)]/g,' (image captions + LLM)').replace(/\s*[（(]代码辅助[）)]/g,' (code-assisted)').replace(/（CoT）/g,' (CoT)').replace(/\s*[（(]完整观测[）)]/g,' (full table)').replace(/\s*[（(]5-shot[）)]/g,' (5-shot)').replace(/\s*[（(]开放题[）)]/g,' (open-ended)');
 }
 const staticTranslations = new WeakMap();
 function applyLanguage() {
