@@ -1,0 +1,275 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const {buildOverview, modelProvider, releaseOrder, releaseFilter, compactMatrix} = require('../website/overview.js');
+const {MODEL_RELEASES, findModelRelease, sixMonthsBefore} = require('../website/releases.js');
+const src = f => fs.readFileSync(path.join(__dirname,'../website',f),'utf8');
+const scores = vm.runInNewContext(src('data.js')+'\nSCORES');
+
+test('provider aliases are conservative; developer is not inferred from harness alone', () => {
+  for (const [name,p] of [
+    ['OpenAI o3-mini','OpenAI'],['GPT-4o','OpenAI'],['Claude3.5-Sonnet','Anthropic'],['Gemini 3.1 Pro','Google'],
+    ['Llama3-8B','Meta'],['Grok-4.6','xAI'],['Qwen3.8-Max','Alibaba'],['DeepSeek-V4-Pro','DeepSeek'],
+    ['Seed2.1 Pro','ByteDance'],['Kimi K3.1 Pro','Moonshot'],['GLM-5.3','Zhipu'],
+    ['MiniMax-M3','MiniMax'],['Phi-4','Microsoft'],['Nemotron-3.5','NVIDIA'],
+    ['Claude Code / Kimi K3','Moonshot'],['ResearchHarness',null],['Codex CLI',null],['GPT-5 + Claude Code','OpenAI'],['GPT-5 + Claude Opus 5',null],
+  ]) assert.equal(modelProvider(name),p,name);
+});
+test('all board columns survive; keep zero, settings, duplicate evidence and blanks distinct', () => {
+  const result=buildOverview([
+    {id:'a',metric:0,rows:[
+      ['GPT-5 xhigh',[0]],['GPT-5 xhigh',[1]],['GPT-5 medium',[2]],['GPT-5',[null]],
+      ['GPT-4o (Oracle)',[10]],['Gemini 3.1 Pro',[10],[],null,'oracle'],
+    ],groups:[{key:'oracle',ranked:false}]},
+    {id:'b',metric:0,rows:[['gpt-5 xhigh',[3]],['Claude Sonnet 4.6',[4]]]},
+    {id:'stem',metric:0,rows:[['GPT-5',[10]]]},
+  ]);
+  assert.equal(result.columns.length,3);
+  assert.ok(result.columns[2].noteOnly);
+  assert.equal(result.models.length,3);
+  const g=result.models.find(x=>x.name==='GPT-5 xhigh'), c=result.models.find(x=>x.provider==='Anthropic');
+  assert.equal(g.cells.get('a').length,2);
+  assert.equal(g.cells.get('a')[0].row[1][0],0);
+  assert.equal(g.cells.get('b')[0].row[1][0],3);
+  assert.equal(c.cells.has('a'),false);
+  assert.ok(result.models.every(x=>!x.cells.has('stem')));
+});
+class E {
+  constructor(){this.children=[];this.dataset={};this.style={};this.attrs={};this.textContent='';this.value='';this.checked=false;this.on={};}
+  append(...xs){this.children.push(...xs.flatMap(x=>x.fragment?x.children:[x]));}
+  replaceChildren(...xs){this.children=[];this.append(...xs);}
+  setAttribute(k,v){this.attrs[k]=v;}
+  getAttribute(k){return this.attrs[k];}
+  addEventListener(k,f){this.on[k]=f;}
+  querySelectorAll(){return this.children[0].children.flatMap(x=>x.children).filter(x=>x.onClick || x.onclick);}
+  focus(){} scrollIntoView(){}
+}
+const flat=e=>String(e.textContent)+e.children.map(flat).join(' ');
+function page(hash,search='',storage=new Map()) {
+  const elements={};const el=k=>elements[k]??=new E;
+  const handlers={};
+  const label=el('ov-title');label.textContent='大厂模型总览';label.dataset.en='Major model providers';
+  const ctx={document:{getElementById:el,documentElement:el('root'),querySelectorAll:()=>[label],
+    addEventListener:(name,cb)=>(handlers[name]??=[]).push(cb),dispatchEvent:event=>(handlers[event.type]||[]).forEach(cb=>cb()),
+    createElement:()=>new E,createDocumentFragment:()=>Object.assign(new E,{fragment:true})},
+    URLSearchParams,URL,Event:class {constructor(type){this.type=type}},
+    localStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
+    Option:class extends E {constructor(t,v){super();this.textContent=t;this.value=v;}},
+    Date:class extends Date {constructor(...a){super(...(a.length?a:['2026-12-08T12:00:00Z']));}},
+    location:{hash,search,href:'https://example.test/'+search+hash},history:{replaceState(){}},addEventListener(){}};
+  vm.runInNewContext(['data.js','bench-details.js','bench-locales.js','i18n.js','subjects.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
+  return {el,tab:key=>el('tabs').children.find(e=>e.dataset.id===key).onclick()};
+}
+test('live data matrix renders all columns and filters model, benchmark and provider', () => {
+  const {el}=page('#rxn');
+  const expected = buildOverview(scores).models.filter(m=>releaseFilter(m,'recent','2026-06-08','2026-12-08'));
+  assert.equal(el('ov-body').children.length,expected.length);
+  const expectedColumns=new Set(expected.flatMap(m=>[...m.cells.keys()]));
+  assert.equal(el('ov-head').children[0].children.length,expectedColumns.size+1);
+  assert.equal(el('ov-body').children[0].children[0].textContent,expected[0].name);
+  assert.match(el('ov-period-note').textContent,/2026-06-08/);
+  el('ov-period').value='all';el('ov-period').on.change();
+  assert.equal(el('ov-body').children.length,buildOverview(scores).models.length);
+  el('ov-model').value='GPT-4o';el('ov-model').on.input();
+  el('ov-bench').value='rxnexbench';el('ov-bench').on.input();
+  assert.equal(el('ov-head').children[0].children.length,2);
+  assert.match(flat(el('ov-body')),/0\.00%/);
+  const button=el('ov-body').children[0].children[1].children[0];
+  button.on.click();assert.match(flat(el('ov-detail')),/RxnExBench.*GPT-4o/);
+  el('ov-provider').value='Anthropic';el('ov-provider').on.change();
+  assert.equal(el('ov-window').hidden,true);
+});
+test('direction and ARIA agree for crash rates; chart falls back to a ranked group only', () => {
+  const {el,tab}=page('#astrovis');
+  el('metric').on.change({currentTarget:{value:1}});
+  const active=()=>el('head').children[0].children.find(e=>e.attrs['aria-sort']);
+  assert.equal(active().attrs['aria-sort'],'ascending');
+  assert.match(flat(active()),/↑/);
+  el('direction').onclick();assert.equal(active().attrs['aria-sort'],'descending');
+  tab('rcbench');el('query').value='ResearchHarness';el('query').on.input();
+  assert.match(flat(el('chart')),/Claude-Opus-4\.7/);
+  tab('discoverybench');el('query').value='Reflexion';el('query').on.input();
+  assert.match(flat(el('chart')),/不参与排名/);
+});
+
+
+test('release registry resolves named models, not later snapshots or configuration dates',()=> {
+  assert.equal(findModelRelease('GPT-6.2 Astra + Codex')?.date,'2026-11-17');
+  assert.equal(findModelRelease('GPT-6 Astra (Max)')?.date,'2026-09-03');
+  assert.equal(findModelRelease('Kimi-K3.1 Pro')?.date,'2026-10-23');
+  assert.equal(findModelRelease('Claude Opus 5.5 (Max)*')?.date,'2026-09-22');
+  assert.equal(findModelRelease('GLM-5.3-Flash'),null);
+  assert.equal(findModelRelease('GPT-5.5 Pro')?.date,'2026-04-23');
+  assert.equal(findModelRelease('Gemini 4 Neon 20261201'),null);
+  for(const [date,url] of MODEL_RELEASES){
+    assert.equal(new Date(date+'T00:00:00Z').toISOString().slice(0,10),date);
+    assert.equal(new URL(url).protocol,'https:');
+  }
+});
+test('six calendar months clamp month-end, include boundaries, and put unknown last',()=> {
+  assert.equal(sixMonthsBefore(new Date('2026-08-31T12:00:00Z')),'2026-02-28');
+  assert.equal(sixMonthsBefore(new Date('2024-08-31T12:00:00Z')),'2024-02-29');
+  assert.equal(sixMonthsBefore(new Date('2026-01-10T12:00:00Z')),'2025-07-10');
+  const records=[{name:'Unknown',release:null},{name:'Old',release:{date:'2026-06-07'}},{name:'Boundary',release:{date:'2026-06-08'}},{name:'Today',release:{date:'2026-12-08'}},{name:'Future',release:{date:'2026-12-09'}}];
+  const select=mode=>records.filter(x=>releaseFilter(x,mode,'2026-06-08','2026-12-08')).sort(releaseOrder).map(x=>x.name);
+  assert.deepEqual(select('recent'),['Today','Boundary']);
+  assert.deepEqual(select('unknown'),['Unknown']);
+  assert.deepEqual(select('all'),['Future','Today','Boundary','Old','Unknown']);
+});
+
+
+test('every board has a profile and selecting tabs updates scope, access and metric', () => {
+  const metadata=vm.runInNewContext(src('bench-details.js')+'\nBENCH_DETAILS');
+  assert.equal(Object.keys(metadata).length,scores.length);
+  const {el,tab}=page('#anew');
+  assert.match(el('bench-data').textContent,/50 个私有任务.*10 道/);
+  assert.match(el('bench-access').textContent,/不是 10 题示例/);
+  tab('rxn');
+  assert.match(el('bench-focus').textContent,/提取/);
+  assert.match(el('bench-data').textContent,/266 张图/);
+  assert.match(el('bench-metric').textContent,/C3/);
+  el('metric').on.change({currentTarget:{value:0}});
+  assert.match(el('bench-metric').textContent,/C1/);
+  tab('curie');
+  assert.match(el('bench-access').textContent,/未单独核实/);
+  assert.ok(el('bench-focus').textContent.length>10);
+});
+
+
+test('language toggle localizes content without resetting metric, search, date or benchmark',()=>{
+  const storage=new Map(), {el,tab}=page('#rxn','',storage);
+  assert.equal(el('root').attrs.lang,'zh-CN');
+  assert.equal(el('ov-title').textContent,'大厂模型总览');
+  el('query').value='doubao';el('query').on.input();
+  el('metric').on.change({currentTarget:{value:0}});
+  el('ov-period').value='all';el('ov-period').on.change();
+  el('lang-en').on.click();
+  assert.equal(el('root').attrs.lang,'en');
+  assert.equal(el('ov-title').textContent,'Major model providers');
+  assert.equal(el('track-title').textContent,'RxnExBench');
+  assert.match(el('bench-metric').textContent,/Selected metric: C1 F1/);
+  assert.match(el('count').textContent,/Showing 1 \/ 9 entries/);
+  assert.equal(el('query').value,'doubao');
+  assert.equal(el('ov-period').value,'all');
+  assert.match(el('ov-period-note').textContent,/unverified release dates appear last/);
+  for(const id of ['ov-head','ov-body','ov-count']) assert.doesNotMatch(flat(el(id)),/\p{Script=Han}/u,id);
+  tab('anew');
+  assert.match(el('bench-access').textContent,/private 50-task study/);
+  assert.match(el('note').textContent,/Seven terminal refusals/);
+  assert.equal(page('#stem','',storage).el('root').attrs.lang,'en');
+  assert.equal(page('#stem','?lang=zh',storage).el('root').attrs.lang,'zh-CN');
+  el('lang-zh').on.click();
+  assert.equal(el('ov-title').textContent,'大厂模型总览');
+  assert.match(el('bench-data').textContent,/50 个私有任务/);
+});
+
+test('all scored benchmarks have complete bilingual labels and English views contain no Chinese prose',()=>{
+  const en=vm.runInNewContext(src('bench-locales.js')+'\nBENCH_EN');
+  assert.equal(Object.keys(en).length,scores.length);
+  const {el,tab}=page('#rxn','?lang=en');
+  for(const d of scores){
+    assert.equal(en[d.id]?.[2].split('|').length,d.metrics.length,d.id);
+    tab(d.id);
+    for(const k of ['track-scope','bench-focus','bench-data','bench-access','note','bench-metric','direction','head','rows','chart'])
+      assert.doesNotMatch(flat(el(k)),/\p{Script=Han}/u,d.id+' '+k+' '+flat(el(k)).slice(0,100));
+  }
+});
+
+
+test('subject mapping covers each scored benchmark without treating General as All',()=>{
+  const {tagsFor,inSubject,SUBJECTS}=require('../website/subjects.js');
+  for(const d of scores) {
+    assert.ok(tagsFor(d).length,d.id);
+    assert.ok(tagsFor(d).every(tag=>Object.hasOwn(SUBJECTS,tag)),d.id);
+  }
+  const lookup=id=>scores.find(d=>d.id===id);
+  assert.equal(inSubject(lookup('rxn'),'chemistry'),true);
+  assert.equal(inSubject(lookup('rxn'),'general'),false);
+  assert.equal(inSubject(lookup('frontier'),'biology'),true);
+  assert.equal(inSubject(lookup('frontier'),'chemistry'),true);
+  assert.equal(inSubject(lookup('wmdp'),'safety'),true);
+  assert.equal(inSubject(lookup('wmdp'),'biology'),false);
+  assert.equal(inSubject(lookup('rxn'),'all'),true);
+});
+test('subject chips and matrix dropdown stay in sync, including after changing language',()=>{
+  const {el}=page('#rxn');
+  const chip=k=>el('subject-chips').children.find(e=>e.dataset.subject===k);
+  chip('biology').on.click();
+  assert.equal(el('ov-subject').value,'biology');
+  assert.equal(chip('biology').attrs['aria-pressed'],'true');
+  assert.equal(el('tabs').children.find(x=>x.dataset.id==='rxn').hidden,true);
+  assert.notEqual(el('track-title').textContent,'RxnExBench');
+  el('lang-en').on.click();
+  assert.match(chip('biology').textContent,/Biology/);
+  assert.equal(el('ov-subject').value,'biology');
+  assert.match(el('ov-count').textContent,/benchmarks with reported scores/);
+  el('ov-subject').value='chemistry';el('ov-subject').on.change();
+  assert.equal(chip('chemistry').attrs['aria-pressed'],'true');
+  assert.equal(el('tabs').children.find(x=>x.dataset.id==='rxn').hidden,false);
+  assert.ok(el('ov-head').children[0].children.length<scores.length+1);
+});
+test('Meta Muse Wonder Full is a dated configuration with its original FantasticML score',()=>{
+  const model=buildOverview(scores).models.find(x=>x.name==='Muse Wonder Full');
+  assert.equal(model.provider,'Meta');
+  assert.equal(model.release.date,'2026-10-12');
+  assert.equal(model.cells.get('fantastic')[0].row[1][0],14.2);
+  assert.equal(findModelRelease('Muse Wonder')?.date,'2026-10-12');
+  assert.equal(findModelRelease('Muse Wonder Full')?.date,'2026-10-12');
+});
+
+
+test('matrix removes empty rows and columns after combined filters but keeps real zero scores',()=>{
+  const {el}=page('#rxn');
+  const select=(id,value)=>{el(id).value=value;el(id).on.change();};
+  select('ov-provider','Anthropic');
+  select('ov-subject','biology');
+  const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
+  assert.equal(header.length,4);
+  assert.ok(header.includes('tbscience'));
+  assert.ok(header.includes('see'));
+  assert.ok(!header.includes('stem')&&!header.includes('frontier'));
+  assert.equal(el('ov-body').children.length,6);
+  assert.match(el('ov-count').textContent,/隐藏 28/);
+  assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
+
+  select('ov-subject','all');
+  select('ov-period','all');
+  select('ov-provider','OpenAI');
+  el('ov-model').value='GPT-4o';el('ov-model').on.input();
+  el('ov-bench').value='rxnexbench';el('ov-bench').on.input();
+  assert.deepEqual(el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board),['rxn']);
+  assert.match(flat(el('ov-body')),/0\.00%/);
+  select('ov-provider','Anthropic');
+  assert.equal(el('ov-window').hidden,true);
+  assert.equal(el('ov-head').children[0].children.length,1);
+  assert.match(el('ov-count').textContent,/没有可显示的成绩/);
+});
+test('matching columns respect both candidate order and the retained rows',()=>{
+  const columns=['b','a','c'].map(id=>({board:{id}}));
+  const a={cells:new Map([['a',[{row:['model',[0]]}]],['nomatch',[{}]]])};
+  const b={cells:new Map([['b',[]],['nomatch',[{}]]])};
+  const result=compactMatrix(columns,[a,b]);
+  assert.deepEqual(result.columns.map(x=>x.board.id),['a']);
+  assert.deepEqual(result.models,[a]);
+});
+
+
+test('TB-Science and CritPt preserve published score snapshots and render bilingual profiles',()=>{
+  const {el,tab}=page('#tbscience');
+  const tb=scores.find(x=>x.id==='tbscience'), cp=scores.find(x=>x.id==='critpt');
+  assert.equal(tb.rows.length,9); assert.equal(cp.rows.length,11);
+  assert.match(el('bench-data').textContent,/70 项任务/);
+  assert.match(flat(el('rows')),/30\.0%/);
+  el('lang-en').on.click();
+  assert.match(el('bench-metric').textContent,/Resolution rate/);
+  assert.match(el('note').textContent,/three independent trials/);
+  tab('critpt');
+  assert.match(el('bench-metric').textContent,/Challenge accuracy/);
+  assert.match(flat(el('rows')),/83\.1%/);
+  assert.match(el('note').textContent,/five runs on each of 70/);
+  assert.match(flat(el('bench-subjects')),/Physics/);
+  assert.equal(findModelRelease('gpt-6-1-sol')?.date,findModelRelease('GPT-6.1 Sol')?.date);
+});
