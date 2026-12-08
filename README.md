@@ -500,5 +500,6 @@ A curated index of benchmarks for evaluating large language models, vision-langu
 - Include evaluations of LLMs, VLMs or LLM agents on explicit scientific tasks. A model release or a leaderboard score change alone is not a benchmark release.
 - Distinguish paper revisions from benchmark or data releases. Prefer official tags, versioned DOIs or commit hashes when available. Keep older references when the tasks, labels or splits change.
 - Distinguish publicly accessible tasks from private evaluations. A public paper or code repository does not imply that the task data is public.
+- Entries listed here but without an interactive leaderboard are listed with a preliminary reason in [docs/index-only-benchmarks.md](docs/index-only-benchmarks.md) ([CSV](docs/index-only-benchmarks.csv)). That list is for maintainers and is not used by the website.
 
 This repository is an index, not a mirror. It does not redistribute papers, supplementary materials, code, or datasets. Third-party materials remain subject to their upstream licenses and terms.

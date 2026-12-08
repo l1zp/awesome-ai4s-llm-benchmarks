@@ -1,0 +1,295 @@
+name,category,reason,url,basis
+AbGen,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2507.13300v1,索引描述
+AI research outcome prediction benchmark,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2506.00794v1,索引描述
+AI4AI-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2608.20318v1,索引描述
+AutoExperiment,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2506.19724v1,索引描述
+Automating ML for Science,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2610.28763v1,索引描述
+CSR-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2502.06111v2,索引描述
+DeltaML-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2608.19653v1,索引描述
+DeployBench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2606.05238v2,索引描述
+EXP-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2505.24785v2,索引描述
+FIRE-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2602.02905v2,索引描述
+FML-bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2510.10472v2,索引描述
+InnovatorBench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2510.27598v2,索引描述
+LMR-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2506.17335v1,索引描述
+ML-Dev-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2502.00964v3,索引描述
+MLAgentBench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2310.03302v2,索引描述
+MLE-Dojo,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2505.07782v1,索引描述
+MLR-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2505.19955v3,索引描述
+MLRC-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2504.09702v3,索引描述
+MLS-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2605.08678v3,索引描述
+RE-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2411.15114v2,索引描述
+RecurSciBench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2611.32508v1,索引描述
+ResearchCodeBench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2506.02314v1,索引描述
+ResearchEnvBench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2603.06739v2,索引描述
+ResearchGym,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2602.15112v2,索引描述
+RExBench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2506.22598v3,索引描述
+SciReplicate-Bench,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2504.00255v2,索引描述
+SLDBench (scaling-law discovery),超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2507.21184v5,索引描述
+The Automated LLM Speedrunning Benchmark,超出自然科学范围 · AI/ML 研究智能体,评测对象是 AI/ML 研究本身（ML 实验、复现、AI 研发代码）,https://arxiv.org/abs/2506.22419v2,索引描述
+AAAR-1.0,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2410.22394v4,索引描述
+AARRI-Bench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2606.07462v1,索引描述
+Auto-Discovery-Bench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2502.15224v2,索引描述
+Autonomous Science Bench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2610.18449v2,索引描述
+AutoSDT,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2506.08140v2,索引描述
+BLADE,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2408.09667v3,索引描述
+EpiBench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2604.05557v1,索引描述
+EurekaBench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2610.00492v1,索引描述
+HeurekaBench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2601.01678v2,索引描述
+InfiniteScienceGym,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2604.13201v2,索引描述
+Into the Unknown,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2610.19159v1,索引描述
+NatureBench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2606.24530v2,索引描述
+OpenFrontiers,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2610.37739v1,索引描述
+PersonaScienceBench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2610.32106v2,索引描述
+REE,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2611.34646v1,索引描述
+ResearcherBench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2507.16280v1,索引描述
+SciAgentArena,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2606.12736v1,索引描述
+SCICONVBENCH,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2605.18630v2,索引描述
+Scientist World,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2611.08478v1,索引描述
+SciValidityBench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2610.34767v1,索引描述
+SDABench,超出自然科学范围 · 跨学科通用科研智能体 / AI Scientist,跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力,https://arxiv.org/abs/2607.11079v1,索引描述
+AI Idea Bench 2025,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2504.14191v3,索引描述
+HypoBench,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2504.11524v2,索引描述
+HypoSpace,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2510.15614v3,索引描述
+IdeaBench,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2411.02429v1,索引描述
+IdeaGene-Bench (IG-Bench),超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2607.08758v1,索引描述
+Ideation Arena,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2608.29696v1,索引描述
+LiveIdeaBench,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2412.17596v4,索引描述
+PreScience,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2602.20459v2,索引描述
+Proof of Time,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2601.07606v1,索引描述
+RINoBench,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2603.10303v1,索引描述
+SciImpact,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2604.17141v2,索引描述
+SciResearch-Eval,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2611.21541v1,索引描述
+SciTaste-Bench,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2610.28653v1,索引描述
+SciΠvot,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2610.21082v1,索引描述
+THE-Tree,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2506.21763v2,索引描述
+TruthInsightBench,超出自然科学范围 · 科研创意 / 假设生成 / 科研判断（元科学）,科研创意 / 假设生成 / 新颖性与科研判断 / 科学预测（元科学任务）,https://arxiv.org/abs/2609.05079v2,索引描述
+ADRA-Bank,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2512.00986v3,索引描述
+AgentHop,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2609.34428v2,索引描述
+arXiv2Table,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2504.10284v5,索引描述
+AutoResearchBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2604.25256v1,索引描述
+CCSBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2410.12601v3,索引描述
+CiteAudit,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2602.23452v3,索引描述
+CiteBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2212.09577v3,索引描述
+CiteME,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2407.12861v2,索引描述
+CLAIM-BENCH,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2506.08235v1,索引描述
+CLAIMCHECK,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2503.21717v1,索引描述
+CoCoReviewBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2605.07905v2,索引描述
+cPAPERS,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2406.08398v1,索引描述
+DeepScholar-Bench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2508.20033v2,索引描述
+DeepSurvey-Bench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2601.15307v2,索引描述
+Diagram-MMU,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2608.12262v1,索引描述
+DocGenome,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2406.11633v2,索引描述
+Edit2TikZ,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2608.13441v1,索引描述
+FLAWS,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2511.21843v2,索引描述
+HalluPeer,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2609.03580v2,索引描述
+HighlightBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2603.26784v1,索引描述
+LEGOBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2401.06233v2,索引描述
+LimitGen,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2507.02694v1,索引描述
+LitQA2,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2409.13740v2,索引描述
+LitReview Arena,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2608.21374v2,索引描述
+LitSearch,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2407.18940v2,索引描述
+M3SciQA,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2411.04075v1,索引描述
+MASSW,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2406.06357v1,索引描述
+MatPlotAgent,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2402.11453v3,索引描述
+MSciNLI,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2404.08066v1,索引描述
+Multimodal ArXiv (ArXivQA / ArXivCap),超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2403.00231v3,索引描述
+NoTeS-Bank,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2504.09249v1,索引描述
+PaperArena,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2510.10909v4,索引描述
+PaperMind,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2604.21304v2,索引描述
+PaperScope,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2604.11307v1,索引描述
+PeerQA,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2502.13668v1,索引描述
+PeerRead,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/1804.09635v1,索引描述
+ProSearch,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2610.41396v1,索引描述
+RATIO,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2608.27394v4,索引描述
+REASONS,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2405.02228v5,索引描述
+RelevAI-Reviewer,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2406.10294v1,索引描述
+ResearchArena,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2406.10291v3,索引描述
+ResearchQA,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2509.00496v2,索引描述
+ResearchQA (citation-grounded QA),超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2607.11074v1,索引描述
+SCALAR,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2502.13753v2,索引描述
+ScholarGym,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2601.21654v3,索引描述
+Sci-MMR,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2609.11243v2,索引描述
+Sci2Pol-Bench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2509.21493v2,索引描述
+SciClaimHunt,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2502.10003v1,索引描述
+SciCurateBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2610.14393v1,索引描述
+SciDiagBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2610.27841v1,索引描述
+SciEGQA,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2511.15090v4,索引描述
+SciEvent,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2509.15620v1,索引描述
+SciExplore,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2607.20926v1,索引描述
+SciFact,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2004.14974v6,索引描述
+SciFIBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2405.08807v2,索引描述
+SciFigBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2610.27087v1,索引描述
+SciIE cross-modality dataset (All Data on the Table),超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2311.08189v3,索引描述
+SciNet,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2601.03260v2,索引描述
+SciRerankBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2508.08742v3,索引描述
+SCITAB,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2305.13186v3,索引描述
+SciTaRC,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2603.08910v2,索引描述
+SCITAT,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2412.11757v1,索引描述
+SciText2Eq,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2606.16003v1,索引描述
+SciTrek,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2509.21028v6,索引描述
+SciZoom,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2603.16131v2,索引描述
+SPOT,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2505.11855v1,索引描述
+SurveyBench,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2510.03120v2,索引描述
+VeriCite,超出自然科学范围 · 文献检索 / 综述 / 审稿 / 引用 / 科学文档与图表理解,文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力）,https://arxiv.org/abs/2611.38957v1,索引描述
+ARB,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2307.13692v2,索引描述
+ARC (AI2 Reasoning Challenge),超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/1803.05457v1,索引描述
+BMMR,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2507.03483v2,索引描述
+BRUCE,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2608.07742v2,索引描述
+Humanity's Last Exam,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2501.14249v12,索引描述
+JEEBench,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2305.15074v3,索引描述
+LSR-Ben,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2605.01203v3,索引描述
+mmJEE-Eval,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2511.09339v1,索引描述
+NSMQ Riddles,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2605.07051v1,索引描述
+OpenBookQA,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/1809.02789v1,索引描述
+QASC,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/1910.11473v2,索引描述
+ScienceWorld,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2203.07540v2,索引描述
+SciEx,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2406.10421v3,索引描述
+SciIF,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2601.04770v2,索引描述
+SciQ,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/1707.06209v1,索引描述
+TheoremQA,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2305.12524v3,索引描述
+Uhura,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2412.00948v1,索引描述
+VisScience,超出自然科学范围 · 通用考试 / 通识科学问答 / 通用推理,通用考试 / 通识或 K12 科学问答 / 通用推理（非专门的自然科学 LLM 基准）,https://arxiv.org/abs/2409.13730v2,索引描述
+BioTIER,超出自然科学范围 · 通用 / 科学安全,安全 / 拒答 / 危害评测（通用安全或科学领域安全），按“通用安全”排除,https://arxiv.org/abs/2607.14479v1,索引描述
+ChemMat-AgentSafetyBench,超出自然科学范围 · 通用 / 科学安全,安全 / 拒答 / 危害评测（通用安全或科学领域安全），按“通用安全”排除,https://arxiv.org/abs/2609.11952v1,索引描述
+ChemSafetyBench,超出自然科学范围 · 通用 / 科学安全,安全 / 拒答 / 危害评测（通用安全或科学领域安全），按“通用安全”排除,https://arxiv.org/abs/2411.16736v1,索引描述
+DeepSafe-SciHazard,超出自然科学范围 · 通用 / 科学安全,安全 / 拒答 / 危害评测（通用安全或科学领域安全），按“通用安全”排除,https://arxiv.org/abs/2607.18665v2,索引描述
+Forbidden Science,超出自然科学范围 · 通用 / 科学安全,安全 / 拒答 / 危害评测（通用安全或科学领域安全），按“通用安全”排除,https://arxiv.org/abs/2502.06867v1,索引描述
+LabSafety Bench,超出自然科学范围 · 通用 / 科学安全,安全 / 拒答 / 危害评测（通用安全或科学领域安全），按“通用安全”排除,https://arxiv.org/abs/2410.14182v4,索引描述
+LABSHIELD,超出自然科学范围 · 通用 / 科学安全,安全 / 拒答 / 危害评测（通用安全或科学领域安全），按“通用安全”排除,https://arxiv.org/abs/2603.11987v1,索引描述
+MolSafeEval,超出自然科学范围 · 通用 / 科学安全,安全 / 拒答 / 危害评测（通用安全或科学领域安全），按“通用安全”排除,https://arxiv.org/abs/2607.00464v1,索引描述
+SciSafeEval,超出自然科学范围 · 通用 / 科学安全,安全 / 拒答 / 危害评测（通用安全或科学领域安全），按“通用安全”排除,https://arxiv.org/abs/2410.03769v2,索引描述
+SoSBench,超出自然科学范围 · 通用 / 科学安全,安全 / 拒答 / 危害评测（通用安全或科学领域安全），按“通用安全”排除,https://arxiv.org/abs/2505.21605v3,索引描述
+NIBench,超出自然科学范围 · 医疗临床 / 医学影像,医疗 / 医学影像方向,https://arxiv.org/abs/2611.15831v1,索引描述
+Labference,超出自然科学范围 · 机器人具身,机器人实验室 / 具身操作,https://arxiv.org/abs/2610.35252v2,索引描述
+Mars-Bench,超出自然科学范围 · 非 LLM 基础模型,评测对象主要是 CLIP / SigLIP / 小型 VLM 等非 LLM 基础模型（分类、分割、检测）,https://arxiv.org/abs/2510.24010v1,开过论文源码
+ReplicatorBench,超出自然科学范围 · 社会 / 行为科学,社会 / 行为科学复现，不属自然科学,https://arxiv.org/abs/2602.11354v3,索引描述
+REPRO-Bench,超出自然科学范围 · 社会 / 行为科学,社会 / 行为科学复现，不属自然科学,https://arxiv.org/abs/2507.18901v1,索引描述
+3D-Fit,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2607.18144v1,开过论文源码
+ChemRxivQuest,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2505.05232v3,开过论文源码
+CompMat-Bench,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2610.00636v3,开过论文源码
+ESM-Bench,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2611.28477v1,开过论文源码
+ether0-benchmark,论文无成绩表 / 结果只在图里,源码中只有人类专家与推理轨迹评估表，没有逐模型成绩表,https://arxiv.org/abs/2506.17238v2,开过论文源码
+HEP-Ex-Bench,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2611.28194v1,开过论文源码
+LABBench2,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2604.09554v2,开过论文源码
+MatText,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2406.17295v3,开过论文源码
+PhysScene,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2606.09368v2,开过论文源码
+QuantumBench,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2511.00092v1,开过论文源码
+ScholarChemQA,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2407.16931v1,开过论文源码
+SFBench,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2606.29630v1,开过论文源码
+SoM-1K,论文无成绩表 / 结果只在图里,论文成绩在图里：源码里只有模型清单表，逐模型成绩只在图中,https://arxiv.org/abs/2509.21079v2,开过论文源码
+TadA-Bench,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2606.02624v1,开过论文源码
+VirBench,论文无成绩表 / 结果只在图里,脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断）,https://arxiv.org/abs/2606.06749v1,开过论文源码
+ALDbench,只测自家或极少模型,源码表中只出现个别模型名,https://arxiv.org/abs/2412.10477v1,开过论文源码
+ChEmREF,只测自家或极少模型,结果表中模型很少（脚本统计 ≤4 个）,https://arxiv.org/abs/2511.10027v2,开过论文源码
+GeneBench-Pro,只测自家或极少模型,索引注明官方只公布了 OpenAI 自家模型的成绩,https://openai.com/index/introducing-genebench-pro/,索引描述
+KGQA4MAT,只测自家或极少模型,主表只比较 ChatGPT 的不同提示方法,https://arxiv.org/abs/2309.11361v2,开过论文源码
+MATRIX,只测自家或极少模型,主要对比作者自研 MATRIX-PT 变体与少数通用 VLM,https://arxiv.org/abs/2602.00376v1,开过论文源码
+MedChemBench,只测自家或极少模型,索引注明官方只公布了 OpenAI 自家模型的成绩,https://openai.com/index/introducing-medchembench/,索引描述
+NeuroDiscoveryBench,只测自家或极少模型,索引注明只报告了基线（no-data、no-data+search、DataVoyager）,https://allenai.org/blog/neurodiscoverybench,索引描述
+QCircuitBench,只测自家或极少模型,只有 4 个模型（GPT-4o、Llama3、Qwen 2.5、DeepSeek-R1），且名称有歧义,https://arxiv.org/abs/2410.07961v3,开过论文源码
+Quantum Circuit Vision,只测自家或极少模型,只测了 3 个 Claude 模型,https://arxiv.org/abs/2607.10057v1,开过论文源码
+S2SServiceBench,只测自家或极少模型,结果表以单个模型为主（如 GPT-5.2 的 rubric 分，脚本统计）,https://arxiv.org/abs/2602.14017v1,开过论文源码
+TruthHypo,只测自家或极少模型,只有 4 个模型（Llama-3.1 8B/70B、GPT-4o-mini、GPT-4o），按知识设置分块,https://arxiv.org/abs/2505.14599v2,开过论文源码
+Biology-Instructions,无统一主指标或总分,分子各任务独立报告，无总分，基线 LLM 多为接近 0 的 MCC,https://arxiv.org/abs/2412.19191v2,开过论文源码
+ChemCoTBench,无统一主指标或总分,多种量纲混排（越低越好的 MAE 与准确率），无总分，含 “Failed” 单元格,https://arxiv.org/abs/2505.21318v3,开过论文源码
+ChemDIRT,无统一主指标或总分,各任务指标量纲不一（EM / 相似度 / RMSE / 准确率），无总分,https://arxiv.org/abs/2608.21504v1,开过论文源码
+From Answers to States,无统一主指标或总分,L1 任务指标（MAE / Tanimoto / Acc）与 L3 通过率混排，无总分,https://arxiv.org/abs/2606.03660v2,开过论文源码
+MatPhaseBench,无统一主指标或总分,三个任务分别报 Recall / F1，无总分,https://arxiv.org/abs/2607.02934v1,开过论文源码
+MatViX,无统一主指标或总分,按输入设置（Base / T-Only / T+Img…）分行，成分与性质指标分开，无总分,https://arxiv.org/abs/2410.20494v1,开过论文源码
+MMClima,无统一主指标或总分,自由问答与完形问答分表、多指标（ROUGE / BLEU / BERTScore / LLM 评分），无统一总分,https://arxiv.org/abs/2606.10194v1,开过论文源码
+SPhyR,无统一主指标或总分,5 个模型作列，多指标、无总分,https://arxiv.org/abs/2505.16048v4,开过论文源码
+PCFBench,模型名不可追溯（宏 / 模糊简称）,模型名由图标宏与引用键拼接，源码中无法直接还原,https://arxiv.org/abs/2610.32485v1,开过论文源码
+SMolInstruct / LlaSMol,模型名不可追溯（宏 / 模糊简称）,模型名靠宏定义（\modelname*），简称有歧义（如 “Llama 2”、“Mistral”），且无总分,https://arxiv.org/abs/2402.09391v4,开过论文源码
+ChemPro,榜被截断 / 只列前几名,主表只列各尺寸档的前 3 名模型,https://arxiv.org/abs/2602.03108v4,开过论文源码
+AssayBench,混入非 LLM 基线，不可比,表中 LLM、集成、微调和非 LLM 基线（kNN、基因频率等）混在一起,https://arxiv.org/abs/2605.10876v1,开过论文源码
+ChemLLMBench,混入非 LLM 基线，不可比,表中混入 RF / XGBoost 等非 LLM 基线，按任务分表、无总分,https://arxiv.org/abs/2305.18365v3,开过论文源码
+ChemX,混入非 LLM 基线，不可比,对比对象包括 FutureHouse、NanoMINER 等专用抽取系统,https://arxiv.org/abs/2510.00795v1,开过论文源码
+PlantExpertVQA,混入非 LLM 基线，不可比,表中混入 CLIP / BLIP 等非 LLM 模型，多指标无总分,https://arxiv.org/abs/2508.17117v3,开过论文源码
+PROTEAN,混入非 LLM 基线，不可比,主表对比 ODesign / BoltzGen / RFdiffusion 等非 LLM 设计管线,https://arxiv.org/abs/2610.17765v1,开过论文源码
+Pyrite,混入非 LLM 基线，不可比,主表为作者 PyriteFeaturizer 等非 LLM 排序模型的成绩,https://arxiv.org/abs/2611.14511v1,开过论文源码
+SynopticBench,混入非 LLM 基线，不可比,混入气候学基线与作者微调模型，指标多、无总分,https://arxiv.org/abs/2604.16451v1,开过论文源码
+TasteBench,混入非 LLM 基线，不可比,主表为监督模型集成、LLM 与人类评审员混排,https://arxiv.org/abs/2610.02599v2,开过论文源码
+AgroOmni,其他（注明）,其他：训练语料，表中是在其他基准（AgroMind、AgMMU）上的成绩,https://arxiv.org/abs/2603.14342v3,开过论文源码
+ChemRAG-Bench,其他（注明）,其他：方法论文，表中是“基线 vs 作者 RAG”，模型名也有歧义,https://arxiv.org/abs/2505.07671v2,开过论文源码
+GeoBench (K2),其他（注明）,其他：自研地学 LLM K2 的论文，GeoBench 是配套资源，不是独立评测榜,https://arxiv.org/abs/2306.05064v2,索引描述
+HLE Bio/Chem Gold,其他（注明）,其他：HLE 子集，不是独立基准,https://www.futurehouse.org/research/hle-exam,索引描述
+MM-PhyQA,其他（注明）,其他：主表为微调配置对比（LoRA rank、MI-CoT 等）,https://arxiv.org/abs/2404.08704v1,开过论文源码
+MOOSE-Chem,其他（注明）,其他：假设生成方法论文，LLM 只出现在消融里,https://arxiv.org/abs/2410.07076v6,开过论文源码
+PhoPile,其他（注明）,其他：主表混排模型与 RAG / 反思等方法变体,https://arxiv.org/abs/2510.00919v3,开过论文源码
+SciIR,其他（注明）,其他：评测对象主要是图像生成模型（Nano-Banana-Pro、Flux 等）,https://arxiv.org/abs/2606.30124v1,开过论文源码
+SciReas,其他（注明）,其他：SciReas 是已有基准的集合加方法研究，不是独立新基准,https://arxiv.org/abs/2508.19202v3,索引描述
+ABLE (Agentic BAIM-LLM Evaluation),待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2609.05818v1,索引描述
+AgEval,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2407.19617v2,开过论文源码
+AgriBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2412.00465v2,开过论文源码
+Astro-QA,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://www.nature.com/articles/s41597-025-04613-9,索引描述
+Astro2Method,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2610.30282v1,开过论文源码
+AtomWorld,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2510.04704v4,开过论文源码
+AutoMat,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2605.00803v2,索引描述
+A³-Bench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2601.09274v1,索引描述
+BAISBench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2505.08341v2,索引描述
+BioLLMBench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://www.biorxiv.org/content/10.1101/2023.12.19.572483,索引描述
+BioLP-bench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://www.biorxiv.org/content/10.1101/2024.08.21.608694,索引描述
+BioMaze,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2502.16660v5,开过论文源码
+BioML-bench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://www.biorxiv.org/content/10.1101/2025.09.01.673319,索引描述
+BiomniBench-DA,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://huggingface.co/datasets/phylobio/BiomniBench-DA,索引描述
+BioPlanner,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2310.10632v1,索引描述
+BioSecBench-Surveillance,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2607.19262v1,索引描述
+BioXArena,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://huggingface.co/datasets/mbzuai-ai4bio/BioXArena-Data-Public,索引描述
+BixBench3,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2608.25286v2,索引描述
+ChemTable,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2506.11375v2,开过论文源码
+ChemVTS-Bench,待复核,待复核：未取得可解析的 LaTeX 表格（源码中没有表也没有图，可能只有 PDF），需看 PDF,https://arxiv.org/abs/2511.17909v2,开过论文源码
+ClimateX,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2311.17107v1,开过论文源码
+Collider-Bench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2605.13950v1,索引描述
+CosmoPaperQA,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://huggingface.co/datasets/ASTROANTS/CosmoPaperQA,索引描述
+DBench-Bio,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2603.03322v2,索引描述
+GeneTuring,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://www.biorxiv.org/content/10.1101/2023.03.11.532238,索引描述
+GPUPhysBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2609.35639v1,开过论文源码
+HiSciBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2512.22899v1,开过论文源码
+Imaging-101,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2607.10789v1,开过论文源码
+INCARBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2606.23571v2,开过论文源码
+IsoSci,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2607.01431v1,开过论文源码
+LG-Bench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2610.26787v2,索引描述
+LifeSciBench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://openai.com/index/introducing-life-sci-bench/,索引描述
+LLM4Mat-Bench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://iopscience.iop.org/article/10.1088/2632-2153/add3bb/meta,开过论文源码
+MaterialFigBENCH,待复核,待复核：未取得可解析的 LaTeX 表格（源码中没有表也没有图，可能只有 PDF），需看 PDF,https://arxiv.org/abs/2603.11414v1,开过论文源码
+MatFormBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2605.26741v1,开过论文源码
+MatToolBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2609.37053v1,开过论文源码
+MechBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2609.35515v1,开过论文源码
+MechHypoBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2610.05197v2,开过论文源码
+MMSci,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2407.04903v3,开过论文源码
+MolCap-Arena,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2411.00737v1,开过论文源码
+MSQA,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2505.23982v1,开过论文源码
+OmicsBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2610.21074v1,开过论文源码
+OpenPhysics-Bench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://openrsi.foundation/openrsi-physics/,索引描述
+PAPERBENCHX,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2610.39744v1,索引描述
+PETSCAgent-Bench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2603.15976v2,索引描述
+PFArena,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2609.28921v1,开过论文源码
+PHYRD,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2610.32575v1,索引描述
+PhySense,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2505.24823v1,开过论文源码
+PlantXpert,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2604.09907v2,开过论文源码
+PLE,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2610.30537v2,索引描述
+PRiSM,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2512.05930v1,开过论文源码
+ProBio,待复核,待复核：未取得可解析的 LaTeX 表格（源码中没有表也没有图，可能只有 PDF），需看 PDF,https://arxiv.org/abs/2311.00556v1,开过论文源码
+QASM-Eval,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2605.30358v2,开过论文源码
+QCoder Benchmark,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2510.26101v2,开过论文源码
+QMBench,待复核,待复核：未取得可解析的 LaTeX 表格（源码中没有表也没有图，可能只有 PDF），需看 PDF,https://arxiv.org/abs/2512.19753v1,开过论文源码
+QTestBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2610.13811v1,开过论文源码
+RAGPPI,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2505.23823v2,开过论文源码
+ReplicationBench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2510.24591v2,索引描述
+RetChemQA,待复核,待复核：未取得可解析的 LaTeX 表格（源码中没有表也没有图，可能只有 PDF），需看 PDF,https://arxiv.org/abs/2405.02128v1,开过论文源码
+SciCodePile,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2607.19104v1,索引描述
+SciCoQA,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2601.12910v3,索引描述
+SciDesignBench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2603.12724v1,索引描述
+Science's Last Exam,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://sciences-last-exam.org/,索引描述
+ScienceArena,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2608.30517v1,开过论文源码
+SciGym,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2507.02083v2,索引描述
+SciR,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2606.13020v3,索引描述
+SciVisAgentBench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2603.29139v4,索引描述
+SpatialBench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2512.21907v2,索引描述
+SpatialBench-Long,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2605.28065v1,索引描述
+ST-Bench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2610.07763v1,索引描述
+StatMechBench-v0,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2607.26367v1,开过论文源码
+SupraBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2606.13477v1,开过论文源码
+SWE-bench Science,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2608.19799v2,索引描述
+VibeProteinBench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2605.10978v4,索引描述
