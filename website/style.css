@@ -10,3 +10,30 @@
 @media(max-width:850px){.wrap{width:calc(100% - 36px)}.hero{padding:1.6rem 1.55rem;min-height:244px}.hero h1{font-size:clamp(3.4rem,9.5vw,6rem)}.hero-stamp{right:1.4rem;bottom:1.1rem}.hero-desc{max-width:70%}.tabs{display:flex;overflow-x:auto;scrollbar-width:thin;padding-bottom:.3rem}.tab{min-width:max-content;flex:1}.bar-line{grid-template-columns:minmax(110px,1fr) minmax(85px,1.6fr) 70px;gap:.6rem}}
 @media(max-width:530px){.wrap{width:calc(100% - 26px)}.top-inner{height:55px}.wordmark{font-size:.78rem}.repo{font-size:.81rem;padding:.4rem .55rem}.hero{margin-top:1rem;padding:1.1rem 1rem 1.3rem;min-height:215px}.hero h1{font-size:clamp(2.8rem,10.9vw,3.8rem);letter-spacing:-.075em}.kicker{font-size:.8rem}.hero-desc{max-width:85%;font-size:.92rem}.orbital{width:85%;opacity:.7}.hero-stamp{display:none}.board{margin-top:1.55rem}.section-top h2{font-size:1.35rem}.badge{font-size:.79rem}.panel-head{padding:1rem .85rem 0}.scope{font-size:.75rem}.source{font-size:.77rem;padding:.43rem .52rem}.chart{margin:.85rem .85rem 0;padding:.7rem}.bar-line{grid-template-columns:minmax(88px,1fr) minmax(48px,1fr) 56px;gap:.48rem}.bar-label{font-size:.83rem}.bar-value,.scale{font-size:.78rem}.toolbar{padding:.85rem;gap:.55rem}.toolbar label:first-child{width:100%}.input-wrap input{width:100%;min-width:0}.toolbar select{min-width:115px}.count{font-size:.76rem;margin-bottom:.5rem}.note{padding:.85rem;line-height:1.55}th:first-child,td:first-child{padding-left:.85rem}th,td{padding:.65rem .7rem}.aside{padding:.85rem}.aside a{padding:.35rem .5rem}footer{font-size:.77rem}}
 .group-cell{font:650 .82rem/1.5 var(--mono);color:var(--lime);background:#1a281e;white-space:normal;letter-spacing:.02em}
+
+/* Scroll within the matrix; keep its row and column identities in view. */
+.overview{border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.55rem;background:#142019}
+.ov-intro{color:#c1d0c0;max-width:76ch;font-size:.93rem;margin:.65rem 0 0}
+.ov-next{color:var(--lime);font-size:.85rem}
+.ov-controls{padding:.9rem 0 .65rem;align-items:flex-end}
+.ov-controls input[type=search]{height:42px;padding:.45rem .65rem;background:#101a14;color:var(--ink);border:1px solid #445749;border-radius:7px;max-width:100%}
+.ov-controls .ov-check{display:flex;align-items:center;gap:.35rem;min-height:42px}
+.ov-controls .ov-check input{accent-color:#bcee8f}
+.ov-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.4rem 0;color:#b5c8b4;font-size:.8rem}
+.ov-key::before{content:'';display:inline-block;width:.65rem;height:.65rem;background:#688952;border-radius:2px;margin-right:.4rem}
+.ov-count{font-size:.81rem;color:#c4d5c4;margin:.6rem 0}
+.ov-window{overflow:auto;max-height:32rem;position:relative;border:1px solid #3d5340;border-radius:9px;scrollbar-color:#668969 #142019}
+.ov-window table{width:max-content;min-width:100%;font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0}
+.ov-window th,.ov-window td{padding:.5rem .6rem;text-align:center;border-right:1px solid #303f33}
+.ov-window thead th{position:sticky;top:0;z-index:2;background:#213127;min-width:7rem;max-width:9.8rem;white-space:normal;vertical-align:top}
+.ov-window th small{display:block;color:#adbfaa;margin-top:.15rem;font-size:.73rem;overflow-wrap:anywhere;white-space:normal}
+.ov-window .ov-pin{position:sticky;left:0;z-index:1;background:#1a291f;text-align:left;width:13rem;min-width:13rem;max-width:13rem;overflow-wrap:anywhere;white-space:normal}
+.ov-window thead .ov-pin{z-index:3;background:#26392b}
+.ov-window .ov-hit{background:#2c432e;padding:0}
+.ov-hit button{width:100%;min-height:2.35rem;color:#e6ffd0;font-weight:700;background:none;border:0}
+.ov-hit button:hover,.ov-hit button:focus-visible{background:#435f3c}
+.ov-window .ov-missing{color:#8aa48c;background:#17221b}
+.ov-detail{margin:.8rem 0 0;padding:.8rem;border:1px solid #445f44;border-radius:7px}
+.ov-detail ul{margin:.35rem 0;padding-left:1.25rem}
+.ov-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:600px){.overview{padding:.9rem}.ov-window .ov-pin{width:8.8rem;min-width:8.8rem;max-width:8.8rem}.ov-window thead th{min-width:6.2rem}.ov-controls label{min-width:0;flex-basis:calc(50% - .4rem)}.ov-controls input[type=search],.ov-controls select{width:100%;min-width:0}}

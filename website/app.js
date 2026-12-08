@@ -20,6 +20,7 @@ function choose(d,updateHash=true){
 function draw(){
   const d=view,q=el('query').value.trim().toLowerCase();
   const low=!!(d.lower&&d.lower[metric]);
+  const ascending=asc!==low;
   const tie=d.tie?d.tie[metric]:null;
   const groups=d.groups||[{key:undefined}];
   const gIdx=r=>Math.max(0,groups.findIndex(g=>g.key===r[4]));
@@ -29,11 +30,11 @@ function draw(){
   const ranks=new Map(sorted.map(r=>{const g=groups[gIdx(r)];if(g.ranked===false)return [r,'—'];const inG=sorted.filter(o=>gIdx(o)===gIdx(r));return [r,1+inG.findIndex(o=>same(o,r))];}));
   let filtered=sorted.filter(r=>!q||[r[0],zh[r[0]],...r[2]].filter(Boolean).some(s=>s.toLowerCase().includes(q)));
   if(asc)filtered=[...filtered].sort((a,b)=>(gIdx(a)-gIdx(b))||-cmp(a,b));
-  el('metric').value=metric;el('direction').textContent=(asc!==low)?'分数从低到高':'分数从高到低';el('count').textContent='显示 '+filtered.length+' / '+d.rows.length+' 项';
+  el('metric').value=metric;el('direction').textContent=ascending?'分数从低到高':'分数从高到低';el('count').textContent='显示 '+filtered.length+' / '+d.rows.length+' 项';
   const head=make('tr');const th=(x,c)=>{let n=make('th',x,c);n.scope='col';head.append(n);return n;};
   if(d.id!=='stem')th('名次');
   th(d.id==='stem'?'学科':'模型'+(d.id==='delta'?' + 框架':''));
-  d.metrics.forEach((name,i)=>{const h=th(undefined,'num');if(i===metric)h.setAttribute('aria-sort',asc?'ascending':'descending');const b=make('button',name+(i===metric?(asc?' ↑':' ↓'):''));b.type='button';b.onclick=()=>{asc=i===metric?!asc:false;metric=i;draw();el('head').querySelectorAll('button')[i].focus();};h.append(b);});
+  d.metrics.forEach((name,i)=>{const h=th(undefined,'num');if(i===metric)h.setAttribute('aria-sort',ascending?'ascending':'descending');const b=make('button',name+(i===metric?(ascending?' ↑':' ↓'):''));b.type='button';b.onclick=()=>{asc=i===metric?!asc:false;metric=i;draw();el('head').querySelectorAll('button')[i].focus();};h.append(b);});
   if(d.id==='delta')th('95% 置信区间','num');
   el('head').replaceChildren(head);
   let lastG=null;
@@ -45,10 +46,11 @@ function draw(){
   if(!rows.length){const tr=make('tr'),td=make('td','没有匹配项，换个关键词试试。','empty');td.colSpan=head.children.length;tr.append(td);rows=[tr];}
   el('rows').replaceChildren(...rows);
   const c=el('chart');c.replaceChildren();const top=make('div',undefined,'chart-top'), chartRows=make('div',undefined,'bars');
-  const best=sorted.filter(r=>filtered.includes(r)&&gIdx(r)===0&&groups[0].ranked!==false).slice(0,3);
-  if(!best.length){c.append(make('div','没有可显示的成绩。'));return;}
+  const chartGroup=groups.findIndex((g,i)=>g.ranked!==false&&filtered.some(r=>gIdx(r)===i));
+  const best=sorted.filter(r=>filtered.includes(r)&&gIdx(r)===chartGroup).slice(0,3);
+  if(!best.length){c.append(make('div',filtered.length?'匹配结果不参与排名。':'没有可显示的成绩。'));return;}
   const max=scaleEnd(d,metric,Math.max(...best.map(r=>r[1][metric])));
-  top.append(make('span',d.metrics[metric]+' · '+(d.id==='stem'?'前三学科':'前 3 项')+(d.groups?' · '+(groups[0].short||groups[0].label):''),'chart-title'),make('span','0–'+max+(d.units[metric]==='%'?'%':''),'scale'));c.append(top,chartRows);
+  top.append(make('span',d.metrics[metric]+' · '+(d.id==='stem'?'前三学科':'前 3 项')+(d.groups?' · '+(groups[chartGroup].short||groups[chartGroup].label):''),'chart-title'),make('span','0–'+max+(d.units[metric]==='%'?'%':''),'scale'));c.append(top,chartRows);
   for(const r of best){const line=make('div',undefined,'bar-line'),lbl=make('span',zh[r[0]]||r[0],'bar-label'),tr=make('div',undefined,'track'),fill=make('div',undefined,'bar-fill');lbl.title=lbl.textContent;fill.style.width=(Math.min(r[1][metric]/max,1)*100)+'%';tr.setAttribute('aria-hidden','true');tr.append(fill);line.append(lbl,tr,make('span',fmt(d,r[1][metric],metric),'bar-value'));chartRows.append(line);}
 }
 for(const d of SCORES){const b=make('button',d.name,'tab');b.type='button';b.dataset.id=d.id;b.append(make('small',d.category));b.onclick=()=>choose(d);el('tabs').append(b);}

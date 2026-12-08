@@ -18,3 +18,12 @@ Open <http://127.0.0.1:8000/>. No JavaScript dependencies, API keys, or sign-in 
 - `data.js`: benchmark descriptions, score tables, and source links
 
 Update `data.js` alongside the Markdown leaderboard when revising scores, keeping the benchmark version and evaluation setup explicit. The [public GitHub Pages site](https://l1zp.github.io/awesome-ai4s-llm-benchmarks/) deploys automatically when changes here reach `main`. The deployment publishes only the four frontend files listed above; it does not publish benchmark datasets or private archives.
+
+## Cross-benchmark matrix
+
+The “大厂模型总览” in `overview.js` reads the same `SCORES` array as the individual leaderboards. Update `data.js` once; the matrix recalculates coverage and uses each board's configured default metric. The matrix does **not** calculate a combined score or infer missing results.
+
+- Provider recognition is conservative and source labels are retained (model snapshot, effort, and harness are not assumed equivalent). Ambiguous multi-provider labels are omitted. Add a tested alias in `MODEL_PROVIDERS` when needed.
+- By default it shows the two configurations with the most listed benchmarks per provider. Select a provider, search a model, or tick “显示所有配置” to go beyond that view. Coverage does not mean performance.
+- A missing cell is not zero. Multiple results for one label are expandable; no best result is cherry-picked. Oracle-only rows are excluded; STEMBench120 has a column and source drill-down but no matrix scores because its launch snapshot is a list of domain leaders rather than a full model table.
+- Serving on GitHub Pages requires `overview.js` alongside the other assets. Validate the matrix with `node --test tests/overview.test.cjs`.

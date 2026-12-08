@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1412"><meta name="description" content="独立查看六十七套 AI4S 基准的官方成绩与评测设置。"><title>AI4S Leaderboard · 科研智能体榜单</title><link rel="stylesheet" href="./style.css"><script src="./data.js" defer></script><script src="./app.js" defer></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1412"><meta name="description" content="独立查看六十七套 AI4S 基准的官方成绩与评测设置。"><title>AI4S Leaderboard · 科研智能体榜单</title><link rel="stylesheet" href="./style.css"><script src="./data.js" defer></script><script src="./app.js" defer></script><script src="./overview.js" defer></script></head>
 <body>
-<a class="skip" href="#board">跳到榜单</a>
+<a class="skip" href="#overview">跳到模型总览</a>
 <header class="top"><div class="wrap top-inner"><a class="wordmark" href="./" aria-label="AI4S Leaderboard 主页"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M16 3 29 16 16 29 3 16ZM16 9l7 7-7 7-7-7Z"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg><span>AI4S<span class="muted"> / </span>BENCHMARKS</span></a><a class="repo" href="https://github.com/l1zp/awesome-ai4s-llm-benchmarks/tree/main">GitHub 索引</a></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="hero-title">
@@ -12,6 +12,22 @@
 </svg>
 <div class="hero-copy"><p class="kicker"><span></span> 科研智能体 · 官方成绩快照</p><h1 id="hero-title">AI4S<br><em>Leaderboard</em></h1><p class="hero-desc">从科研工作流到化学文献抽取。按基准看成绩，按评测口径作比较。</p></div>
 <div class="hero-stamp"><strong>67</strong><span>独立榜单</span><span class="stamp-divider"></span><time datetime="2026-12-07">2026.12.07</time></div>
+</section>
+<section class="board overview" id="overview" aria-labelledby="ov-title">
+<div class="section-top"><div><p class="eyebrow">MODEL × BENCHMARK</p><h2 id="ov-title">大厂模型总览</h2></div><a class="ov-next" href="#board">看单项榜单 ↓</a></div>
+<p class="ov-intro">每行是发布方报告的模型或运行配置，每列是一套基准的默认指标。颜色只标有没有成绩，不代表跨基准强弱。默认每家展示覆盖最多的两个配置，不是得分最高的两个。</p>
+<div class="ov-controls toolbar">
+<label>厂商 <select id="ov-provider"><option value="">全部厂商</option></select></label>
+<label>模型 <input type="search" id="ov-model" placeholder="如 GPT-5.5、Gemini"></label>
+<label>基准 <input type="search" id="ov-bench" placeholder="名称或类别"></label>
+<label class="ov-check"><input type="checkbox" id="ov-all">显示所有配置</label>
+</div>
+<p class="ov-legend"><span class="ov-key">有收录成绩</span><span>· 未收录可比成绩，不等于零</span><span>多条成绩点开查看，不取最高分</span></p>
+<p class="ov-count" id="ov-count" aria-live="polite"></p>
+<div id="ov-window" class="ov-window" tabindex="0" role="region" aria-label="可横向和纵向滚动的模型基准矩阵">
+<table id="ov-table"><caption class="ov-sr">模型配置与基准成绩覆盖矩阵，显示各榜单的原始默认指标</caption><thead id="ov-head"></thead><tbody id="ov-body"></tbody></table>
+</div>
+<div class="ov-detail" id="ov-detail" tabindex="-1" aria-label="所选成绩的评测设置" hidden></div>
 </section>
 <section class="board" id="board" aria-labelledby="board-title">
 <div class="section-top"><div><p class="eyebrow">BENCHMARK EXPLORER</p><h2 id="board-title">选择一个评测</h2></div><p class="badge">不做跨榜总分</p></div>
