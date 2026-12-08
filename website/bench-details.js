@@ -1469,5 +1469,105 @@ const BENCH_DETAILS = {
       "scope": "ClimateViz contains 49,862 claims linked to 2,896 visualizations, each labeled as support, refute, or not enough information.",
       "access": ""
     }
+  },
+  "csmbench": {
+    "focus": "评估多模态模型跨原子、微观、介观、宏观四个尺度感知科学图像的能力。",
+    "scope": "跨尺度科学图像感知基准，含选择题与开放问答；本页为 10 个 MLLM 的选择题准确率与开放问答 LLM 评分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Cross-Scale Perception Ability of Large Multimodal Models in Material Science",
+      "scope": "We introduce CSMBench, a dataset comprising 1,041 high-quality figures curated from premier journals up to September 2025.",
+      "access": ""
+    }
+  },
+  "scipredict": {
+    "focus": "考察 LLM 能否预测物理、化学、生物实验的结果。",
+    "scope": "由领域专家整理的实验结果预测题；本页为 15 个 LLM 在无背景知识与提供背景知识两种设置下的准确率。",
+    "access": "",
+    "en": {
+      "focus": "Can LLMs Predict the Outcomes of Scientific Experiments in Natural Sciences?",
+      "scope": "We introduce SciPredict, a benchmark comprising 405 tasks derived from recent empirical studies in 33 specialized sub-fields of physics, biology, and chemistry.",
+      "access": ""
+    }
+  },
+  "spur": {
+    "focus": "评估多模态模型对科学实验图像的感知、理解与推理。",
+    "scope": "SPUR 覆盖面板级感知、跨面板理解与专家级推理三个阶段共 7 项任务；本页为主表 20 个 MLLM。",
+    "access": "",
+    "en": {
+      "focus": "The SPUR Benchmark for Perception, Understanding, and Reasoning",
+      "scope": "We introduce SPUR, a comprehensive benchmark for scientific experimental image perception, understanding, and reasoning, comprising 4,264 question-answering (QA) pairs derived from 1,084 expert-curated images. ACL 2026.",
+      "access": ""
+    }
+  },
+  "fembench": {
+    "focus": "以结构化有限元编程任务评估 LLM 的计算力学科学推理与代码生成能力。",
+    "scope": "33 个有限元方法编程任务，覆盖一维、二维单元与刚度、载荷、求解等环节；本页为 10 个 LLM 的通过任务数与联合测试成功率。",
+    "access": "",
+    "en": {
+      "focus": "A Structured Scientific Reasoning Benchmark for Evaluating Code-Generating LLMs",
+      "scope": "We introduce FEM-Bench, a computational mechanics benchmark designed to evaluate the ability of LLMs to generate correct finite element method (FEM) and related code. Size: 33 tasks.",
+      "access": ""
+    }
+  },
+  "simulcost": {
+    "focus": "在成本约束下评估 LLM 智能体为物理仿真选择参数的能力。",
+    "scope": "覆盖流体、传热、固体力学、等离子体等 11 个求解器，兼顾精度与计算成本；本页为 5 个 LLM 在单轮与多轮模式下的成功率与效率。",
+    "access": "",
+    "en": {
+      "focus": "A Cost-Aware Benchmark and Toolkit for Automating Physics Simulations with LLMs",
+      "scope": "We introduce SimulCost, the first benchmark targeting cost-sensitive parameter tuning in physics simulations.",
+      "access": ""
+    }
+  },
+  "biophysbridge": {
+    "focus": "评估 LLM 在生物与物理交叉问题上依据证据进行推理的能力。",
+    "scope": "生物物理跨学科推理基准，要求给出答案与支撑证据 ID；本页为论文初步评测中 7 个 LLM 的结果。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Interdisciplinary Scientific Reasoning in Physics-Grounded Biological Research",
+      "scope": "We introduce BioPhys-Bridge, a novel benchmark dataset for evidence-grounded scientific reasoning over biophysical literature.",
+      "access": ""
+    }
+  },
+  "qcbench": {
+    "focus": "评估 LLM 解答定量化学计算题的能力。",
+    "scope": "覆盖 7 个化学子领域的定量计算题；本页为完整基准上 24 个 LLM 的精确匹配与近似匹配准确率。",
+    "access": "",
+    "en": {
+      "focus": "Evaluating Large Language Models on Domain-Specific Quantitative Chemistry",
+      "scope": "We propose QCBench, a Quantitative Chemistry oriented benchmark comprising 350 computational chemistry problems across 7 chemistry subfields, which contains analytical chemistry, bio/organic chemistry, general chemistry, inorganic chemistry, physical chemistry, polymer chemistry and quantum chemistry.",
+      "access": ""
+    }
+  },
+  "qcaleval": {
+    "focus": "评估视觉语言模型理解量子计算校准实验图的能力。",
+    "scope": "首个面向量子校准图的 VLM 基准，含描述、结论、意义、拟合可靠性、参数提取与诊断 6 类问题；本页为 17 个 VLM 的零样本得分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Vision-Language Models for Quantum Calibration Plot Understanding",
+      "scope": "We introduce QCalEval, the first VLM benchmark for quantum calibration plots: 243 samples across 87 scenario types from 22 experiment families, spanning superconducting qubits and neutral atoms, evaluated on six question types in both zero-shot and in-context learning settings.",
+      "access": ""
+    }
+  },
+  "frontiermat": {
+    "focus": "以前沿材料科学问题评估 LLM 的机制推理能力。",
+    "scope": "按控制机制尺度与功能领域组织的材料科学难题；本页为主表 5 个前沿 LLM 的得分。",
+    "access": "",
+    "en": {
+      "focus": "Benchmarking Language Models at the Frontier of Materials R&D",
+      "scope": "We introduce FrontierMat, a benchmark of 330 problems drawn from frontier academic and industrial research in fields including aerospace, semiconductors, embodied intelligence and nuclear fusion.",
+      "access": ""
+    }
+  },
+  "biovqa": {
+    "focus": "以分类学、形态、空间与个体推理评估视觉语言模型的生物多样性理解。",
+    "scope": "Bio-VQA 含 4 类挑战；本页为 C1 分类学挑战汇总榜上 18 个 VLM 的结果（10 万张图像、89 万道题）。",
+    "access": "",
+    "en": {
+      "focus": "A Benchmark for Taxonomic, Morphological, Spatial and Individual Reasoning",
+      "scope": "Bio-VQA contains 1.86M questions over 217K images from 11 public datasets, and extends right-or-wrong scoring to graded scoring, so a near-miss counts for more than a distant one.",
+      "access": ""
+    }
   }
 };

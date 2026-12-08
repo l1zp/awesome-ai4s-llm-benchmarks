@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const source = p => fs.readFileSync(path.join(root,p),'utf8');
 const scores = JSON.parse(source('website/data.js').trim().replace(/^const SCORES\s*=\s*/, '').replace(/;$/, ''));
-const aliases = {tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)"};
+const aliases = {tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images'};
 const catalogue = new Map(source('README.md').split(/\r?\n/).flatMap(line => {
   const m = /^\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/.exec(line);
   if (!m) return [];
@@ -89,6 +89,16 @@ const zhOther = {
   earthse:['考察基础地学问答到开放式探索对话。','整理自约 10 万篇论文，涵盖 5 个地球圈层与 114 个学科方向。'],
   phyx:['考察基于图片的物理推理。','约 3,000 道题，覆盖 6 个物理领域、25 个细分方向。'],
   rxnopt:['考察模型理解和选择反应条件的能力。','来自论文的真实筛选表，按产率与选择性评估；此处只记录无先例设置的汇总结果。'],
+  csmbench:['评估多模态模型跨原子、微观、介观、宏观四个尺度感知科学图像的能力。', '跨尺度科学图像感知基准，含选择题与开放问答；本页为 10 个 MLLM 的选择题准确率与开放问答 LLM 评分。'],
+  scipredict:['考察 LLM 能否预测物理、化学、生物实验的结果。', '由领域专家整理的实验结果预测题；本页为 15 个 LLM 在无背景知识与提供背景知识两种设置下的准确率。'],
+  spur:['评估多模态模型对科学实验图像的感知、理解与推理。', 'SPUR 覆盖面板级感知、跨面板理解与专家级推理三个阶段共 7 项任务；本页为主表 20 个 MLLM。'],
+  fembench:['以结构化有限元编程任务评估 LLM 的计算力学科学推理与代码生成能力。', '33 个有限元方法编程任务，覆盖一维、二维单元与刚度、载荷、求解等环节；本页为 10 个 LLM 的通过任务数与联合测试成功率。'],
+  simulcost:['在成本约束下评估 LLM 智能体为物理仿真选择参数的能力。', '覆盖流体、传热、固体力学、等离子体等 11 个求解器，兼顾精度与计算成本；本页为 5 个 LLM 在单轮与多轮模式下的成功率与效率。'],
+  biophysbridge:['评估 LLM 在生物与物理交叉问题上依据证据进行推理的能力。', '生物物理跨学科推理基准，要求给出答案与支撑证据 ID；本页为论文初步评测中 7 个 LLM 的结果。'],
+  qcbench:['评估 LLM 解答定量化学计算题的能力。', '覆盖 7 个化学子领域的定量计算题；本页为完整基准上 24 个 LLM 的精确匹配与近似匹配准确率。'],
+  qcaleval:['评估视觉语言模型理解量子计算校准实验图的能力。', '首个面向量子校准图的 VLM 基准，含描述、结论、意义、拟合可靠性、参数提取与诊断 6 类问题；本页为 17 个 VLM 的零样本得分。'],
+  frontiermat:['以前沿材料科学问题评估 LLM 的机制推理能力。', '按控制机制尺度与功能领域组织的材料科学难题；本页为主表 5 个前沿 LLM 的得分。'],
+  biovqa:['以分类学、形态、空间与个体推理评估视觉语言模型的生物多样性理解。', 'Bio-VQA 含 4 类挑战；本页为 C1 分类学挑战汇总榜上 18 个 VLM 的结果（10 万张图像、89 万道题）。'],
   qiskithumaneval:['评估代码 LLM 用 Qiskit 量子 SDK 生成可运行量子程序的能力。', '101 道人工整理的 Qiskit 编程题，以单元测试判定；本页为 6 个代码 LLM 的 pass@1，并列通用 HumanEval 作对照。'],
   qiskitquantumkatas:['把微软 QuantumKatas 量子计算练习改编为 Qiskit 任务，评估 LLM 的量子编程能力。', '350 道任务、26 个类别，覆盖基础量子门、Grover 等算法、纠错、密钥分发与量子博弈；本页为 16 个 LLM 的最佳配置与平均通过率。'],
   cllmate:['以环境新闻与 ERA5 再分析数据对齐，评估多模态模型的天气与气候事件预测。', '首个天气气候事件预测多模态数据集，基于 26,156 篇环境新闻；本页为 18 个 MLLM 在现象与后果分类上的准确率。'],

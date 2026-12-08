@@ -126,6 +126,16 @@ const SUBJECT_TAGS = {
   scihorizongene:'biology',
   macromicro:'chemistry biology',
   climateviz:'earth',
+  csmbench:'general',
+  scipredict:'chemistry biology physics',
+  spur:'general',
+  fembench:'engineering physics',
+  simulcost:'physics engineering',
+  biophysbridge:'biology physics',
+  qcbench:'chemistry',
+  qcaleval:'physics computing',
+  frontiermat:'materials',
+  biovqa:'biology',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }
