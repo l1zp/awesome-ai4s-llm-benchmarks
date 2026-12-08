@@ -46,3 +46,5 @@ UI labels live in `website/index.html` (with `data-en*` equivalents), and the be
 The matrix and benchmark cards share the same subject selection. General means broad or cross-disciplinary evaluation, not the same as All subjects. A benchmark can have multiple subjects; counts are per subject, so their sum can exceed the number of distinct boards. Score methodology and benchmark names do not change when filtering.
 
 When adding a board, edit the stable board ID’s space-separated tags in `website/subjects.js`. Unknown boards fall under Unclassified rather than being guessed into a subject. The profile shows the assigned tags. Subject labels follow the page language.
+
+The matrix hides columns and rows with no scores after all filters have been applied. Numeric zero is a recorded value, not missing. Individual benchmark cards remain available even when the matrix has no comparable scores for them.

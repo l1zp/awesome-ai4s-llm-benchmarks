@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const {buildOverview, modelProvider, releaseOrder, releaseFilter} = require('../website/overview.js');
+const {buildOverview, modelProvider, releaseOrder, releaseFilter, compactMatrix} = require('../website/overview.js');
 const {MODEL_RELEASES, findModelRelease, sixMonthsBefore} = require('../website/releases.js');
 const src = f => fs.readFileSync(path.join(__dirname,'../website',f),'utf8');
 const scores = vm.runInNewContext(src('data.js')+'\nSCORES');
@@ -65,9 +65,10 @@ function page(hash,search='',storage=new Map()) {
 }
 test('live data matrix renders all columns and filters model, benchmark and provider', () => {
   const {el}=page('#rxn');
-  assert.equal(el('ov-head').children[0].children.length,scores.length+1);
   const expected = buildOverview(scores).models.filter(m=>releaseFilter(m,'recent','2026-06-08','2026-12-08'));
   assert.equal(el('ov-body').children.length,expected.length);
+  const expectedColumns=new Set(expected.flatMap(m=>[...m.cells.keys()]));
+  assert.equal(el('ov-head').children[0].children.length,expectedColumns.size+1);
   assert.equal(el('ov-body').children[0].children[0].textContent,expected[0].name);
   assert.match(el('ov-period-note').textContent,/2026-06-08/);
   el('ov-period').value='all';el('ov-period').on.change();
@@ -217,4 +218,39 @@ test('Meta Muse Wonder Full is a dated configuration with its original Fantastic
   assert.equal(model.cells.get('fantastic')[0].row[1][0],14.2);
   assert.equal(findModelRelease('Muse Wonder')?.date,'2026-10-12');
   assert.equal(findModelRelease('Muse Wonder Full')?.date,'2026-10-12');
+});
+
+
+test('matrix removes empty rows and columns after combined filters but keeps real zero scores',()=>{
+  const {el}=page('#rxn');
+  const select=(id,value)=>{el(id).value=value;el(id).on.change();};
+  select('ov-provider','Anthropic');
+  select('ov-subject','biology');
+  const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
+  assert.equal(header.length,3);
+  assert.ok(header.includes('see'));
+  assert.ok(!header.includes('stem')&&!header.includes('frontier'));
+  assert.equal(el('ov-body').children.length,4);
+  assert.match(el('ov-count').textContent,/隐藏 28/);
+  assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
+
+  select('ov-subject','all');
+  select('ov-period','all');
+  select('ov-provider','OpenAI');
+  el('ov-model').value='GPT-4o';el('ov-model').on.input();
+  el('ov-bench').value='rxnexbench';el('ov-bench').on.input();
+  assert.deepEqual(el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board),['rxn']);
+  assert.match(flat(el('ov-body')),/0\.00%/);
+  select('ov-provider','Anthropic');
+  assert.equal(el('ov-window').hidden,true);
+  assert.equal(el('ov-head').children[0].children.length,1);
+  assert.match(el('ov-count').textContent,/没有可显示的成绩/);
+});
+test('matching columns respect both candidate order and the retained rows',()=>{
+  const columns=['b','a','c'].map(id=>({board:{id}}));
+  const a={cells:new Map([['a',[{row:['model',[0]]}]],['nomatch',[{}]]])};
+  const b={cells:new Map([['b',[]],['nomatch',[{}]]])};
+  const result=compactMatrix(columns,[a,b]);
+  assert.deepEqual(result.columns.map(x=>x.board.id),['a']);
+  assert.deepEqual(result.models,[a]);
 });
