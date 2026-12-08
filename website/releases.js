@@ -11,6 +11,7 @@ const MODEL_RELEASES = [
   ['2026-10-28','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/','gemini 4 carbon'],
   ['2026-10-23','https://www.kimi.com/code/docs/en/kimi-code/whats-new.html','kimi k3.1 pro'],
   ['2026-10-13','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/','gemini 4 argon'],
+  ['2026-10-12','https://research.meta.ai/blog/muse-wonder','muse wonder','muse wonder full'],
   ['2026-10-07','https://www.anthropic.com/news/models','claude haiku 5.5'],
   ['2026-09-29','https://openai.com/index/introducing-gpt-6-sol-and-luna/','gpt 6.1 sol'],
   ['2026-09-28','https://www.anthropic.com/news/models','claude sonnet 5.5'],
@@ -43,7 +44,7 @@ const RELEASE_PATTERNS = MODEL_RELEASES.flatMap(([date,url,...aliases]) => alias
   const words = alias.split('.').join('\\.');
   // Only match a complete model name. Keep variants and named snapshots
   // unknown unless they have their own entry above.
-  const re = new RegExp('(?:^|[^\\w.])' + words + '(?=$|[^\\w.])(?! (?:preview|exp|experimental|pro|flash|mini|nano|lite|vision|max|plus|highspeed|latest|\\d{3,})(?:$|[^\\w.]))','i');
+  const re = new RegExp('(?:^|[^\\w.])' + words + '(?=$|[^\\w.])(?! (?:preview|exp|experimental|full|pro|flash|mini|nano|lite|vision|max|plus|highspeed|latest|\\d{3,})(?:$|[^\\w.]))','i');
   return {re,date,url};
 }));
 function findModelRelease(name) {

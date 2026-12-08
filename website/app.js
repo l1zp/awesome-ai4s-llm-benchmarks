@@ -16,6 +16,7 @@ function choose(d,updateHash=true){
 }
 function renderBenchProfile(){
   const d=view;
+  el('bench-subjects').replaceChildren(...tagsFor(d).map(key=>make('span',subjectLabel(key))));
   el('track-title').textContent=d.name;el('track-scope').textContent=translated(d,'scope');
   const s=el('source');s.href=d.url;s.textContent=T('官方来源','Official source');s.title=T(d.source,'Original benchmark source');
   const info=localizedProfile(d);
@@ -65,6 +66,14 @@ function draw(){
 }
 const categoryLabels=new Map();
 for(const d of SCORES){const b=make('button',d.name,'tab');b.type='button';b.dataset.id=d.id;const chip=make('small',translated(d,'category'));categoryLabels.set(d,chip);b.append(chip);b.onclick=e=>{choose(d);if(e?.detail>0){const profile=el('track-title');if(profile.getBoundingClientRect().bottom>window.innerHeight)profile.scrollIntoView({block:'start'});}};el('tabs').append(b);}
-el('query').addEventListener('input',draw);el('metric').addEventListener('change',e=>{metric=+e.currentTarget.value;asc=false;draw();});el('direction').onclick=()=>{asc=!asc;draw();};addEventListener('hashchange',()=>choose(target(),false));choose(view,false);
+el('query').addEventListener('input',draw);el('metric').addEventListener('change',e=>{metric=+e.currentTarget.value;asc=false;draw();});el('direction').onclick=()=>{asc=!asc;draw();};addEventListener('hashchange',()=>{const d=target();if(!inSubject(d,activeSubject))selectSubject('all');choose(d,false);});choose(view,false);
 
 document.addEventListener?.('ai4s-language',()=>{for(const [d,chip] of categoryLabels)chip.textContent=translated(d,'category');renderBenchProfile();draw();});
+
+document.addEventListener?.('ai4s-subject',()=>{
+  for(const btn of el('tabs').children) btn.hidden=!inSubject(SCORES.find(d=>d.id===btn.dataset.id),activeSubject);
+  if(!inSubject(view,activeSubject)){
+    const first=SCORES.find(d=>inSubject(d,activeSubject));
+    if(first)choose(first);
+  }
+});

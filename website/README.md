@@ -40,3 +40,9 @@ After editing the catalogue or adding a scored benchmark, run `node scripts/buil
 Chinese is the default. The English/中文 control saves the preference in browser storage without resetting the selected benchmark, metric or filters. A shared URL can initialize the locale with `?lang=en` or `?lang=zh`; benchmark hashes still work. Proper names, dataset IDs, citations and scores are not translated.
 
 UI labels live in `website/index.html` (with `data-en*` equivalents), and the behavior is in `website/i18n.js`. Each scored benchmark needs a complete English entry in `website/bench-locales.js`; profile localization is generated from the root catalogue and the bilingual generator. Run the generator and regression tests before committing benchmark changes.
+
+## Subject filters
+
+The matrix and benchmark cards share the same subject selection. General means broad or cross-disciplinary evaluation, not the same as All subjects. A benchmark can have multiple subjects; counts are per subject, so their sum can exceed the number of distinct boards. Score methodology and benchmark names do not change when filtering.
+
+When adding a board, edit the stable board ID’s space-separated tags in `website/subjects.js`. Unknown boards fall under Unclassified rather than being guessed into a subject. The profile shows the assigned tags. Subject labels follow the page language.

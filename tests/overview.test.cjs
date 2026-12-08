@@ -60,7 +60,7 @@ function page(hash,search='',storage=new Map()) {
     Option:class extends E {constructor(t,v){super();this.textContent=t;this.value=v;}},
     Date:class extends Date {constructor(...a){super(...(a.length?a:['2026-12-08T12:00:00Z']));}},
     location:{hash,search,href:'https://example.test/'+search+hash},history:{replaceState(){}},addEventListener(){}};
-  vm.runInNewContext(['data.js','bench-details.js','bench-locales.js','i18n.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
+  vm.runInNewContext(['data.js','bench-details.js','bench-locales.js','i18n.js','subjects.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
   return {el,tab:key=>el('tabs').children.find(e=>e.dataset.id===key).onclick()};
 }
 test('live data matrix renders all columns and filters model, benchmark and provider', () => {
@@ -175,4 +175,46 @@ test('all scored benchmarks have complete bilingual labels and English views con
     for(const k of ['track-scope','bench-focus','bench-data','bench-access','note','bench-metric','direction','head','rows','chart'])
       assert.doesNotMatch(flat(el(k)),/\p{Script=Han}/u,d.id+' '+k+' '+flat(el(k)).slice(0,100));
   }
+});
+
+
+test('subject mapping covers each scored benchmark without treating General as All',()=>{
+  const {tagsFor,inSubject,SUBJECTS}=require('../website/subjects.js');
+  for(const d of scores) {
+    assert.ok(tagsFor(d).length,d.id);
+    assert.ok(tagsFor(d).every(tag=>Object.hasOwn(SUBJECTS,tag)),d.id);
+  }
+  const lookup=id=>scores.find(d=>d.id===id);
+  assert.equal(inSubject(lookup('rxn'),'chemistry'),true);
+  assert.equal(inSubject(lookup('rxn'),'general'),false);
+  assert.equal(inSubject(lookup('frontier'),'biology'),true);
+  assert.equal(inSubject(lookup('frontier'),'chemistry'),true);
+  assert.equal(inSubject(lookup('wmdp'),'safety'),true);
+  assert.equal(inSubject(lookup('wmdp'),'biology'),false);
+  assert.equal(inSubject(lookup('rxn'),'all'),true);
+});
+test('subject chips and matrix dropdown stay in sync, including after changing language',()=>{
+  const {el}=page('#rxn');
+  const chip=k=>el('subject-chips').children.find(e=>e.dataset.subject===k);
+  chip('biology').on.click();
+  assert.equal(el('ov-subject').value,'biology');
+  assert.equal(chip('biology').attrs['aria-pressed'],'true');
+  assert.equal(el('tabs').children.find(x=>x.dataset.id==='rxn').hidden,true);
+  assert.notEqual(el('track-title').textContent,'RxnExBench');
+  el('lang-en').on.click();
+  assert.match(chip('biology').textContent,/Biology/);
+  assert.equal(el('ov-subject').value,'biology');
+  assert.match(el('ov-count').textContent,/benchmarks with reported scores/);
+  el('ov-subject').value='chemistry';el('ov-subject').on.change();
+  assert.equal(chip('chemistry').attrs['aria-pressed'],'true');
+  assert.equal(el('tabs').children.find(x=>x.dataset.id==='rxn').hidden,false);
+  assert.ok(el('ov-head').children[0].children.length<scores.length+1);
+});
+test('Meta Muse Wonder Full is a dated configuration with its original FantasticML score',()=>{
+  const model=buildOverview(scores).models.find(x=>x.name==='Muse Wonder Full');
+  assert.equal(model.provider,'Meta');
+  assert.equal(model.release.date,'2026-10-12');
+  assert.equal(model.cells.get('fantastic')[0].row[1][0],14.2);
+  assert.equal(findModelRelease('Muse Wonder')?.date,'2026-10-12');
+  assert.equal(findModelRelease('Muse Wonder Full')?.date,'2026-10-12');
 });

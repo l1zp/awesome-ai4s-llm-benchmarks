@@ -7,7 +7,7 @@ const MODEL_PROVIDERS = [
   ['OpenAI', /\b(?:gpt[ ._-]*(?:\d+(?:o)?|oss)|o[134]|chatgpt)(?=$|[^\w])/i],
   ['Anthropic', /\bclaude(?=[ ._-]|\d|$)/i],
   ['Google', /\b(?:gemini|gemma|palm)(?=[ ._-]|\d|$)/i],
-  ['Meta', /\bllama(?=[ ._-]|\d|$)/i],
+  ['Meta', /\b(?:llama(?=[ ._-]|\d|$)|muse[ -]wonder\b)/i],
   ['xAI', /\bgrok(?=[ ._-]|\d|$)/i],
   ['Alibaba', /\b(?:qwen|qwq|qvq)(?=[ ._-]|\d|$)/i],
   ['DeepSeek', /\bdeep[ -]?seek(?=[ ._-]|\d|$)/i],
@@ -114,10 +114,10 @@ function mountOverview(boards) {
     const modelQ = ui('model').value.trim().toLowerCase();
     const benchQ = ui('bench').value.trim().toLowerCase();
     const p = ui('provider').value;
-    const columns = data.columns.filter(({board}) => [board.name, board.category, translated(board,'category'), board.id].some(s => s.toLowerCase().includes(benchQ)));
+    const columns = data.columns.filter(({board}) => inSubject(board,activeSubject)&&[board.name, board.category, translated(board,'category'), board.id].some(s => s.toLowerCase().includes(benchQ)));
     let models = data.models.filter(m => (!p || p === m.provider) && [m.name,rowLabel(m.name)].some(n=>n.toLowerCase().includes(modelQ)));
     const covered = m => columns.filter(({board}) => m.cells.has(board.id)).length;
-    if (benchQ) models = models.filter(m => covered(m));
+    if (benchQ || activeSubject!=='all') models = models.filter(m => covered(m));
     const mode = ui('period').value || 'recent';
     const now = new Date(), today = now.toISOString().slice(0,10);
     const cutoff = overviewReleases.sixMonthsBefore(now);
@@ -174,11 +174,16 @@ function mountOverview(boards) {
     ui('window').hidden = !columns.length || !models.length;
     if(keepDetail===true && currentCell){const {board,model,entries}=currentCell;explain(board,model,entries,false);}
     else { detail.hidden = true;currentCell=null; }
-    ui('count').textContent = !columns.length ? T('没有匹配的基准。','No matching benchmarks.') : !models.length ? T('这组筛选没有可展示的模型成绩。','No model scores match these filters.') :
-      T('显示 ','Showing ') + models.length + T(' 个匹配配置 · ',' matching configurations · ') + columns.length + ' / ' + data.columns.length + T(' 套基准',' benchmarks');
+    const visibleIds = new Set(columns.map(({board})=>board.id));
+    const populated = new Set(models.flatMap(m=>[...m.cells.keys()].filter(id=>visibleIds.has(id)))).size;
+    const scoreCoverage=T(populated+' / '+columns.length+' 套基准有收录成绩',populated+' / '+columns.length+' benchmarks with reported scores');
+    const recentHint = mode==='recent' && populated<columns.length ? T('。切换「全部」可查看日期更早或待核实的配置。','. Choose All dates to see older or undated configurations.') : '';
+    ui('count').textContent = !columns.length ? T('没有匹配的基准。','No matching benchmarks.') :
+      T('显示 '+models.length+' 个配置','Showing '+models.length+' configurations')+' · '+scoreCoverage+recentHint;
   }
   for (const key of ['model','bench','provider','period']) ui(key).addEventListener(key==='model'||key==='bench'?'input':'change',render);
   document.addEventListener?.('ai4s-language',()=>render(true));
+  document.addEventListener?.('ai4s-subject',()=>render());
   render();
 }
 if (typeof document !== 'undefined' && typeof SCORES !== 'undefined') mountOverview(SCORES);

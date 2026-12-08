@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1412"><meta name="description" content="独立查看六十七套 AI4S 基准的官方成绩与评测设置。" data-en-content="Explore author-reported AI4S benchmark scores and evaluation settings."><title>AI4S 科研智能体榜单</title><link rel="stylesheet" href="./style.css"><script src="./data.js" defer></script><script src="./bench-details.js" defer></script><script src="./bench-locales.js" defer></script><script src="./i18n.js" defer></script><script src="./app.js" defer></script><script src="./releases.js" defer></script><script src="./overview.js" defer></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1412"><meta name="description" content="独立查看六十七套 AI4S 基准的官方成绩与评测设置。" data-en-content="Explore author-reported AI4S benchmark scores and evaluation settings."><title>AI4S 科研智能体榜单</title><link rel="stylesheet" href="./style.css"><script src="./data.js" defer></script><script src="./bench-details.js" defer></script><script src="./bench-locales.js" defer></script><script src="./i18n.js" defer></script><script src="./subjects.js" defer></script><script src="./app.js" defer></script><script src="./releases.js" defer></script><script src="./overview.js" defer></script></head>
 <body>
 <a class="skip" href="#overview" data-en="Skip to model overview">跳到模型总览</a>
 <header class="top"><div class="wrap top-inner"><a class="wordmark" href="./" aria-label="AI4S Leaderboard 主页" data-en-aria="AI4S Leaderboard home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M16 3 29 16 16 29 3 16ZM16 9l7 7-7 7-7-7Z"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg><span>AI4S<span class="muted"> / </span>BENCHMARKS</span></a><a class="repo" href="https://github.com/l1zp/awesome-ai4s-llm-benchmarks/tree/main" data-en="GitHub catalogue">GitHub 索引</a><div class="lang-picker" role="group" aria-label="显示语言" data-en-aria="Display language"><button id="lang-zh" type="button" lang="zh-CN" aria-pressed="true">中文</button><button id="lang-en" type="button" lang="en" aria-pressed="false">English</button></div></div></header>
@@ -19,6 +19,7 @@
 <div class="ov-controls toolbar">
 <label><span data-en="Provider">厂商</span> <select id="ov-provider"><option value="" data-en="All providers">全部厂商</option></select></label>
 <label><span data-en="Model">模型</span> <input type="search" id="ov-model" placeholder="如 GPT-5.5、Gemini" data-en-placeholder="e.g. GPT-5.5 or Gemini"></label>
+<label><span data-en="Subject">学科</span> <select id="ov-subject"></select></label>
 <label><span data-en="Benchmark">基准</span> <input type="search" id="ov-bench" placeholder="名称或类别" data-en-placeholder="Name or category"></label>
 <label><span data-en="Release date">发布日期</span> <select id="ov-period"><option value="recent" selected data-en="Past six months">近半年</option><option value="all" data-en="All dates">全部</option><option value="unknown" data-en="Unverified dates">日期待核实</option></select></label>
 </div>
@@ -32,11 +33,13 @@
 </section>
 <section class="board" id="board" aria-labelledby="board-title">
 <div class="section-top"><div><p class="eyebrow" data-en="BENCHMARK EXPLORER">单项榜单</p><h2 id="board-title" data-en="Choose a benchmark">选择一个评测</h2></div><p class="badge" data-en="No cross-benchmark total">不做跨榜总分</p></div>
+<div id="subject-chips" class="subject-chips" role="group" aria-label="按学科筛选" data-en-aria="Filter by subject"></div>
+<p class="subject-help" data-en="A benchmark can belong to more than one subject. This filter also applies to the model overview.">一个基准可以属于多个学科；此处筛选与模型总览同步。</p>
 <nav id="tabs" class="tabs" aria-label="选择基准" data-en-aria="Choose a benchmark"></nav>
 <section class="panel" aria-labelledby="track-title">
 <div class="panel-head"><div><p id="track-scope" class="scope"></p><h3 id="track-title"></h3></div><a id="source" class="source"></a></div>
 <section class="bench-detail" id="bench-detail" aria-labelledby="bench-detail-title">
-<div class="bench-detail-top"><div><p class="eyebrow" data-en="BENCHMARK PROFILE">评测概况</p><h4 id="bench-detail-title" data-en="Benchmark profile">基准简介</h4></div><a class="ov-next" href="#track-results" data-en="Jump to results ↓">跳到成绩 ↓</a></div>
+<div class="bench-detail-top"><div><p class="eyebrow" data-en="BENCHMARK PROFILE">评测概况</p><h4 id="bench-detail-title" data-en="Benchmark profile">基准简介</h4><div id="bench-subjects" class="bench-subjects" aria-label="基准学科" data-en-aria="Benchmark subjects"></div></div><a class="ov-next" href="#track-results" data-en="Jump to results ↓">跳到成绩 ↓</a></div>
 <dl class="bench-facts">
 <div><dt data-en="What it measures">测什么</dt><dd id="bench-focus"></dd></div>
 <div><dt data-en="Tasks and scope">任务与规模</dt><dd id="bench-data"></dd></div>
