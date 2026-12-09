@@ -1923,81 +1923,81 @@ const BENCH_DETAILS = {
   "mutabenchprotein": {
     "focus": "评估通用 LLM 与蛋白质专项模型在零样本设定下预测蛋白质变体效应的能力。",
     "scope": "来自 ProteinGym 等 assay；官方 matched 对照为 17 个 assay、每个 250 条 query，以符号 Spearman 相关为主指标。",
-    "access": "",
+    "access": "作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。",
     "en": {
       "focus": "General-purpose language models predict variant effects across molecular systems",
       "scope": "Zero-shot / few-shot / multi-round comparison of general-purpose LLMs and specialist predictors on protein and RNA variant effects, molecular interactions (protein–protein / RNA / DNA / ligand), and small-molecule ADMET. Official leaderboard ships audited matched-cohort scores.",
-      "access": ""
+      "access": "Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."
     }
   },
   "mutabenchrna": {
     "focus": "评估通用 LLM 与 RNA 序列专项模型在零样本设定下预测 RNA 变体效应的能力。",
     "scope": "来自 RNAGym 等 assay；官方 matched 对照为 28 个 assay、每个 250 条 query，以符号 Spearman 相关为主指标。",
-    "access": "",
+    "access": "作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。",
     "en": {
       "focus": "General-purpose language models predict variant effects across molecular systems",
       "scope": "Zero-shot / few-shot / multi-round comparison of general-purpose LLMs and specialist predictors on protein and RNA variant effects, molecular interactions (protein–protein / RNA / DNA / ligand), and small-molecule ADMET. Official leaderboard ships audited matched-cohort scores.",
-      "access": ""
+      "access": "Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."
     }
   },
   "mutabenchadmetcls": {
     "focus": "评估通用 LLM 在零样本设定下预测小分子 ADMET 分类端点的能力。",
     "scope": "来自 Therapeutics Data Commons；官方对照为 10 个 endpoint 的官方测试集，以 AUROC 为主指标；LLM 为 CR3，基线为端点监督模型。",
-    "access": "",
+    "access": "作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。",
     "en": {
       "focus": "General-purpose language models predict variant effects across molecular systems",
       "scope": "Zero-shot / few-shot / multi-round comparison of general-purpose LLMs and specialist predictors on protein and RNA variant effects, molecular interactions (protein–protein / RNA / DNA / ligand), and small-molecule ADMET. Official leaderboard ships audited matched-cohort scores.",
-      "access": ""
+      "access": "Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."
     }
   },
   "mutabenchadmetreg": {
     "focus": "评估通用 LLM 在零样本设定下预测小分子 ADMET 回归端点的能力。",
     "scope": "来自 Therapeutics Data Commons；官方对照为 8 个 endpoint 的官方测试集，以符号 Spearman 相关为主指标；LLM 为 CR3，基线为端点监督模型。",
-    "access": "",
+    "access": "作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。",
     "en": {
       "focus": "General-purpose language models predict variant effects across molecular systems",
       "scope": "Zero-shot / few-shot / multi-round comparison of general-purpose LLMs and specialist predictors on protein and RNA variant effects, molecular interactions (protein–protein / RNA / DNA / ligand), and small-molecule ADMET. Official leaderboard ships audited matched-cohort scores.",
-      "access": ""
+      "access": "Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."
     }
   },
   "mutabenchppi": {
     "focus": "评估通用 LLM 在零样本设定下预测蛋白质–蛋白质结合变体效应的能力。",
     "scope": "数据来自 AbAgym / BindingGYM 等；官方 matched 对照为 5 个 assay、每个 250 条 query，以符号 Spearman 相关为主指标。",
-    "access": "",
+    "access": "作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。",
     "en": {
       "focus": "General-purpose language models predict variant effects across molecular systems",
       "scope": "Zero-shot / few-shot / multi-round comparison of general-purpose LLMs and specialist predictors on protein and RNA variant effects, molecular interactions (protein–protein / RNA / DNA / ligand), and small-molecule ADMET. Official leaderboard ships audited matched-cohort scores.",
-      "access": ""
+      "access": "Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."
     }
   },
   "mutabenchprna": {
     "focus": "评估通用 LLM 在零样本设定下预测蛋白质–RNA 结合变体效应的能力。",
     "scope": "数据来自 Nabe 等；官方 matched 对照为 7 个 assay、每个 10 条 query，以符号 Spearman 相关为主指标。",
-    "access": "",
+    "access": "作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。",
     "en": {
       "focus": "General-purpose language models predict variant effects across molecular systems",
       "scope": "Zero-shot / few-shot / multi-round comparison of general-purpose LLMs and specialist predictors on protein and RNA variant effects, molecular interactions (protein–protein / RNA / DNA / ligand), and small-molecule ADMET. Official leaderboard ships audited matched-cohort scores.",
-      "access": ""
+      "access": "Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."
     }
   },
   "mutabenchpdna": {
     "focus": "评估通用 LLM 在零样本设定下预测蛋白质–DNA 结合变体效应的能力。",
     "scope": "数据来自 Nabe 等；官方 matched 对照为 15 个 assay、每个 10 条 query，以符号 Spearman 相关为主指标。",
-    "access": "",
+    "access": "作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。",
     "en": {
       "focus": "General-purpose language models predict variant effects across molecular systems",
       "scope": "Zero-shot / few-shot / multi-round comparison of general-purpose LLMs and specialist predictors on protein and RNA variant effects, molecular interactions (protein–protein / RNA / DNA / ligand), and small-molecule ADMET. Official leaderboard ships audited matched-cohort scores.",
-      "access": ""
+      "access": "Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."
     }
   },
   "mutabenchplig": {
     "focus": "评估通用 LLM 在零样本设定下预测蛋白质–配体结合变体效应的能力。",
     "scope": "数据来自 Platinum 等；官方 matched 对照为 4 个 assay、每个 10 条 query，以符号 Spearman 相关为主指标。",
-    "access": "",
+    "access": "作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。",
     "en": {
       "focus": "General-purpose language models predict variant effects across molecular systems",
       "scope": "Zero-shot / few-shot / multi-round comparison of general-purpose LLMs and specialist predictors on protein and RNA variant effects, molecular interactions (protein–protein / RNA / DNA / ligand), and small-molecule ADMET. Official leaderboard ships audited matched-cohort scores.",
-      "access": ""
+      "access": "Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."
     }
   }
 };

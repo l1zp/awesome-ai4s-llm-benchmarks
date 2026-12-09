@@ -232,7 +232,7 @@ for (const score of scores) {
   const explicitAccess = {
     tbscience:['0.1 版任务有公开发布。这里展示首发公告的成绩，不将持续更新的 Harbor 榜单或独立测试混入。','The 0.1 task release is public. Scores here are from the launch announcement, not the rolling Harbor leaderboard or separate evaluations.'],
     critpt:['作者公开了数据入口和评测代码。本页成绩来自 v2 榜单，不与论文早期数据版本混排。','The authors provide a public data release and evaluation code. This page uses the v2 leaderboard, not the paper’s earlier dataset.'],
-  }[score.id];
+  }[score.id] || (score.id.startsWith('mutabench') ? ["作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。","Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."] : null);
   const accessEn = explicitAccess?.[1] || (custom && score.id === 'anew' ? 'Author results come from the private 50-task study, not the gated 10-task example set or an independent rerun.' :
     custom && score.id === 'scienceqa' ? 'The author site and mirror disagree on license terms. Do not assume commercial use is authorized.' :
     base.access.includes('受限') ? 'The catalogue marks the dataset as gated. Provider access requirements apply.' :

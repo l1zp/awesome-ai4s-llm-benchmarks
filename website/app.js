@@ -26,6 +26,19 @@ function renderBenchProfile(){
   el('note').textContent=translated(d,'note');
   el('metric').replaceChildren(...translated(d,'metrics').map((label,i)=>{const n=make('option',label);n.value=i;return n;}));
 }
+function inputLabel(input){
+  const zhInputs={
+    'Sequence + MSA + structure':'序列 + 多序列比对 + 结构',
+    'Sequence + structure':'序列 + 结构',
+    'Sequence':'序列',
+    'Sequence + MSA':'序列 + 多序列比对',
+    'SMILES + 3D':'SMILES + 三维信息',
+    'SMILES-derived 2D':'从 SMILES 提取的二维表示',
+    'structure':'结构',
+    'MSA':'多序列比对',
+  };
+  return input ? T(zhInputs[input]||input,input) : '—';
+}
 function draw(){
   const d=view,q=el('query').value.trim().toLowerCase();
   const unit=d.units[metric], metrics=translated(d,'metrics');
@@ -46,6 +59,7 @@ function draw(){
   if(d.id!=='stem')th(T('名次','Rank'));
   th(d.id==='stem'?T('学科','Discipline'):T('模型','Model')+(d.id==='delta'?T(' + 框架',' + harness'):''));
   metrics.forEach((name,i)=>{const h=th(undefined,'num');if(i===metric)h.setAttribute('aria-sort',ascending?'ascending':'descending');const b=make('button',name+(i===metric?(ascending?' ↑':' ↓'):''));b.type='button';b.onclick=()=>{asc=i===metric?!asc:false;metric=i;draw();el('head').querySelectorAll('button')[i].focus();};h.append(b);});
+  if(d.inputColumn)th(T('输入配置','Input configuration'));
   if(d.id==='delta')th(T('95% 置信区间','95% confidence interval'),'num');
   el('head').replaceChildren(head);
   let lastG=null;
@@ -53,6 +67,7 @@ function draw(){
     const tr=make('tr');if(d.id!=='stem')tr.append(make('td',String(ranks.get(r)),ranks.get(r)===1?'rank winner':'rank'));
     const name=make('th',rowLabel(r[0]),'model');name.scope='row';tr.append(name);
     r[1].forEach((v,i)=>{const td=make('td',fmt(d,v,i),'num'+(i===metric&&ranks.get(r)===1?' winner':''));if(r[2][i])td.append(make('span',r[2][i],'subval'));if((d.id==='sciexam'||d.pm)&&i===0&&r[3])td.append(make('span','± '+r[3]+(d.pmLabel===undefined?' SE':d.pmLabel),'subval'));tr.append(td);});
+    if(d.inputColumn)tr.append(make('td',inputLabel(r[5])));
     if(d.id==='delta')tr.append(make('td',r[3],'num'));out.push(tr);return out;});
   if(!rows.length){const tr=make('tr'),td=make('td',T('没有匹配项，换个关键词试试。','No matching results. Try a different search.'),'empty');td.colSpan=head.children.length;tr.append(td);rows=[tr];}
   el('rows').replaceChildren(...rows);
