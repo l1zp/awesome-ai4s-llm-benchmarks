@@ -22,6 +22,18 @@ const BENCH_SUITES = [
       ]},
     ],
   },
+  {
+    id:'hybiobench', name:'HyBioBench',
+    subtitle:['生命科学科研智能体','Life-science research agents'],
+    groups:[
+      {id:'e2e', label:['端到端科研（13 个任务）','End-to-end research (13 tasks)'], children:[
+        ['hybiobenche2e','单次运行通过率','Single-run pass rate'],
+      ]},
+      {id:'specialized', label:['专项任务（6 个任务）','Specialized tasks (6 tasks)'], children:[
+        ['hybiobenchspecialized','各任务连续指标','Per-task continuous metrics'],
+      ]},
+    ],
+  },
 ];
 const SUITE_MEMBERS = new Map(BENCH_SUITES.flatMap(suite=>suite.groups.flatMap(group=>
   group.children.map(([id,zh,en])=>[id,{suite,group,label:[zh,en]}])

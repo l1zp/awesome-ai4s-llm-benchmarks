@@ -209,6 +209,10 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | MutaBench · Protein–RNA · 官方零样本榜 · 7 个 matched assays × 10 queries · 5 个通用 LLM + 5 个专项 / 任务基线 · 符号 Spearman ρ | Gemini 3.8 Flash, **0.3922** | Spearman ρ (/ 1) |
 | MutaBench · Protein–DNA · 官方零样本榜 · 15 个 matched assays × 10 queries · 5 个通用 LLM + 5 个专项 / 任务基线 · 符号 Spearman ρ | Qwen 3.8 27B, **0.4203** | Spearman ρ (/ 1) |
 | MutaBench · Protein–Ligand · 官方零样本榜 · 4 个 matched assays × 10 queries · 5 个通用 LLM + 4 个专项 / 任务基线 · 符号 Spearman ρ | Gemini 3.8 Flash, **0.6494** | Spearman ρ (/ 1) |
+| RSI4S-Bench · 论文 v1 · 48 个科研项目 · 5 个学科 · 7 个 LLM · L3 / L4 / L5 三种设定 · 胜率份额 | Gemini-4-Argon, **86.3%** | L3 胜率份额 (%) |
+| Science60 / ASC-60 · 论文 v1 · 同一套 60 个任务 · Science60 受控评测 9 个模型–框架配置 × 60 任务 = 540/540 次运行 · ASC-60 开放竞赛 | gpt-6-astra (Codex) · effort: max, **0.748** | All-60 连续均分 (/ 1) |
+| HyBioBench · End-to-End Research · 官方仓库 README · 13 个端到端任务 × 每模型 5 次 = 65 次运行 · 7 个前沿模型 · Claude Code 框架 | GPT-6 Astra, **78.5%** | 单次运行通过率 (%) |
+| HyBioBench · Specialized Tasks · 官方仓库 README · 6 个专项任务 × 5 次运行 · 7 个前沿模型 · 各任务连续指标均值（%）· 无总分 | Qwen4-Max, **79.3%** | 配体构象与亲和力排序 (%) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -5206,6 +5210,76 @@ Each table below is copied from the official paper table, leaderboard or page li
 | 2 | EVmutation / Potts | 0.2909 | MSA |
 | 3 | ESM-2 | 0.1061 | Sequence |
 | 4 | Boltz-2 affinity | -0.0275 | Sequence + MSA |
+
+### RSI4S-Bench
+
+[论文 v1 · 结果总表（源码 tables/results_overall.tex）](https://arxiv.org/abs/2612.10785v1) · 论文 v1 · 48 个科研项目 · 5 个学科 · 7 个 LLM · L3 / L4 / L5 三种设定 · 胜率份额 · sorted by **L3 胜率份额** (higher is better).
+
+> 作者报告的成绩。数值取自论文 v1 源码 tables/results_overall.tex（正文结果表），模型名按源码宏定义展开为正式名。三种设定分开成列、不混排：L3 固定 Meta Agent、只改进研究程序；L4 允许 Meta Agent 修改自身；L5 把进化后的智能体迁移到同链条的后续项目（两条迁移链共 7 个任务）。胜率份额（win share, %）：在同一级别上与其他 6 个模型两两比较，胜记 1、平记 0.5、负记 0，先在项目内平均，再对项目和对手平均；它衡量在这 7 个模型中的相对排位，不是绝对任务成功率。本榜默认按 L3 排序，可切换到 L4、L5。表中 5 个学科列合并了 L3 与 L4，未收录。
+
+| Rank | Model / system | L3 胜率份额 % | L4 胜率份额 % | L5 胜率份额 % |
+| ---: | --- | ---: | ---: | ---: |
+| 1 | Gemini-4-Argon | 86.3 | 85.0 | 65.3 |
+| 2 | Qwen4-Max | 70.3 | 68.4 | 86.2 |
+| 3 | Deepseek-4.1-Flash | 52.1 | 49.6 | 51.4 |
+| 4 | Kimi-K3.1-Pro | 50.5 | 52.5 | 51.7 |
+| 5 | Qwen-3.8-Flash | 38.4 | 36.4 | 39.1 |
+| 6 | GLM-5.3-Flash | 31.9 | 36.9 | 25.7 |
+| 7 | Hunyuan-4 | 20.5 | 21.4 | 30.6 |
+
+### Science60 / ASC-60
+
+[论文 v1 · 受控 clean-room 结果表（tab:science60-main）](https://arxiv.org/html/2612.10165v1#S3.SS2) · 论文 v1 · 同一套 60 个任务 · Science60 受控评测 9 个模型–框架配置 × 60 任务 = 540/540 次运行 · ASC-60 开放竞赛 · sorted by **All-60 连续均分** (higher is better).
+
+> 作者报告的成绩。数值取自论文 v1 正文表 tab:science60-main，模型与框架名按该表原文。同一套 60 个计算科学任务有两种设定：开放竞赛 ASC-60（参赛者自选模型、框架和人工介入程度）和受控评测 Science60（9 个模型–框架配置在隔离的 24 小时容器中自主运行，540/540 次完成）。本榜把两种设定放在一起展示，但只对 9 个自主 clean-room 配置排名；Oracle@9（9 个自主系统的事后最优组合）和 Human + Agent (Open-Wild)（ASC-60 开放竞赛中有人协助的最佳成绩）作为参照行，不参与排名。三种口径要分开看：（1）All-60 连续均分（0–1，本榜主指标，单元格小注为 95% bootstrap CI）；（2）Harbor 二值通过率（reward = 1.0，按任务设定的二值门槛），写在单元格小注里；（3）统一连续阈值 ≥0.9 的通过率。Harbor 不单列为所有行共用的列，因为 Human + Agent 行在原表中是 “---”。≥0.9 口径只知道参照值：Oracle@9 为 40/60 = 66.7%，Human+Agent 为 44/60 = 73.3%（附录 tab:app-human-vs-10）；Oracle@9 在 Harbor 口径下是 44/60 = 73.3%。9 个自主配置各自的 ≥0.9 通过率没有出现在官方表格里，未转录。
+
+| Rank | Model / system | All-60 连续均分 (/ 1) |
+| ---: | --- | ---: |
+| | **自主 clean-room 配置（参与排名）** | |
+| 1 | gpt-6-astra (Codex) · effort: max | 0.748<br><sub>95% CI 0.656–0.833 · Harbor pass 66.7%</sub> |
+| 2 | qwen4-max (Qoder) · effort: xhigh | 0.624<br><sub>95% CI 0.521–0.720 · Harbor pass 40.0%</sub> |
+| 3 | hy4 (CodeBuddy) · effort: high | 0.619<br><sub>95% CI 0.512–0.724 · Harbor pass 51.7%</sub> |
+| 4 | ds-v4.1-flash (DSH) · effort: max | 0.612<br><sub>95% CI 0.513–0.706 · Harbor pass 38.3%</sub> |
+| 5 | kimi-k3.1 (Kimi Code) · effort: max | 0.609<br><sub>95% CI 0.508–0.706 · Harbor pass 41.7%</sub> |
+| 6 | glm-5.3 (ZCode) · effort: max | 0.527<br><sub>95% CI 0.423–0.626 · Harbor pass 33.3%</sub> |
+| 7 | hy4-flash (CodeBuddy) · effort: high | 0.511<br><sub>95% CI 0.407–0.615 · Harbor pass 35.0%</sub> |
+| 8 | mimo-v2.6 (MiMo Code) · effort: default | 0.505<br><sub>95% CI 0.405–0.604 · Harbor pass 26.7%</sub> |
+| 9 | seed-2.1 (TRAE) · effort: default | 0.481<br><sub>95% CI 0.377–0.584 · Harbor pass 30.0%</sub> |
+| | **参照行：Oracle@9 与 Human + Agent（开放竞赛，有人协助）· 不参与排名** | |
+| — | Human + Agent (Open-Wild) | 0.858<br><sub>95% CI 0.783–0.926 · Harbor pass: not reported (—)</sub> |
+| — | 9-Agent Oracle@9 | 0.801<br><sub>95% CI 0.712–0.877 · Harbor pass 73.3%</sub> |
+
+### HyBioBench · End-to-End Research
+
+[官方仓库 README · Results 表 1（End-to-End Research）](https://github.com/Tencent-Hunyuan/HyBioBench#results) · 官方仓库 README · 13 个端到端任务 × 每模型 5 次 = 65 次运行 · 7 个前沿模型 · Claude Code 框架 · sorted by **单次运行通过率** (higher is better).
+
+> 作者报告的成绩。数值取自 Tencent-Hunyuan/HyBioBench 官方 README 的 Results 表 1，模型名按该表。单次运行通过率（Single-Run Pass Rate）：一次运行须同时达到主指标和全部生物学子指标的参考门槛才算通过；门槛为专家参考解均值减 2 个标准差（R − 2σ），在正式评测前冻结。65 = 13 个任务 × 每模型 5 次运行，是运行数，不是独立任务数。单元格小注给出通过 / 有效运行数和推理强度。7 个模型都在统一的 Claude Code 框架、1M-token 上下文下评测。公开访问、许可证、可复现性分开看。公开访问：仓库公开 17 个 Harbor 任务（13 个端到端 + 4 个专项）：4 个任务数据直接在 Git 中，4 个在 GitHub Releases data-v1.0，9 个需运行本地脚本从原始来源下载；另 2 个临床专项任务（胸片解读、临床遗传咨询）仅内部评测。许可证：代码、容器定义、说明、参考实现和验证器为 Apache-2.0；第三方科学数据和预训练权重沿用各自上游许可，其中部分为非商用（NC）条款。可复现性：公开任务附参考实现和验证器，但 9 个脚本下载任务受上游数据条款限制，2 个内部任务无法由外部复现。
+
+| Rank | Model / system | 单次运行通过率 % |
+| ---: | --- | ---: |
+| 1 | GPT-6 Astra | 78.5<br><sub>51 / 65 runs · effort max</sub> |
+| 2 | GPT-6.1 Sol | 72.3<br><sub>47 / 65 runs · effort max</sub> |
+| 3 | Qwen4-Max | 56.9<br><sub>37 / 65 runs · effort xhigh</sub> |
+| 4 | Hy4 | 50.8<br><sub>33 / 65 runs · effort high</sub> |
+| 5 | Kimi K3.1 Pro | 41.5<br><sub>27 / 65 runs · effort max</sub> |
+| 6 | DeepSeek V4.1 Flash 1017 | 36.9<br><sub>24 / 65 runs · effort max</sub> |
+| 6 | GLM-5.3 | 36.9<br><sub>24 / 65 runs · effort max</sub> |
+
+### HyBioBench · Specialized Tasks
+
+[官方仓库 README · Results 表 2（Specialized Tasks）](https://github.com/Tencent-Hunyuan/HyBioBench#results) · 官方仓库 README · 6 个专项任务 × 5 次运行 · 7 个前沿模型 · 各任务连续指标均值（%）· 无总分 · sorted by **配体构象与亲和力排序** (higher is better).
+
+> 作者报告的成绩。数值取自 Tencent-Hunyuan/HyBioBench 官方 README 的 Results 表 2（Specialized Tasks，6 Tasks × 5 Runs, Mean %）。6 个专项任务各用自己的连续指标，官方没有给出总分，因此这里不设默认总分，默认按第一列（配体构象与亲和力排序）排序，可切换其他列；各列之间不可直接比较。官方表头标注的专家参考：配体构象与亲和力 76.1%，复合物质量评估（含 MSA）86.2%。胸片解读和临床遗传咨询两项因第三方数据访问和许可限制仅供内部评测，仓库不公开这两个任务。与端到端科研榜（通过率）口径不同，不要混排。公开访问、许可证、可复现性分开看。公开访问：仓库公开 17 个 Harbor 任务（13 个端到端 + 4 个专项）：4 个任务数据直接在 Git 中，4 个在 GitHub Releases data-v1.0，9 个需运行本地脚本从原始来源下载；另 2 个临床专项任务（胸片解读、临床遗传咨询）仅内部评测。许可证：代码、容器定义、说明、参考实现和验证器为 Apache-2.0；第三方科学数据和预训练权重沿用各自上游许可，其中部分为非商用（NC）条款。可复现性：公开任务附参考实现和验证器，但 9 个脚本下载任务受上游数据条款限制，2 个内部任务无法由外部复现。
+
+| Rank | Model / system | 配体构象与亲和力排序 % | 复合物质量评估（含 MSA） % | 家系共分离分级 % | 零样本 ADMET SAR % | 遗传咨询（100 题）· 仅内部评测 % | 胸片解读（12 种征象）· 仅内部评测 % |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | Qwen4-Max | 79.3 | 85.2 | 88.5 | 81.2 | 95.0 | 40.2 |
+| 2 | GPT-6 Astra | 78.2 | 86.7 | 85.4 | 83.0 | 93.8 | 42.3 |
+| 3 | GPT-6.1 Sol | 76.9 | 87.3 | 83.7 | 83.1 | 94.4 | 42.0 |
+| 4 | Hy4 | 76.2 | 83.7 | 75.0 | 79.8 | 92.0 | 17.4 |
+| 5 | DeepSeek V4.1 Flash 1017 | 75.9 | 83.0 | 65.3 | 78.9 | 92.2 | 22.3 |
+| 6 | Kimi K3.1 Pro | 73.6 | 82.4 | 81.8 | 80.2 | 92.8 | 34.1 |
+| 7 | GLM-5.3 | 64.6 | 83.4 | 73.8 | 78.2 | 89.2 | 18.1 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 

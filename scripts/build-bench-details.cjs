@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const source = p => fs.readFileSync(path.join(root,p),'utf8');
 const scores = JSON.parse(source('website/data.js').trim().replace(/^const SCORES\s*=\s*/, '').replace(/;$/, ''));
-const aliases = {tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench'};
+const aliases = {tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
 const catalogue = new Map(source('README.md').split(/\r?\n/).flatMap(line => {
   const m = /^\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/.exec(line);
   if (!m) return [];
@@ -217,6 +217,10 @@ const zhOther = {
   charxiv:['考察多模态模型理解真实科研论文图表的能力，分描述题和推理题。', '2,323 张取自 arXiv 论文的图表；本页为论文验证集主表的 24 个 MLLM。'],
   emma:['考察数学、物理、化学和代码中必须结合图像才能完成的多模态推理。', '全集 2,788 题，另有 400 题的 EMMA-mini；本页为论文主表，分直接作答、CoT 与推理模型。'],
   seephys:['考察基于图像的物理推理，从初中到博士资格考试多个层级。', '覆盖 7 个物理领域、21 类图表；本页按 8 个知识层级列出 9 个 LLM 与 19 个 MLLM。'],
+  rsi4sbench:['评估科研智能体在科学研究任务上的递归自我改进（RSI）能力：改进研究程序、修改自身的改进机制，以及跨项目迁移。','48 个科研项目，覆盖生命科学、化学、材料、环境与能源、医学与公共卫生 5 个学科；本页为论文 v1 结果表中 7 个 LLM 在 L3 / L4 / L5 三种设定下的胜率份额。'],
+  science60:['评估智能体在计算科学任务上的自主能力，并比较开放竞赛中有人协助的成绩。','同一套 60 个任务的两种设定：Science60 受控 clean-room 评测（9 个模型–框架配置 × 60 任务 = 540/540 次运行）和 ASC-60 开放竞赛；本页只对 9 个自主配置排名，Oracle@9 与 Human + Agent 为不参与排名的参照行。'],
+  hybiobenche2e:['评估 AI 智能体完成真实、端到端生命科学科研问题的能力。','19 个任务中的 13 个端到端科研任务；主榜为 13 个任务 × 每模型 5 次 = 65 次运行（65 是运行数，不是独立任务数），7 个前沿模型。'],
+  hybiobenchspecialized:['评估 AI 智能体在 6 个生命科学专项任务上的表现，各任务使用自己的连续指标。','6 个专项任务 × 5 次运行，7 个前沿模型；官方没有总分。胸片解读和临床遗传咨询两项仅内部评测。'],
   biobasicsbench:['评估智能体解读原始湿实验数据、发现错误并判断证据是否足以支持结论的能力。', '100 项日常湿实验任务，覆盖 5 个领域，按专家评分细则给部分分；本页为官方 xhigh 推理强度下的 7 个模型。'],
   frontierexperiment:['评估前沿模型与智能体在实验设计、方案规划和数据分析全流程中的表现。', '100 条实验记录、16 个场景，覆盖化学、生命科学、材料与物理；本页为官方榜在 56 条共同完成记录上的 18 个智能体。'],
   chempaperbench:['评估 LLM、RAG 和多智能体系统基于化学文献的多步推理。', '376 道专家核验题，来自 9 个化学子领域的真实论文，分 3 个复杂度等级。'],
@@ -232,7 +236,7 @@ for (const score of scores) {
   const explicitAccess = {
     tbscience:['0.1 版任务有公开发布。这里展示首发公告的成绩，不将持续更新的 Harbor 榜单或独立测试混入。','The 0.1 task release is public. Scores here are from the launch announcement, not the rolling Harbor leaderboard or separate evaluations.'],
     critpt:['作者公开了数据入口和评测代码。本页成绩来自 v2 榜单，不与论文早期数据版本混排。','The authors provide a public data release and evaluation code. This page uses the v2 leaderboard, not the paper’s earlier dataset.'],
-  }[score.id] || (score.id.startsWith('mutabench') ? ["作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。","Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."] : null);
+  }[score.id] || (['hybiobenche2e','hybiobenchspecialized'].includes(score.id) ? ["公开访问：17 个任务公开（4 个数据在 Git、4 个在 GitHub Releases data-v1.0、9 个需脚本从原始来源下载）；2 个临床专项任务仅内部评测。许可证：代码、容器和验证器为 Apache-2.0；第三方数据沿用上游许可，部分为非商用（NC）。可复现性：公开任务附参考实现与验证器，但脚本下载任务受上游条款限制，内部任务无法由外部复现。","Public access: 17 tasks are public (4 with data in Git, 4 via GitHub Releases data-v1.0, 9 rebuilt by scripts from the original sources); 2 clinical specialized tasks are internal only. License: code, containers and verifiers are Apache-2.0; third-party data keeps upstream terms, some non-commercial (NC). Reproducibility: public tasks ship reference implementations and verifiers, but script-built tasks depend on upstream terms and internal tasks cannot be reproduced externally."] : null) || (score.id === 'rsi4sbench' ? ["代码仓库公开（MIT；改自 HyperAgents 的文件为 CC BY-NC-SA 4.0）。数据在 ModelScope（purshow/RSI4S-Bench），仓库说明提到访问受限时需先登录；各任务源数据沿用上游条款。","The code repository is public (MIT; files adapted from HyperAgents are CC BY-NC-SA 4.0). Data is on ModelScope (purshow/RSI4S-Bench); the repository notes that restricted access requires logging in first. Each task’s source data keeps its upstream terms."] : null) || (score.id === 'science60' ? ["论文写明计划公开 540 次受控运行的轨迹、任务说明和评测脚本；截至论文 v1 未核实到公开的任务数据或代码入口。平台：play.bohrium.com。","The paper says it plans to release the 540 controlled-run trajectories, task specifications and evaluation scripts; no public task data or code entry was verified as of paper v1. Platform: play.bohrium.com."] : null) || (score.id.startsWith('mutabench') ? ["作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。","Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."] : null);
   const accessEn = explicitAccess?.[1] || (custom && score.id === 'anew' ? 'Author results come from the private 50-task study, not the gated 10-task example set or an independent rerun.' :
     custom && score.id === 'scienceqa' ? 'The author site and mirror disagree on license terms. Do not assume commercial use is authorized.' :
     base.access.includes('受限') ? 'The catalogue marks the dataset as gated. Provider access requirements apply.' :
