@@ -1999,5 +1999,45 @@ const BENCH_DETAILS = {
       "scope": "Zero-shot / few-shot / multi-round comparison of general-purpose LLMs and specialist predictors on protein and RNA variant effects, molecular interactions (protein–protein / RNA / DNA / ligand), and small-molecule ADMET. Official leaderboard ships audited matched-cohort scores.",
       "access": "Aggregate scores are public. The processed inputs and evaluation labels require approved access under the authors’ terms."
     }
+  },
+  "rsi4sbench": {
+    "focus": "评估科研智能体在科学研究任务上的递归自我改进（RSI）能力：改进研究程序、修改自身的改进机制，以及跨项目迁移。",
+    "scope": "48 个科研项目，覆盖生命科学、化学、材料、环境与能源、医学与公共卫生 5 个学科；本页为论文 v1 结果表中 7 个 LLM 在 L3 / L4 / L5 三种设定下的胜率份额。",
+    "access": "代码仓库公开（MIT；改自 HyperAgents 的文件为 CC BY-NC-SA 4.0）。数据在 ModelScope（purshow/RSI4S-Bench），仓库说明提到访问受限时需先登录；各任务源数据沿用上游条款。",
+    "en": {
+      "focus": "Recursive self-improvement (RSI) of research agents across scientific research projects (PKU Yuan Group)",
+      "scope": "48 research projects curated from studies in Nature-family and other leading journals, spanning five domains: life sciences (16), chemistry (11), medicine and public health (9), environment and energy (7) and materials science (5). Three autonomous levels: improving the research program under a fixed Meta Agent (L3), letting the Meta Agent modify itself (L4), and transferring evolved agents to later projects in a chain (L5). Seven LLMs are compared by pairwise win share; the authors report no consistent net gain from self-modification (L4 vs L3).",
+      "access": "The code repository is public (MIT; files adapted from HyperAgents are CC BY-NC-SA 4.0). Data is on ModelScope (purshow/RSI4S-Bench); the repository notes that restricted access requires logging in first. Each task’s source data keeps its upstream terms."
+    }
+  },
+  "science60": {
+    "focus": "评估智能体在计算科学任务上的自主能力，并比较开放竞赛中有人协助的成绩。",
+    "scope": "同一套 60 个任务的两种设定：Science60 受控 clean-room 评测（9 个模型–框架配置 × 60 任务 = 540/540 次运行）和 ASC-60 开放竞赛；本页只对 9 个自主配置排名，Oracle@9 与 Human + Agent 为不参与排名的参照行。",
+    "access": "论文写明计划公开 540 次受控运行的轨迹、任务说明和评测脚本；截至论文 v1 未核实到公开的任务数据或代码入口。平台：play.bohrium.com。",
+    "en": {
+      "focus": "Same 60 computational-science tasks in two settings: open-wild competition (ASC-60) and controlled clean-room evaluation (Science60)",
+      "scope": "60 expert-authored tasks across seven fields on the Agentic Science Playground platform. Science60: 9 model–harness configurations × 60 tasks = 540/540 completed autonomous runs in isolated 24-hour containers. ASC-60: six 24-hour competition rounds with unconstrained participation by agents and humans. The authors report a human delta: human-directed teams outscore the 9-agent mean.",
+      "access": "The paper says it plans to release the 540 controlled-run trajectories, task specifications and evaluation scripts; no public task data or code entry was verified as of paper v1. Platform: play.bohrium.com."
+    }
+  },
+  "hybiobenche2e": {
+    "focus": "评估 AI 智能体完成真实、端到端生命科学科研问题的能力。",
+    "scope": "19 个任务中的 13 个端到端科研任务；主榜为 13 个任务 × 每模型 5 次 = 65 次运行（65 是运行数，不是独立任务数），7 个前沿模型。",
+    "access": "公开访问：17 个任务公开（4 个数据在 Git、4 个在 GitHub Releases data-v1.0、9 个需脚本从原始来源下载）；2 个临床专项任务仅内部评测。许可证：代码、容器和验证器为 Apache-2.0；第三方数据沿用上游许可，部分为非商用（NC）。可复现性：公开任务附参考实现与验证器，但脚本下载任务受上游条款限制，内部任务无法由外部复现。",
+    "en": {
+      "focus": "AI agents on real-world end-to-end life science research (Tencent Hy and Tencent AI for Life Sciences Lab)",
+      "scope": "19 tasks: 13 end-to-end research assessments and 6 specialized assessments across five life-science domains. The main board reports 13 tasks × five runs per model; 65 is the number of runs, not independent tasks. Specialized tasks are scored on continuous task-specific metrics. Public access: 17 tasks are public (4 with data in Git, 4 via GitHub Releases `data-v1.0`, 9 rebuilt by local scripts from the original sources); 2 clinical specialized tasks are internal only. License: code, containers and verifiers Apache-2.0; third-party datasets keep their upstream terms, some non-commercial.",
+      "access": "Public access: 17 tasks are public (4 with data in Git, 4 via GitHub Releases data-v1.0, 9 rebuilt by scripts from the original sources); 2 clinical specialized tasks are internal only. License: code, containers and verifiers are Apache-2.0; third-party data keeps upstream terms, some non-commercial (NC). Reproducibility: public tasks ship reference implementations and verifiers, but script-built tasks depend on upstream terms and internal tasks cannot be reproduced externally."
+    }
+  },
+  "hybiobenchspecialized": {
+    "focus": "评估 AI 智能体在 6 个生命科学专项任务上的表现，各任务使用自己的连续指标。",
+    "scope": "6 个专项任务 × 5 次运行，7 个前沿模型；官方没有总分。胸片解读和临床遗传咨询两项仅内部评测。",
+    "access": "公开访问：17 个任务公开（4 个数据在 Git、4 个在 GitHub Releases data-v1.0、9 个需脚本从原始来源下载）；2 个临床专项任务仅内部评测。许可证：代码、容器和验证器为 Apache-2.0；第三方数据沿用上游许可，部分为非商用（NC）。可复现性：公开任务附参考实现与验证器，但脚本下载任务受上游条款限制，内部任务无法由外部复现。",
+    "en": {
+      "focus": "AI agents on real-world end-to-end life science research (Tencent Hy and Tencent AI for Life Sciences Lab)",
+      "scope": "19 tasks: 13 end-to-end research assessments and 6 specialized assessments across five life-science domains. The main board reports 13 tasks × five runs per model; 65 is the number of runs, not independent tasks. Specialized tasks are scored on continuous task-specific metrics. Public access: 17 tasks are public (4 with data in Git, 4 via GitHub Releases `data-v1.0`, 9 rebuilt by local scripts from the original sources); 2 clinical specialized tasks are internal only. License: code, containers and verifiers Apache-2.0; third-party datasets keep their upstream terms, some non-commercial.",
+      "access": "Public access: 17 tasks are public (4 with data in Git, 4 via GitHub Releases data-v1.0, 9 rebuilt by scripts from the original sources); 2 clinical specialized tasks are internal only. License: code, containers and verifiers are Apache-2.0; third-party data keeps upstream terms, some non-commercial (NC). Reproducibility: public tasks ship reference implementations and verifiers, but script-built tasks depend on upstream terms and internal tasks cannot be reproduced externally."
+    }
   }
 };

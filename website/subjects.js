@@ -179,6 +179,10 @@ const SUBJECT_TAGS = {
   mutabenchprna:'biology',
   mutabenchpdna:'biology',
   mutabenchplig:'biology',
+  rsi4sbench:'biology chemistry materials earth health',
+  science60:'general physics chemistry materials biology math engineering',
+  hybiobenche2e:'biology health',
+  hybiobenchspecialized:'biology health',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }

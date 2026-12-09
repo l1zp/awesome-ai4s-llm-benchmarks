@@ -6,8 +6,10 @@
 const MODEL_RELEASES = [
   ['2026-11-18','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/','gemini 4 neon'],
   ['2026-11-17','https://openai.com/index/introducing-gpt-6-2-astra-sol/','gpt 6.2 astra','gpt 6.2 sol'],
+  ['2026-11-16','https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/','hy4 flash','hunyuan 4 flash'],
   ['2026-11-16','https://docs.qwencloud.com/developer-guides/getting-started/latest-model?date=2026-11-16','qwen4 max','qwen 4 max'],
   ['2026-11-09','https://www.anthropic.com/claude-fable-and-mythos-5-2','claude fable 5.2','claude mythos 5.2'],
+  ['2026-11-04','https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/','hy4','hunyuan 4'],
   ['2026-10-28','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/','gemini 4 carbon'],
   ['2026-10-23','https://www.kimi.com/code/docs/en/kimi-code/whats-new.html','kimi k3.1 pro'],
   ['2026-10-13','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/','gemini 4 argon'],

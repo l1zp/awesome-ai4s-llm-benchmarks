@@ -237,14 +237,14 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   select('ov-subject','biology');
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
   // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
-  // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8).
+  // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8). Issues #7–#9 add four boards (RSI4S-Bench, Science60, HyBioBench ×2; none has Anthropic rows in this view), so 69 boards are hidden (65 + 4).
   assert.equal(header.length,8);
   assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
   assert.ok(header.includes('tbscience')&&header.includes('biophysbridge'));
   assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(!header.includes('stem')&&!header.includes('frontier'));
   assert.equal(el('ov-body').children.length,14);
-  assert.match(el('ov-count').textContent,/隐藏 65/);
+  assert.match(el('ov-count').textContent,/隐藏 69/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');
@@ -417,4 +417,61 @@ test('matrix suite collapses to a coverage count, then shows original child scor
   assert.deepEqual(ids(),['mutabenchadmetcls','mutabenchadmetreg']);
   el('ov-provider').value='Anthropic';el('ov-provider').on.change();
   assert.deepEqual(ids(),[]);
+});
+
+test('issue #12: shorthand Hy/ds labels resolve per board and MiMo maps to Xiaomi',()=>{
+  const {models}=buildOverview(scores);
+  const expected={
+    science60:{
+      'hy4 (CodeBuddy) · effort: high':'Tencent',
+      'hy4-flash (CodeBuddy) · effort: high':'Tencent',
+      'ds-v4.1-flash (DSH) · effort: max':'DeepSeek',
+      'mimo-v2.6 (MiMo Code) · effort: default':'Xiaomi',
+    },
+    hybiobenche2e:{'Hy4':'Tencent'},
+    hybiobenchspecialized:{'Hy4':'Tencent'},
+  };
+  for (const [id,names] of Object.entries(expected)) for (const [name,provider] of Object.entries(names)) {
+    const model=models.find(m=>m.name===name&&m.cells.has(id));
+    assert.equal(model?.provider,provider,id+' / '+name);
+    assert.equal(model.cells.get(id)[0].row[0],name);
+  }
+  // Resolve the reported Hy configurations without guessing the unspecified MiMo variant.
+  assert.equal(models.find(m=>m.name==='ds-v4.1-flash (DSH) · effort: max').release?.date,'2026-09-10');
+  for(const [name,date] of [
+    ['hy4 (CodeBuddy) · effort: high','2026-11-04'],
+    ['hy4-flash (CodeBuddy) · effort: high','2026-11-16'],
+    ['Hy4','2026-11-04'],
+  ]) assert.equal(models.find(m=>m.name===name&&m.provider==='Tencent').release?.date,date,name);
+  assert.equal(models.find(m=>m.name==='mimo-v2.6 (MiMo Code) · effort: default').release,null);
+  assert.equal(findModelRelease('Hy4 experimental'),null);
+  assert.equal(findModelRelease('Hunyuan 4 Flash 20261201'),null);
+  // Global rules stay conservative: bare shorthand is not classified outside the mapped boards.
+  for (const name of ['hy4','Hy4','HY4','hy4-flash','ds-v4.1-flash']) assert.equal(modelProvider(name),null,name);
+  assert.equal(modelProvider('MiMo-V2.5'),'Xiaomi');
+  assert.equal(modelProvider('MiMo V2.6 Pro · Claude Code'),'Xiaomi');
+  assert.equal(modelProvider('MiMo-VL-7B-RL-2508'),'Xiaomi');
+  assert.equal(modelProvider('MiMo Audio 7B'),'Xiaomi');
+  assert.equal(modelProvider('MiMo Code'),null);
+  assert.equal(modelProvider('GPT-5 + MiMo Code'),'OpenAI');
+  assert.equal(modelProvider('Grok-4.7 · MiMo Code'),'xAI');
+
+  for (const lang of ['zh','en']) {
+    const {el}=page('#science60','?lang='+lang);
+    const select=(id,value)=>{el(id).value=value;el(id).on.change();};
+    assert.ok(el('ov-provider').children.some(o=>o.value==='Xiaomi'),'provider option Xiaomi');
+    // Tencent's dated configurations are visible with the default six-month filter.
+    select('ov-provider','Tencent');
+    const body=flat(el('ov-body'));
+    assert.match(body,/hy4 \(CodeBuddy\)/);
+    assert.match(body,/hy4-flash \(CodeBuddy\)/);
+    assert.match(body,/Hy4/);
+    select('ov-provider','Xiaomi');
+    assert.doesNotMatch(flat(el('ov-body')),/mimo-v2\.6 \(MiMo Code\)/);
+    select('ov-period','all');
+    assert.match(flat(el('ov-body')),/mimo-v2\.6 \(MiMo Code\)/);
+    select('ov-provider','DeepSeek');
+    assert.match(flat(el('ov-body')),/ds-v4\.1-flash \(DSH\)/);
+    if (lang==='en') assert.doesNotMatch(flat(el('ov-body'))+flat(el('ov-head'))+el('ov-count').textContent,/[\u4e00-\u9fff]/);
+  }
 });
