@@ -20,7 +20,8 @@ const MODEL_PROVIDERS = [
   ['NVIDIA', /\bnemotron(?=[ ._-]|\d|$)/i],
   ['Baidu', /\b(?:ernie|wenxin)(?=[ ._-]|\d|$)/i],
   ['Tencent', /\bhunyuan(?=[ ._-]|\d|$)/i],
-  ['Xiaomi', /\bmimo(?=[ ._-]|\d|$)/i],
+  // Match versioned model names, not the MiMo Code harness.
+  ['Xiaomi', /\bmimo[ ._-]*(?:v[ ._-]*\d|(?:(?:vl|audio)[ ._-]+)?\d+(?:\.\d+)?b\b)/i],
   ['Amazon', /\bnova[- ](?:pro|lite|micro|premier|act|\d)/i],
   ['Cohere', /\bcommand[ ._-]*r(?=[ ._+\-]|$)/i],
 ];

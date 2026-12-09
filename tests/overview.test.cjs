@@ -436,26 +436,39 @@ test('issue #12: shorthand Hy/ds labels resolve per board and MiMo maps to Xiaom
     assert.equal(model?.provider,provider,id+' / '+name);
     assert.equal(model.cells.get(id)[0].row[0],name);
   }
-  // The ds shorthand resolves to the verified DeepSeek V4.1 Flash release; the Hy labels stay unverified.
+  // Resolve the reported Hy configurations without guessing the unspecified MiMo variant.
   assert.equal(models.find(m=>m.name==='ds-v4.1-flash (DSH) · effort: max').release?.date,'2026-09-10');
-  for (const name of ['hy4 (CodeBuddy) · effort: high','hy4-flash (CodeBuddy) · effort: high','Hy4'])
-    assert.equal(models.find(m=>m.name===name&&m.provider==='Tencent').release,null,name);
+  for(const [name,date] of [
+    ['hy4 (CodeBuddy) · effort: high','2026-11-04'],
+    ['hy4-flash (CodeBuddy) · effort: high','2026-11-16'],
+    ['Hy4','2026-11-04'],
+  ]) assert.equal(models.find(m=>m.name===name&&m.provider==='Tencent').release?.date,date,name);
+  assert.equal(models.find(m=>m.name==='mimo-v2.6 (MiMo Code) · effort: default').release,null);
+  assert.equal(findModelRelease('Hy4 experimental'),null);
+  assert.equal(findModelRelease('Hunyuan 4 Flash 20261201'),null);
   // Global rules stay conservative: bare shorthand is not classified outside the mapped boards.
   for (const name of ['hy4','Hy4','HY4','hy4-flash','ds-v4.1-flash']) assert.equal(modelProvider(name),null,name);
   assert.equal(modelProvider('MiMo-V2.5'),'Xiaomi');
   assert.equal(modelProvider('MiMo V2.6 Pro · Claude Code'),'Xiaomi');
+  assert.equal(modelProvider('MiMo-VL-7B-RL-2508'),'Xiaomi');
+  assert.equal(modelProvider('MiMo Audio 7B'),'Xiaomi');
+  assert.equal(modelProvider('MiMo Code'),null);
+  assert.equal(modelProvider('GPT-5 + MiMo Code'),'OpenAI');
+  assert.equal(modelProvider('Grok-4.7 · MiMo Code'),'xAI');
 
   for (const lang of ['zh','en']) {
     const {el}=page('#science60','?lang='+lang);
     const select=(id,value)=>{el(id).value=value;el(id).on.change();};
     assert.ok(el('ov-provider').children.some(o=>o.value==='Xiaomi'),'provider option Xiaomi');
-    select('ov-period','all');
+    // Tencent's dated configurations are visible with the default six-month filter.
     select('ov-provider','Tencent');
     const body=flat(el('ov-body'));
     assert.match(body,/hy4 \(CodeBuddy\)/);
     assert.match(body,/hy4-flash \(CodeBuddy\)/);
     assert.match(body,/Hy4/);
     select('ov-provider','Xiaomi');
+    assert.doesNotMatch(flat(el('ov-body')),/mimo-v2\.6 \(MiMo Code\)/);
+    select('ov-period','all');
     assert.match(flat(el('ov-body')),/mimo-v2\.6 \(MiMo Code\)/);
     select('ov-provider','DeepSeek');
     assert.match(flat(el('ov-body')),/ds-v4\.1-flash \(DSH\)/);
