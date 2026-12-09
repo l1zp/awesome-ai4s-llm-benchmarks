@@ -228,13 +228,14 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   select('ov-subject','biology');
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
   // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
+  // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8).
   assert.equal(header.length,8);
   assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
   assert.ok(header.includes('tbscience')&&header.includes('biophysbridge'));
   assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(!header.includes('stem')&&!header.includes('frontier'));
   assert.equal(el('ov-body').children.length,14);
-  assert.match(el('ov-count').textContent,/隐藏 57/);
+  assert.match(el('ov-count').textContent,/隐藏 65/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');
@@ -319,4 +320,27 @@ test('TB-Science and CritPt preserve published score snapshots and render biling
   assert.match(el('note').textContent,/five runs on each of 70/);
   assert.match(flat(el('bench-subjects')),/Physics/);
   assert.equal(findModelRelease('gpt-6-1-sol')?.date,findModelRelease('GPT-6.1 Sol')?.date);
+});
+
+test('MutaBench retains per-row inputs and distinguishes public scores from gated data',()=>{
+  const boards=scores.filter(b=>b.id.startsWith('mutabench'));
+  assert.equal(boards.length,8);
+  assert.equal(boards.reduce((n,b)=>n+b.rows.length,0),75);
+  assert.ok(boards.every(b=>b.inputColumn&&b.rows.every(r=>r[5])));
+  const {el,tab}=page('#mutabenchadmetcls','?lang=en');
+  assert.match(flat(el('head')),/Input configuration/);
+  assert.match(flat(el('rows').children.find(r=>flat(r).includes('Gemini 4 Argon'))),/0\.9052.*SMILES \+ 3D/);
+  assert.match(el('bench-access').textContent,/scores are public.*require approved access/);
+  el('ov-bench').value='mutabenchadmetcls';el('ov-bench').on.input();
+  el('ov-model').value='Gemini 4 Argon';el('ov-model').on.input();
+  el('ov-body').children[0].children[1].children[0].on.click();
+  assert.match(flat(el('ov-detail')),/Input configuration: SMILES \+ 3D/);
+  tab('mutabenchadmetreg');
+  assert.match(flat(el('rows').children.find(r=>flat(r).includes('Gemini 4 Argon'))),/0\.7435.*SMILES-derived 2D/);
+  tab('fantastic');
+  assert.doesNotMatch(flat(el('head')),/Input configuration/);
+  const zh=page('#mutabenchprotein').el;
+  assert.match(flat(zh('head')),/输入配置/);
+  assert.match(flat(zh('rows')),/多序列比对/);
+  assert.match(zh('bench-access').textContent,/汇总成绩.*标签须申请访问/);
 });

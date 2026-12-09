@@ -171,6 +171,14 @@ const SUBJECT_TAGS = {
   genomebench:'biology',
   genotex:'biology',
   biocoder:'biology computing',
+  mutabenchprotein:'biology',
+  mutabenchrna:'biology',
+  mutabenchadmetcls:'biology',
+  mutabenchadmetreg:'biology',
+  mutabenchppi:'biology',
+  mutabenchprna:'biology',
+  mutabenchpdna:'biology',
+  mutabenchplig:'biology',
 };
 const UNCLASSIFIED = ['待分类','Unclassified'];
 function tagsFor(board) { return SUBJECT_TAGS[board.id]?.split(' ') || ['unclassified']; }

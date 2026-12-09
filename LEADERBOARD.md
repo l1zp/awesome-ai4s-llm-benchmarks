@@ -201,6 +201,14 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | Genome-Bench · 论文 v2 附录对比表 · 10 个商用 LLM + 5 个开源基座模型（RL 前）· 多选题准确率 | DeepSeek-R1, **78.97%** | 准确率 (%) |
 | GenoTEX · 论文 v3 端到端主表 · GenoAgent 框架下 11 个 LLM 骨干 · 基因–性状关联（GTA）分析与性状预测 | OpenAI o1, **41.39%** | GTA F1 (%) |
 | BioCoder · 论文 v5 · Rosalind 生物信息学问题表 · 10 个代码 / 通用 LLM · Description 提示 | GPT-4, **24.308%** | Pass@1 (%) |
+| MutaBench · Protein · 官方零样本榜 · 17 个 matched assays × 250 queries · 5 个通用 LLM + 5 个蛋白质专项模型 · 符号 Spearman ρ | GPT 6.1 Sol, **0.5806** | Spearman ρ (/ 1) |
+| MutaBench · RNA · 官方零样本榜 · 28 个 matched assays × 250 queries · 4 个通用 LLM + 7 个序列专项模型 · 符号 Spearman ρ | Gemini 4 Argon, **0.3955** | Spearman ρ (/ 1) |
+| MutaBench · ADMET classification · 官方榜 · 10 个 matched endpoints · 官方 test rows · 4 个通用 LLM（CR3）+ 4 个端点监督基线 · AUROC | Gemini 4 Argon, **0.9052** | AUROC (/ 1) |
+| MutaBench · ADMET regression · 官方榜 · 8 个 matched endpoints · 官方 test rows · 4 个通用 LLM（CR3）+ 4 个端点监督基线 · 符号 Spearman ρ | Gemini 4 Argon, **0.7435** | Spearman ρ (/ 1) |
+| MutaBench · Protein–Protein · 官方零样本榜 · 5 个 matched assays × 250 queries · 5 个通用 LLM + 4 个专项 / 任务基线 · 符号 Spearman ρ | Gemini 4 Argon, **0.4500** | Spearman ρ (/ 1) |
+| MutaBench · Protein–RNA · 官方零样本榜 · 7 个 matched assays × 10 queries · 5 个通用 LLM + 5 个专项 / 任务基线 · 符号 Spearman ρ | Gemini 3.8 Flash, **0.3922** | Spearman ρ (/ 1) |
+| MutaBench · Protein–DNA · 官方零样本榜 · 15 个 matched assays × 10 queries · 5 个通用 LLM + 5 个专项 / 任务基线 · 符号 Spearman ρ | Qwen 3.8 27B, **0.4203** | Spearman ρ (/ 1) |
+| MutaBench · Protein–Ligand · 官方零样本榜 · 4 个 matched assays × 10 queries · 5 个通用 LLM + 4 个专项 / 任务基线 · 符号 Spearman ρ | Gemini 3.8 Flash, **0.6494** | Spearman ρ (/ 1) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -5033,6 +5041,171 @@ Each table below is copied from the official paper table, leaderboard or page li
 | 8 | InstructCodeT5+ | 0.059 | 0.296 | 0.593 | 1.186 |
 | 8 | CodeGen2 | 0.059 | 0.296 | 0.593 | 1.186 |
 | 10 | InCoder | 0.020 | 0.099 | 0.198 | 0.395 |
+
+### MutaBench · Protein
+
+[官方排行榜 leaderboards.js（MutaBench-web assets/results；与 protein/rna/ligand CSV 逐行核对）](https://kevinhyj.github.io/MutaBench-web/) · 官方零样本榜 · 17 个 matched assays × 250 queries · 5 个通用 LLM + 5 个蛋白质专项模型 · 符号 Spearman ρ · sorted by **Spearman ρ** (higher is better).
+
+> 数值取自 MutaBench 官方站点发布的 leaderboards.js（与同目录 protein/rna/ligand CSV 逐行核对）。模型名按官方榜（论文披露名，如 GPT 6.1 Sol、Gemini 4 Argon）。各榜为官方保存的 matched assay/query 对照；LLM 输入配置按该展示 cohort 选取，故为描述性排名。主指标为 assay 等权平均的 signed Spearman ρ。每行展示该模型在官方榜上的最佳输入配置（见 Input）。
+
+> 作者公开了汇总成绩。复评所用的处理后输入和标签须申请访问，并遵守发布方条件。 [论文数据开放说明](https://arxiv.org/html/2612.07874v1)。
+
+| Rank | Model / system | Spearman ρ (/ 1) | Input |
+| ---: | --- | ---: | --- |
+|  | **通用 LLM** |  |  |
+| 1 | GPT 6.1 Sol | 0.5806 | Sequence + MSA + structure |
+| 2 | Gemini 4 Argon | 0.5702 | Sequence + structure |
+| 3 | Gemini 3.8 Flash | 0.5345 | Sequence + MSA + structure |
+| 4 | Qwen 3.8 27B | 0.4263 | Sequence + MSA + structure |
+| 5 | DeepSeek V4.1 | 0.3791 | Sequence + MSA + structure |
+|  | **专项 / 任务基线** |  |  |
+| 1 | AIDO Protein-RAG (16B) | 0.5773 | Sequence + MSA + structure |
+| 2 | VenusREM | 0.5726 | Sequence + MSA + structure |
+| 3 | ProSST (K=2048) | 0.5639 | Sequence + structure |
+| 4 | S3F-MSA | 0.5554 | Sequence + MSA + structure |
+| 5 | ESM-2 (650M) | 0.4931 | Sequence |
+
+### MutaBench · RNA
+
+[官方排行榜 leaderboards.js（MutaBench-web assets/results；与 protein/rna/ligand CSV 逐行核对）](https://kevinhyj.github.io/MutaBench-web/) · 官方零样本榜 · 28 个 matched assays × 250 queries · 4 个通用 LLM + 7 个序列专项模型 · 符号 Spearman ρ · sorted by **Spearman ρ** (higher is better).
+
+> 数值取自 MutaBench 官方站点发布的 leaderboards.js（与同目录 protein/rna/ligand CSV 逐行核对）。模型名按官方榜（论文披露名，如 GPT 6.1 Sol、Gemini 4 Argon）。各榜为官方保存的 matched assay/query 对照；LLM 输入配置按该展示 cohort 选取，故为描述性排名。主指标为 assay 等权平均的 signed Spearman ρ。DeepSeek 未出现在该官方 RNA 榜中。
+
+| Rank | Model / system | Spearman ρ (/ 1) | Input |
+| ---: | --- | ---: | --- |
+|  | **通用 LLM** |  |  |
+| 1 | Gemini 4 Argon | 0.3955 | Sequence + MSA + structure |
+| 2 | GPT 6.1 Sol | 0.3487 | Sequence + MSA + structure |
+| 3 | Gemini 3.8 Flash | 0.2680 | Sequence + MSA + structure |
+| 4 | Qwen 3.8 27B | 0.1782 | Sequence + MSA |
+|  | **专项 / 任务基线** |  |  |
+| 1 | RNAErnie | 0.1484 | Sequence |
+| 2 | Nucleotide Transformer | 0.1419 | Sequence |
+| 3 | RNA-FM | 0.1197 | Sequence |
+| 4 | Evo2 | 0.0801 | Sequence |
+| 5 | RiNALMo | 0.0597 | Sequence |
+| 6 | Evo1.5 | 0.0275 | Sequence |
+| 7 | Evo1 | 0.0143 | Sequence |
+
+### MutaBench · ADMET classification
+
+[官方排行榜 leaderboards.js（MutaBench-web assets/results；与 protein/rna/ligand CSV 逐行核对）](https://kevinhyj.github.io/MutaBench-web/) · 官方榜 · 10 个 matched endpoints · 官方 test rows · 4 个通用 LLM（CR3）+ 4 个端点监督基线 · AUROC · sorted by **AUROC** (higher is better).
+
+> 数值取自 MutaBench 官方站点发布的 leaderboards.js（与同目录 protein/rna/ligand CSV 逐行核对）。模型名按官方榜（论文披露名，如 GPT 6.1 Sol、Gemini 4 Argon）。各榜为官方保存的 matched assay/query 对照；LLM 输入配置按该展示 cohort 选取，故为描述性排名。主指标为 endpoint 等权平均 AUROC。LLM 为零样本 CR3：逐样本平均三次预测，再计算各端点指标；基线为按 endpoint 训练的监督模型，监督预算不同，不可当作同一训练设定下的公平对比。
+
+| Rank | Model / system | AUROC (/ 1) | Input |
+| ---: | --- | ---: | --- |
+|  | **通用 LLM（零样本 CR3）** |  |  |
+| 1 | Gemini 4 Argon | 0.9052 | SMILES + 3D |
+| 2 | GPT 6.1 Sol | 0.9018 | SMILES-derived 2D |
+| 3 | Gemini 3.8 Flash | 0.8822 | SMILES + 3D |
+| 4 | Qwen 3.8 27B | 0.7493 | SMILES + 3D |
+|  | **端点监督基线** |  |  |
+| 1 | RDKit + XGBoost | 0.8155 | SMILES-derived 2D |
+| 2 | ECFP4 + RF | 0.7845 | SMILES-derived 2D |
+| 3 | Chemprop | 0.7685 | SMILES-derived 2D |
+| 4 | Uni-Mol | 0.7233 | SMILES + 3D |
+
+### MutaBench · ADMET regression
+
+[官方排行榜 leaderboards.js（MutaBench-web assets/results；与 protein/rna/ligand CSV 逐行核对）](https://kevinhyj.github.io/MutaBench-web/) · 官方榜 · 8 个 matched endpoints · 官方 test rows · 4 个通用 LLM（CR3）+ 4 个端点监督基线 · 符号 Spearman ρ · sorted by **Spearman ρ** (higher is better).
+
+> 数值取自 MutaBench 官方站点发布的 leaderboards.js（与同目录 protein/rna/ligand CSV 逐行核对）。模型名按官方榜（论文披露名，如 GPT 6.1 Sol、Gemini 4 Argon）。各榜为官方保存的 matched assay/query 对照；LLM 输入配置按该展示 cohort 选取，故为描述性排名。主指标为 endpoint 等权平均的 signed Spearman ρ。LLM 为零样本 CR3：逐样本平均三次预测，再计算各端点指标；基线为端点监督模型，监督预算不同。
+
+| Rank | Model / system | Spearman ρ (/ 1) | Input |
+| ---: | --- | ---: | --- |
+|  | **通用 LLM（零样本 CR3）** |  |  |
+| 1 | Gemini 4 Argon | 0.7435 | SMILES-derived 2D |
+| 2 | GPT 6.1 Sol | 0.6975 | SMILES + 3D |
+| 3 | Gemini 3.8 Flash | 0.6120 | SMILES-derived 2D |
+| 4 | Qwen 3.8 27B | 0.3299 | SMILES-derived 2D |
+|  | **端点监督基线** |  |  |
+| 1 | RDKit + XGBoost | 0.5841 | SMILES-derived 2D |
+| 2 | Chemprop | 0.5689 | SMILES-derived 2D |
+| 3 | ECFP4 + RF | 0.4778 | SMILES-derived 2D |
+| 4 | Uni-Mol | 0.3079 | SMILES + 3D |
+
+### MutaBench · Protein–Protein
+
+[官方排行榜 leaderboards.js（MutaBench-web assets/results；与 protein/rna/ligand CSV 逐行核对）](https://kevinhyj.github.io/MutaBench-web/) · 官方零样本榜 · 5 个 matched assays × 250 queries · 5 个通用 LLM + 4 个专项 / 任务基线 · 符号 Spearman ρ · sorted by **Spearman ρ** (higher is better).
+
+> 数值取自 MutaBench 官方站点发布的 leaderboards.js（与同目录 protein/rna/ligand CSV 逐行核对）。模型名按官方榜（论文披露名，如 GPT 6.1 Sol、Gemini 4 Argon）。各榜为官方保存的 matched assay/query 对照；LLM 输入配置按该展示 cohort 选取，故为描述性排名。主指标为 assay 等权平均的 signed Spearman ρ。数据来自 AbAgym / BindingGYM 等相互作用子集。
+
+| Rank | Model / system | Spearman ρ (/ 1) | Input |
+| ---: | --- | ---: | --- |
+|  | **通用 LLM** |  |  |
+| 1 | Gemini 4 Argon | 0.4500 | Sequence + structure |
+| 2 | GPT 6.1 Sol | 0.4407 | Sequence + MSA + structure |
+| 3 | Gemini 3.8 Flash | 0.3752 | Sequence + structure |
+| 4 | DeepSeek V4.1 | 0.3639 | Sequence + structure |
+| 5 | Qwen 3.8 27B | 0.2519 | Sequence + MSA + structure |
+|  | **专项 / 任务基线** |  |  |
+| 1 | ESM-2 | 0.2320 | Sequence |
+| 2 | PPIformer | 0.1599 | structure |
+| 3 | FoldX | 0.1218 | structure |
+| 4 | DDAffinity | 0.0165 | Sequence + structure |
+
+### MutaBench · Protein–RNA
+
+[官方排行榜 leaderboards.js（MutaBench-web assets/results；与 protein/rna/ligand CSV 逐行核对）](https://kevinhyj.github.io/MutaBench-web/) · 官方零样本榜 · 7 个 matched assays × 10 queries · 5 个通用 LLM + 5 个专项 / 任务基线 · 符号 Spearman ρ · sorted by **Spearman ρ** (higher is better).
+
+> 数值取自 MutaBench 官方站点发布的 leaderboards.js（与同目录 protein/rna/ligand CSV 逐行核对）。模型名按官方榜（论文披露名，如 GPT 6.1 Sol、Gemini 4 Argon）。各榜为官方保存的 matched assay/query 对照；LLM 输入配置按该展示 cohort 选取，故为描述性排名。主指标为 assay 等权平均的 signed Spearman ρ。每 assay 仅 10 条 query，官方提示小样本需谨慎解读。
+
+| Rank | Model / system | Spearman ρ (/ 1) | Input |
+| ---: | --- | ---: | --- |
+|  | **通用 LLM** |  |  |
+| 1 | Gemini 3.8 Flash | 0.3922 | Sequence + MSA + structure |
+| 2 | GPT 6.1 Sol | 0.3348 | Sequence |
+| 3 | Gemini 4 Argon | 0.3308 | Sequence + MSA + structure |
+| 4 | Qwen 3.8 27B | 0.2915 | Sequence + MSA + structure |
+| 5 | DeepSeek V4.1 | 0.2856 | Sequence + MSA + structure |
+|  | **专项 / 任务基线** |  |  |
+| 1 | PremPRI | 0.2607 | structure |
+| 2 | MSA-only | 0.2186 | MSA |
+| 3 | ESM-2 | 0.2131 | Sequence |
+| 4 | mCSM-NA | 0.1701 | structure |
+| 5 | CoPRA | 0.0477 | Sequence + structure |
+
+### MutaBench · Protein–DNA
+
+[官方排行榜 leaderboards.js（MutaBench-web assets/results；与 protein/rna/ligand CSV 逐行核对）](https://kevinhyj.github.io/MutaBench-web/) · 官方零样本榜 · 15 个 matched assays × 10 queries · 5 个通用 LLM + 5 个专项 / 任务基线 · 符号 Spearman ρ · sorted by **Spearman ρ** (higher is better).
+
+> 数值取自 MutaBench 官方站点发布的 leaderboards.js（与同目录 protein/rna/ligand CSV 逐行核对）。模型名按官方榜（论文披露名，如 GPT 6.1 Sol、Gemini 4 Argon）。各榜为官方保存的 matched assay/query 对照；LLM 输入配置按该展示 cohort 选取，故为描述性排名。主指标为 assay 等权平均的 signed Spearman ρ。每 assay 仅 10 条 query，官方提示小样本需谨慎解读。
+
+| Rank | Model / system | Spearman ρ (/ 1) | Input |
+| ---: | --- | ---: | --- |
+|  | **通用 LLM** |  |  |
+| 1 | Qwen 3.8 27B | 0.4203 | Sequence + MSA + structure |
+| 2 | Gemini 4 Argon | 0.3923 | Sequence + structure |
+| 3 | Gemini 3.8 Flash | 0.3814 | Sequence + MSA + structure |
+| 4 | GPT 6.1 Sol | 0.3571 | Sequence + MSA + structure |
+| 5 | DeepSeek V4.1 | 0.3065 | Sequence + MSA + structure |
+|  | **专项 / 任务基线** |  |  |
+| 1 | FoldX | 0.3056 | structure |
+| 2 | PremPDI | 0.2372 | structure |
+| 3 | mCSM-NA | 0.1159 | structure |
+| 4 | PDA-MutPred | 0.0593 | structure |
+| 5 | ESM-2 | -0.0233 | Sequence |
+
+### MutaBench · Protein–Ligand
+
+[官方排行榜 leaderboards.js（MutaBench-web assets/results；与 protein/rna/ligand CSV 逐行核对）](https://kevinhyj.github.io/MutaBench-web/) · 官方零样本榜 · 4 个 matched assays × 10 queries · 5 个通用 LLM + 4 个专项 / 任务基线 · 符号 Spearman ρ · sorted by **Spearman ρ** (higher is better).
+
+> 数值取自 MutaBench 官方站点发布的 leaderboards.js（与同目录 protein/rna/ligand CSV 逐行核对）。模型名按官方榜（论文披露名，如 GPT 6.1 Sol、Gemini 4 Argon）。各榜为官方保存的 matched assay/query 对照；LLM 输入配置按该展示 cohort 选取，故为描述性排名。主指标为 assay 等权平均的 signed Spearman ρ。每 assay 仅 10 条 query，官方提示小样本需谨慎解读。
+
+| Rank | Model / system | Spearman ρ (/ 1) | Input |
+| ---: | --- | ---: | --- |
+|  | **通用 LLM** |  |  |
+| 1 | Gemini 3.8 Flash | 0.6494 | Sequence + structure |
+| 2 | Gemini 4 Argon | 0.6333 | Sequence + structure |
+| 3 | GPT 6.1 Sol | 0.4972 | Sequence + MSA + structure |
+| 4 | DeepSeek V4.1 | 0.4446 | Sequence + structure |
+| 5 | Qwen 3.8 27B | 0.3640 | Sequence + structure |
+|  | **专项 / 任务基线** |  |  |
+| 1 | RosettaLigand | 0.4788 | structure |
+| 2 | EVmutation / Potts | 0.2909 | MSA |
+| 3 | ESM-2 | 0.1061 | Sequence |
+| 4 | Boltz-2 affinity | -0.0275 | Sequence + MSA |
 
 <!-- AUTO-LEADERBOARDS:END -->
 

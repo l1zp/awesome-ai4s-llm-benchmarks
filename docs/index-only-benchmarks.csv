@@ -293,3 +293,7 @@ StatMechBench-v0,待复核,待复核：开过源码，表中有多模型成绩�
 SupraBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2606.13477v1,开过论文源码
 SWE-bench Science,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2608.19799v2,索引描述
 VibeProteinBench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2605.10978v4,索引描述
+ProteinGym,源突变效应数据集（无通用 LLM 可比总表）,官方榜以蛋白质专项模型为主，无本站口径下的通用 LLM 可比总表；LLM 对照见 MutaBench · Protein,https://proteingym.org/,官方站点 + MutaBench 论文引用
+RNAGym,源突变效应数据集（无通用 LLM 可比总表）,官方榜以 RNA 专项模型为主，无通用 LLM 可比总表；LLM 对照见 MutaBench · RNA,https://rnagym.org/,官方站点 + MutaBench 论文引用
+BindingGYM,源突变效应数据集（无通用 LLM 可比总表）,PPI DMS 资源与专项基准，无通用 LLM 可比总表；LLM 对照见 MutaBench · Protein–Protein,https://www.biorxiv.org/content/10.1101/2024.12.03.626712v1,论文 + MutaBench 论文引用
+AbAgym,源突变效应数据集（无通用 LLM 可比总表）,力场 / ML 结合预测基准，无通用 LLM 可比总表；LLM 对照见 MutaBench 相互作用榜,https://github.com/3BioCompBio/Abagym,论文 / 代码 + MutaBench 论文引用

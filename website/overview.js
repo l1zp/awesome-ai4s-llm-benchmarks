@@ -141,7 +141,8 @@ function mountOverview(boards) {
       const value = fmt(board, row[1][board.metric], board.metric);
       list.append(node('li', translated(board,'metrics')[board.metric] + T('：',': ') + value +
         (board.units[board.metric] === '%' ? '' : ' ' + (board.units[board.metric] || '')) +
-        ' | ' + rowLabel(row[0]) + (cohort ? ' | ' + groupLabel(cohort) : '')));
+        ' | ' + rowLabel(row[0]) + (cohort ? ' | ' + groupLabel(cohort) : '') +
+        (board.inputColumn && row[5] ? T(' | 输入配置：',' | Input configuration: ') + inputLabel(row[5]) : '')));
     }
     detail.replaceChildren(h, list, detailLink(board));
     detail.hidden = false;
