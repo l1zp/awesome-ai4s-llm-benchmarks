@@ -204,7 +204,7 @@ function mountSubjects(boards) {
   const select=document.getElementById('ov-subject');
   if(!chips||!select) return;
   const keys=['all',...Object.keys(SUBJECTS),'unclassified'].filter(k=>boards.some(b=>inSubject(b,k)));
-  const counts=new Map(keys.map(k=>[k,boards.filter(b=>inSubject(b,k)).length]));
+  const counts=new Map(keys.map(k=>[k,new Set(boards.filter(b=>inSubject(b,k)).map(b=>suiteCardId(b.id))).size]));
   const nodes=new Map(),options=new Map();
   for(const key of keys){
     const btn=document.createElement('button'), opt=document.createElement('option');
