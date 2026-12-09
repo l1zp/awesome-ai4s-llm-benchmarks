@@ -20,6 +20,7 @@ const MODEL_PROVIDERS = [
   ['NVIDIA', /\bnemotron(?=[ ._-]|\d|$)/i],
   ['Baidu', /\b(?:ernie|wenxin)(?=[ ._-]|\d|$)/i],
   ['Tencent', /\bhunyuan(?=[ ._-]|\d|$)/i],
+  ['Xiaomi', /\bmimo(?=[ ._-]|\d|$)/i],
   ['Amazon', /\bnova[- ](?:pro|lite|micro|premier|act|\d)/i],
   ['Cohere', /\bcommand[ ._-]*r(?=[ ._+\-]|$)/i],
 ];
@@ -49,6 +50,15 @@ const SOURCE_MODEL_IDENTITIES = {
   },
   sympybench: {'Anthropic Sonnet-3.7':'Claude 3.7 Sonnet'},
   qcstark: {'Sonnet 5':'Claude Sonnet 5','Opus 4.1':'Claude Opus 4.1'},
+  // Issue #12: Science60 Table tab:science60-main and the HyBioBench results
+  // tables use the developers' shorthand labels. Map them only for these boards.
+  science60: {
+    'hy4 (CodeBuddy) · effort: high':'Hunyuan-4',
+    'hy4-flash (CodeBuddy) · effort: high':'Hunyuan-4-Flash',
+    'ds-v4.1-flash (DSH) · effort: max':'DeepSeek-V4.1-Flash',
+  },
+  hybiobenche2e: {'Hy4':'Hunyuan-4'},
+  hybiobenchspecialized: {'Hy4':'Hunyuan-4'},
 };
 
 function buildOverview(boards) {
