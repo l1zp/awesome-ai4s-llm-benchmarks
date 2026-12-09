@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const {buildOverview, modelProvider, releaseOrder, releaseFilter, compactMatrix} = require('../website/overview.js');
+const {BENCH_SUITES,suiteMember,suiteCardId}=require('../website/suites.js');
 const {MODEL_RELEASES, findModelRelease, sixMonthsBefore} = require('../website/releases.js');
 const src = f => fs.readFileSync(path.join(__dirname,'../website',f),'utf8');
 const scores = vm.runInNewContext(src('data.js')+'\nSCORES');
@@ -59,15 +60,23 @@ function page(hash,search='',storage=new Map()) {
     localStorage:{getItem:key=>storage.get(key),setItem:(key,value)=>storage.set(key,value)},
     Option:class extends E {constructor(t,v){super();this.textContent=t;this.value=v;}},
     Date:class extends Date {constructor(...a){super(...(a.length?a:['2026-12-08T12:00:00Z']));}},
-    location:{hash,search,href:'https://example.test/'+search+hash},history:{replaceState(){}},addEventListener(){}};
-  vm.runInNewContext(['data.js','bench-details.js','bench-locales.js','i18n.js','subjects.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
-  return {el,tab:key=>el('tabs').children.find(e=>e.dataset.id===key).onclick()};
+    location:{hash,search,href:'https://example.test/'+search+hash},history:{replaceState(_state,_title,next){ctx.location.hash=next;}},addEventListener(){}};
+  vm.runInNewContext(['data.js','bench-details.js','bench-locales.js','i18n.js','suites.js','subjects.js','app.js','releases.js','overview.js'].map(src).join('\n'),ctx);
+  const clickCatalogue=key=>el('tabs').children.find(e=>e.dataset.id===key).onclick();
+  const clickGroup=key=>el('suite-nav').children[1].children.find(e=>e.dataset.id===key).on.click();
+  const clickChild=key=>el('suite-nav').children[2].children.find(e=>e.dataset.id===key).on.click();
+  const tab=key=>{
+    const member=suiteMember(key);
+    clickCatalogue(suiteCardId(key));
+    if(member){clickGroup(member.group.id);clickChild(key);}
+  };
+  return {el,tab,clickCatalogue,clickGroup,clickChild,hash:()=>ctx.location.hash};
 }
 test('live data matrix renders all columns and filters model, benchmark and provider', () => {
   const {el}=page('#rxn');
   const expected = buildOverview(scores).models.filter(m=>releaseFilter(m,'recent','2026-06-08','2026-12-08'));
   assert.equal(el('ov-body').children.length,expected.length);
-  const expectedColumns=new Set(expected.flatMap(m=>[...m.cells.keys()]));
+  const expectedColumns=new Set(expected.flatMap(m=>[...m.cells.keys()].map(suiteCardId)));
   assert.equal(el('ov-head').children[0].children.length,expectedColumns.size+1);
   assert.equal(el('ov-body').children[0].children[0].textContent,expected[0].name);
   assert.match(el('ov-period-note').textContent,/2026-06-08/);
@@ -333,6 +342,7 @@ test('MutaBench retains per-row inputs and distinguishes public scores from gate
   assert.match(el('bench-access').textContent,/scores are public.*require approved access/);
   el('ov-bench').value='mutabenchadmetcls';el('ov-bench').on.input();
   el('ov-model').value='Gemini 4 Argon';el('ov-model').on.input();
+  el('ov-head').children[0].children[1].children[0].on.click();
   el('ov-body').children[0].children[1].children[0].on.click();
   assert.match(flat(el('ov-detail')),/Input configuration: SMILES \+ 3D/);
   tab('mutabenchadmetreg');
@@ -343,4 +353,68 @@ test('MutaBench retains per-row inputs and distinguishes public scores from gate
   assert.match(flat(zh('head')),/输入配置/);
   assert.match(flat(zh('rows')),/多序列比对/);
   assert.match(zh('bench-access').textContent,/汇总成绩.*标签须申请访问/);
+});
+
+test('suite directory groups eight MutaBench boards into one card with stable deep links',()=>{
+  const suite=BENCH_SUITES[0], childIds=suite.groups.flatMap(g=>g.children.map(child=>child[0]));
+  assert.equal(new Set(childIds).size,8);
+  assert.ok(childIds.every(id=>scores.some(b=>b.id===id)));
+  const {el,clickCatalogue,clickGroup,clickChild,hash}=page('#mutabenchadmetcls');
+  const cards=el('tabs').children.filter(b=>b.dataset.id.startsWith('mutabench'));
+  assert.deepEqual(cards.map(b=>b.dataset.id),['mutabench']);
+  assert.match(flat(cards[0]),/8 个子榜/);
+  assert.equal(cards[0].attrs['aria-pressed'],'true');
+  assert.equal(el('track-title').textContent,'MutaBench · ADMET classification');
+  assert.match(el('bench-metric').textContent,/AUROC/);
+  assert.deepEqual(el('suite-nav').children[2].children.map(b=>b.dataset.id),['mutabenchadmetcls','mutabenchadmetreg']);
+  clickChild('mutabenchadmetreg');
+  assert.equal(hash(),'#mutabenchadmetreg');
+  assert.match(el('bench-metric').textContent,/Spearman/);
+  clickGroup('interactions');
+  assert.equal(el('suite-nav').children[2].children.length,4);
+  clickChild('mutabenchpdna');
+  clickCatalogue('fantastic');
+  assert.equal(el('suite-nav').hidden,true);
+  clickCatalogue('mutabench');
+  assert.equal(hash(),'#mutabenchpdna');
+  assert.equal(el('suite-nav').hidden,false);
+  el('lang-en').on.click();
+  assert.match(flat(el('suite-nav')),/Molecular interactions/);
+  assert.equal(hash(),'#mutabenchpdna');
+  const biology=el('subject-chips').children.find(b=>b.dataset.subject==='biology');
+  biology.on.click();
+  assert.equal(cards[0].hidden,false);
+  el('ov-subject').value='physics';el('ov-subject').on.change();
+  assert.equal(cards[0].hidden,true);
+  assert.equal(el('suite-nav').hidden,true);
+  for(const id of childIds)
+    assert.equal(page('#'+id).el('track-title').textContent,scores.find(b=>b.id===id).name);
+  assert.equal(page('#mutabench').el('track-title').textContent,'MutaBench · Protein');
+});
+
+test('matrix suite collapses to a coverage count, then shows original child scores',()=>{
+  const {el}=page('#mutabenchadmetreg','?lang=en');
+  const header=()=>el('ov-head').children[0].children.slice(1);
+  const ids=()=>header().map(th=>th.dataset.board);
+  el('ov-bench').value='mutabench';el('ov-bench').on.input();
+  el('ov-model').value='Gemini 4 Argon';el('ov-model').on.input();
+  assert.deepEqual(ids(),['mutabench']);
+  assert.match(flat(header()[0]),/Coverage only/);
+  assert.equal(el('ov-body').children[0].children[1].textContent,'8 / 8');
+  assert.equal(header()[0].children[0].attrs['aria-expanded'],'false');
+  header()[0].children[0].on.click();
+  assert.equal(ids().length,8);
+  assert.equal(header()[0].children[0].attrs['aria-expanded'],'true');
+  const cls=ids().indexOf('mutabenchadmetcls');
+  const reg=ids().indexOf('mutabenchadmetreg');
+  assert.match(flat(el('ov-body').children[0].children[cls+1]),/0\.9052/);
+  assert.match(flat(el('ov-body').children[0].children[reg+1]),/0\.7435/);
+  header()[0].children[0].on.click();
+  assert.deepEqual(ids(),['mutabench']);
+  el('ov-bench').value='ADMET';el('ov-bench').on.input();
+  assert.equal(el('ov-body').children[0].children[1].textContent,'2 / 2');
+  header()[0].children[0].on.click();
+  assert.deepEqual(ids(),['mutabenchadmetcls','mutabenchadmetreg']);
+  el('ov-provider').value='Anthropic';el('ov-provider').on.change();
+  assert.deepEqual(ids(),[]);
 });

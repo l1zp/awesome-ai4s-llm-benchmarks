@@ -38,7 +38,7 @@ jobs:
           node scripts/build-bench-details.cjs
           node --test tests/overview.test.cjs
           mkdir _site
-          cp website/index.html website/style.css website/app.js website/data.js website/bench-details.js website/bench-locales.js website/i18n.js website/subjects.js website/releases.js website/overview.js _site/
+          cp website/index.html website/style.css website/app.js website/data.js website/bench-details.js website/bench-locales.js website/suites.js website/i18n.js website/subjects.js website/releases.js website/overview.js _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

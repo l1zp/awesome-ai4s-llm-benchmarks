@@ -1,16 +1,30 @@
 'use strict';
 const el=id=>document.getElementById(id);
 const make=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
-const target=()=>SCORES.find(d=>d.id===location.hash.slice(1))||SCORES[4];
+const boardById=new Map(SCORES.map(board=>[board.id,board]));
+const rememberedBoards=new Map();
+const visibleSuiteBoards=suite=>suiteChildIds(suite).map(id=>boardById.get(id)).filter(board=>board&&inSubject(board,activeSubject));
+const availableBoard=suite=>{
+  const boards=visibleSuiteBoards(suite);
+  return boards.find(board=>board.id===rememberedBoards.get(suite.id))||boards[0];
+};
+const target=()=>{
+  const id=location.hash.slice(1);
+  const suite=BENCH_SUITES.find(s=>s.id===id);
+  return boardById.get(id)||(suite&&(availableBoard(suite)||suiteChildIds(suite).map(k=>boardById.get(k)).find(Boolean)))||SCORES[4];
+};
 let view=target(), metric=view.metric, asc=false;
 const zh={Biology:'生物学',Chemistry:'化学',Physics:'物理学',Astronomy:'天文学','Earth science':'地球科学',Engineering:'工程'};
 const isApprox=(d,m)=>Array.isArray(d.approx)?!!d.approx[m]:!!d.approx;
 const fmt=(d,v,m)=>(isApprox(d,m)?'≈':'')+v.toFixed(d.dec?d.dec[m]:d.id==='stem'?3:d.id==='rxn'?2:1)+(d.units[m]==='%'?'%':'');
 const scaleEnd=(d,m,max)=>d.scale&&d.scale[m]?d.scale[m]:/^\/ \d+$/.test(d.units[m])&&+d.units[m].slice(2)<=10?+d.units[m].slice(2):d.id==='stem'?4:d.id==='rxn'?Math.ceil(max/5)*5||5:Math.ceil(max/20)*20||20;
-function choose(d,updateHash=true){
+function choose(d,updateHash=true,restoreFocus){
   view=d;metric=d.metric;asc=false;el('query').value='';
+  const member=suiteMember(d.id);
+  if(member) rememberedBoards.set(member.suite.id,d.id);
   if(updateHash)history.replaceState(null,'','#'+d.id);
-  for(const btn of el('tabs').children)btn.setAttribute('aria-pressed',String(btn.dataset.id===d.id));
+  refreshCatalogue();
+  renderSuiteNav(restoreFocus);
   renderBenchProfile();
   draw();
 }
@@ -79,16 +93,87 @@ function draw(){
   top.append(make('span',metrics[metric]+' · '+(d.id==='stem'?T('前三学科','Top 3 disciplines'):T('前 3 项','Top 3'))+(d.groups?' · '+groupLabel(groups[chartGroup],true):''),'chart-title'),make('span','0–'+max+(d.units[metric]==='%'?'%':''),'scale'));c.append(top,chartRows);
   for(const r of best){const line=make('div',undefined,'bar-line'),lbl=make('span',rowLabel(r[0]),'bar-label'),tr=make('div',undefined,'track'),fill=make('div',undefined,'bar-fill');lbl.title=lbl.textContent;fill.style.width=(Math.min(r[1][metric]/max,1)*100)+'%';tr.setAttribute('aria-hidden','true');tr.append(fill);line.append(lbl,tr,make('span',fmt(d,r[1][metric],metric),'bar-value'));chartRows.append(line);}
 }
-const categoryLabels=new Map();
-for(const d of SCORES){const b=make('button',d.name,'tab');b.type='button';b.dataset.id=d.id;const chip=make('small',translated(d,'category'));categoryLabels.set(d,chip);b.append(chip);b.onclick=e=>{choose(d);if(e?.detail>0){const profile=el('track-title');if(profile.getBoundingClientRect().bottom>window.innerHeight)profile.scrollIntoView({block:'start'});}};el('tabs').append(b);}
-el('query').addEventListener('input',draw);el('metric').addEventListener('change',e=>{metric=+e.currentTarget.value;asc=false;draw();});el('direction').onclick=()=>{asc=!asc;draw();};addEventListener('hashchange',()=>{const d=target();if(!inSubject(d,activeSubject))selectSubject('all');choose(d,false);});choose(view,false);
-
-document.addEventListener?.('ai4s-language',()=>{for(const [d,chip] of categoryLabels)chip.textContent=translated(d,'category');renderBenchProfile();draw();});
-
-document.addEventListener?.('ai4s-subject',()=>{
-  for(const btn of el('tabs').children) btn.hidden=!inSubject(SCORES.find(d=>d.id===btn.dataset.id),activeSubject);
-  if(!inSubject(view,activeSubject)){
-    const first=SCORES.find(d=>inSubject(d,activeSubject));
-    if(first)choose(first);
+const catalogueButtons=new Map();
+function revealProfile(event){
+  if(!(event?.detail>0))return;
+  const title=el('track-title');
+  if(title.getBoundingClientRect().bottom>window.innerHeight)title.scrollIntoView({block:'start'});
+}
+for(const board of SCORES){
+  const id=suiteCardId(board.id);
+  if(catalogueButtons.has(id))continue;
+  const suite=suiteMember(board.id)?.suite;
+  const button=make('button',suite?.name||board.name,'tab');
+  button.type='button';button.dataset.id=id;
+  const caption=make('small');
+  button.append(caption);
+  button.onclick=event=>{
+    const selected=suite?availableBoard(suite):board;
+    if(selected){choose(selected);revealProfile(event);}
+  };
+  catalogueButtons.set(id,{button,caption,board,suite});
+  el('tabs').append(button);
+}
+function refreshCatalogue(){
+  for(const [id,{button,caption,board,suite}] of catalogueButtons){
+    const visible=suite?visibleSuiteBoards(suite).length:+inSubject(board,activeSubject);
+    button.hidden=visible===0;
+    button.setAttribute('aria-pressed',String(id===suiteCardId(view.id)));
+    caption.textContent=suite?T(visible+' 个子榜',visible+' sub-benchmarks')+' · '+T(...suite.subtitle):translated(board,'category');
   }
+}
+function renderSuiteNav(restoreFocus){
+  const nav=el('suite-nav');
+  const member=suiteMember(view.id);
+  nav.hidden=!member;
+  if(!member){nav.replaceChildren();return;}
+  const {suite,group}=member;
+  const groups=make('div',undefined,'suite-options');
+  const children=make('div',undefined,'suite-options suite-children');
+  groups.setAttribute('role','group');
+  groups.setAttribute('aria-label',T('子榜分组','Sub-benchmark groups'));
+  children.setAttribute('role','group');
+  children.setAttribute('aria-label',T('子榜','Sub-benchmarks'));
+  const allowed=new Set(visibleSuiteBoards(suite).map(board=>board.id));
+  function control(label,id,pressed,target,reFocus){
+    const button=make('button',label);
+    button.type='button';button.dataset.id=id;
+    button.setAttribute('aria-pressed',String(pressed));
+    button.addEventListener('click',()=>choose(boardById.get(target),true,reFocus));
+    return button;
+  }
+  for(const g of suite.groups){
+    const first=g.children.find(([id])=>allowed.has(id));
+    if(!first)continue;
+    groups.append(control(T(...g.label),g.id,g===group,g===group?view.id:first[0],'group'));
+  }
+  for(const [id,zh,en] of group.children){
+    if(allowed.has(id))children.append(control(T(zh,en),id,id===view.id,id,'child'));
+  }
+  const label=make('strong',suite.name+' · '+T(allowed.size+' 个子榜',allowed.size+' sub-benchmarks'),'suite-label');
+  nav.replaceChildren(label,groups,children);
+  if(restoreFocus){
+    const controls=restoreFocus==='group'?groups:children;
+    const selected=restoreFocus==='group'?group.id:view.id;
+    Array.from(controls.children).find(b=>b.dataset.id===selected)?.focus();
+  }
+}
+el('query').addEventListener('input',draw);
+el('metric').addEventListener('change',e=>{metric=+e.currentTarget.value;asc=false;draw();});
+el('direction').onclick=()=>{asc=!asc;draw();};
+addEventListener('hashchange',()=>{
+  const d=target();
+  if(!inSubject(d,activeSubject))selectSubject('all');
+  choose(d,false);
+});
+choose(view,false);
+
+document.addEventListener?.('ai4s-language',()=>{refreshCatalogue();renderSuiteNav();renderBenchProfile();draw();});
+document.addEventListener?.('ai4s-subject',()=>{
+  if(!inSubject(view,activeSubject)){
+    const suite=suiteMember(view.id)?.suite;
+    const first=(suite&&availableBoard(suite))||SCORES.find(d=>inSubject(d,activeSubject));
+    if(first){choose(first);return;}
+  }
+  refreshCatalogue();renderSuiteNav();
 });

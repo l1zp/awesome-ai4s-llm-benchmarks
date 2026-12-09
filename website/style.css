@@ -66,3 +66,14 @@
 .tab[hidden]{display:none}
 .bench-subjects{display:flex;gap:.35rem;flex-wrap:wrap;margin:.55rem 0 .12rem}
 .bench-subjects span{font-size:.72rem;line-height:1.2}
+
+.suite-nav{display:grid;gap:.6rem;margin-bottom:1rem;padding:0 0 1rem;border-bottom:1px solid #364b3a}
+.suite-nav[hidden]{display:none}
+.suite-label{font-size:.88rem;color:#bbccb9}
+.suite-options{display:flex;flex-wrap:wrap;gap:.4rem}
+.suite-options button,.ov-suite-toggle{color:#d9e8d3;background:#203127;border:1px solid #586f56;border-radius:.45rem;padding:.38rem .62rem;text-align:left;cursor:pointer;white-space:normal}
+.suite-options button[aria-pressed=true]{background:#c8f699;color:#1a2a1b;border-color:#c8f699}
+.suite-children button{font-size:.875rem}
+.ov-suite-toggle{width:100%;font-size:.78rem}
+.ov-suite-toggle[aria-expanded=true]{margin-bottom:.35rem}
+.ov-suite-cell{font-size:.82rem;color:#c2d5bf;background:#203127}

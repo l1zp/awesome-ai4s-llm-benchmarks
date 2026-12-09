@@ -132,6 +132,7 @@ function mountOverview(boards) {
     });
     return link;
   }
+  const expandedSuites=new Set();
   let currentCell=null;
   function explain(board, model, entries, focus=true) {
     currentCell={board,model,entries};
@@ -148,11 +149,17 @@ function mountOverview(boards) {
     detail.hidden = false;
     if(focus){detail.focus({preventScroll: true});detail.scrollIntoView({block: 'nearest'});}
   }
-  function render(keepDetail=false) {
+  function render(keepDetail=false,focusSuite) {
     const modelQ = ui('model').value.trim().toLowerCase();
     const benchQ = ui('bench').value.trim().toLowerCase();
     const p = ui('provider').value;
-    const candidates = data.columns.filter(({board}) => inScoreSubject(board,activeSubject)&&[board.name, board.category, translated(board,'category'), board.id].some(s => s.toLowerCase().includes(benchQ)));
+    const candidates = data.columns.filter(({board}) => {
+      if(!inScoreSubject(board,activeSubject))return false;
+      const member=suiteMember(board.id);
+      const names=[board.name,board.category,translated(board,'category'),board.id];
+      if(member)names.push(member.suite.id,member.suite.name,...member.group.label,...member.label);
+      return names.some(s=>s.toLowerCase().includes(benchQ));
+    });
     let models = data.models.filter(m => (!p || p === m.provider) && [m.name,rowLabel(m.name)].some(n=>n.toLowerCase().includes(modelQ)));
     models=compactMatrix(candidates,models).models;
     const mode = ui('period').value || 'recent';
@@ -161,6 +168,43 @@ function mountOverview(boards) {
     const undated = models.filter(m=>!m.release).length;
     const compact=compactMatrix(candidates,models.filter(m=>releaseFilter(m,mode,cutoff,today)).sort(releaseOrder));
     const columns=compact.columns; models=compact.models;
+    const bySuite=new Map();
+    for(const column of columns){
+      const member=suiteMember(column.board.id);
+      if(member){
+        const {suite}=member;
+        if(!bySuite.has(suite.id))bySuite.set(suite.id,new Map());
+        bySuite.get(suite.id).set(column.board.id,column);
+      }
+    }
+    const used=new Set(),toggles=new Map();
+    const displayed=columns.flatMap(column=>{
+      const member=suiteMember(column.board.id);
+      if(!member)return [column];
+      const {suite}=member;
+      if(used.has(suite.id))return [];
+      used.add(suite.id);
+      const matching=bySuite.get(suite.id);
+      const children=suiteChildIds(suite).map(id=>matching.get(id)).filter(Boolean);
+      return [{
+        suite, children,
+        expanded:expandedSuites.has(suite.id),
+      }];
+    }).flatMap(column=>column.expanded?
+      column.children.map((child,i)=>({...child,suiteToggle:i===0?column:null})): [column]);
+    function toggle(suite,count,expanded){
+      const control=node('button', suite.name+' ('+count+') '+(expanded?'▾':'▸'),'ov-suite-toggle');
+      control.type='button';
+      control.setAttribute('aria-expanded',String(expanded));
+      control.setAttribute('aria-label',expanded?T('收起 '+suite.name,'Collapse '+suite.name):T('展开 '+suite.name+' 的 '+count+' 个子榜','Expand '+suite.name+' ('+count+' sub-benchmarks)'));
+      control.addEventListener('click',()=>{
+        if(expanded)expandedSuites.delete(suite.id);
+        else expandedSuites.add(suite.id);
+        render(false,suite.id);
+      });
+      toggles.set(suite.id,control);
+      return control;
+    }
     const covered = m => columns.filter(({board}) => m.cells.has(board.id)).length;
     ui('period-note').textContent = mode === 'recent' ?
       T('日期范围：'+cutoff+' 至 '+today+'（UTC）。','Date range: '+cutoff+' to '+today+' (UTC).') +
@@ -171,9 +215,19 @@ function mountOverview(boards) {
     const modelHeader = node('th', T('模型 / 报告配置','Model / reported configuration'), 'ov-pin'); modelHeader.scope='col';
     modelHeader.append(node('small',T('模型发布日期 ↓','Model release date ↓')));
     h.append(modelHeader);
-    for (const {board,noteOnly} of columns) {
-      const th = node('th'); th.scope = 'col'; th.dataset.board=board.id;
-      const title = detailLink(board); title.textContent = board.name;
+    for (const {board,noteOnly,suite,children,suiteToggle} of displayed) {
+      const th = node('th'); th.scope = 'col';
+      if(suite){
+        th.dataset.board=suite.id;
+        th.append(toggle(suite,children.length,false),node('small',T('仅显示覆盖数','Coverage only')));
+        h.append(th);
+        continue;
+      }
+      th.dataset.board=board.id;
+      if(suiteToggle)th.append(toggle(suiteToggle.suite,suiteToggle.children.length,true));
+      const title = detailLink(board);
+      const member=suiteMember(board.id);
+      title.textContent=member? T(...member.group.label)+' · '+T(...member.label):board.name;
       th.append(title, node('small', noteOnly ? T('无整表','No full table') : translated(board,'metrics')[board.metric]));
       th.title = noteOnly ? T(noteOnly,'Only domain leaders are available, not a full model table.') : translated(board,'scope');
       h.append(th);
@@ -191,7 +245,14 @@ function mountOverview(boards) {
         name.append(link);
       } else name.append(node('small',T('发布日期待核实','Release date unverified')));
       tr.append(name);
-      for (const {board,noteOnly} of columns) {
+      for (const {board,noteOnly,suite,children} of displayed) {
+        if(suite){
+          const count=children.filter(child=>m.cells.has(child.board.id)).length;
+          const coverage=node('td',count?count+' / '+children.length:'·','ov-suite-cell');
+          coverage.setAttribute('aria-label',T(count+' / '+children.length+' 个子榜有成绩，不是总分',count+' of '+children.length+' sub-benchmarks have scores; not an aggregate score'));
+          tr.append(coverage);
+          continue;
+        }
         const entries = m.cells.get(board.id);
         const td = node('td', undefined, entries ? 'ov-hit' : 'ov-missing');
         if (entries) {
@@ -210,6 +271,7 @@ function mountOverview(boards) {
       fragment.append(tr);
     }
     ui('body').replaceChildren(fragment);
+    if(focusSuite)toggles.get(focusSuite)?.focus();
     ui('window').hidden = !columns.length || !models.length;
     if(keepDetail===true && currentCell){const {board,model,entries}=currentCell;explain(board,model,entries,false);}
     else { detail.hidden = true;currentCell=null; }
