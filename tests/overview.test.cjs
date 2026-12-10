@@ -29,14 +29,14 @@ test('all board columns survive; keep zero, settings, duplicate evidence and bla
     {id:'stem',metric:0,rows:[['GPT-5',[10]]]},
   ]);
   assert.equal(result.columns.length,3);
-  assert.ok(result.columns[2].noteOnly);
-  assert.equal(result.models.length,3);
+  assert.equal(result.columns[2].board.id,'stem');
+  assert.equal(result.models.length,4);
   const g=result.models.find(x=>x.name==='GPT-5 xhigh'), c=result.models.find(x=>x.provider==='Anthropic');
   assert.equal(g.cells.get('a').length,2);
   assert.equal(g.cells.get('a')[0].row[1][0],0);
   assert.equal(g.cells.get('b')[0].row[1][0],3);
   assert.equal(c.cells.has('a'),false);
-  assert.ok(result.models.every(x=>!x.cells.has('stem')));
+  assert.equal(result.models.find(x=>x.name==='GPT-5').cells.get('stem')[0].row[1][0],10);
 });
 class E {
   constructor(){this.children=[];this.dataset={};this.style={};this.attrs={};this.textContent='';this.value='';this.checked=false;this.on={};}
@@ -237,15 +237,15 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   select('ov-subject','biology');
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
   // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
-  // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8). Issues #7–#9 add four boards (RSI4S-Bench, Science60, HyBioBench ×2; none has Anthropic rows in this view), so 69 boards are hidden (65 + 4).
-  assert.equal(header.length,9);
+  // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8). Issues #7–#9 add four boards (RSI4S-Bench, Science60, HyBioBench ×2; none has Anthropic rows in this view), so 69 were hidden; STEMBench120 is now populated, leaving 68 hidden.
+  assert.equal(header.length,10);
   assert.ok(header.includes('ai4scibench'));
   assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
   assert.ok(header.includes('tbscience')&&header.includes('biophysbridge'));
   assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
-  assert.ok(!header.includes('stem')&&!header.includes('frontier'));
+  assert.ok(header.includes('stem')&&!header.includes('frontier'));
   assert.equal(el('ov-body').children.length,18);
-  assert.match(el('ov-count').textContent,/隐藏 69/);
+  assert.match(el('ov-count').textContent,/隐藏 68/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');
@@ -499,5 +499,51 @@ test('AI4Sci-Bench separates all ten published configurations and their denomina
     el('metric').on.change({currentTarget:{value:2}});
     assert.match(el('rows').children[0].children[1].textContent,/GPT-6.2 Astra.*Max/);
     assert.match(flat(el('bench-metric')),lang==='zh'?/三次全通过/:/All three passed/);
+  }
+});
+
+test('STEMBench120 keeps both settings and uses all-response scores in the matrix',()=>{
+  const b=scores.find(x=>x.id==='stem');
+  assert.equal(b.rows.length,11);
+  assert.equal(b.rows.filter(r=>r[4]==='stem-codex').length,2);
+  assert.equal(b.rows.filter(r=>r[4]==='stem-api').length,9);
+  const {models}=buildOverview([b]);
+  assert.equal(models.length,11);
+  const hy=models.find(m=>m.name==='Hy4 Preview');
+  assert.equal(hy.provider,'Tencent');
+  assert.equal(hy.release,null);
+  assert.equal(releaseFilter(hy,'all'),true);
+  assert.equal(releaseFilter(hy,'recent','2026-06-08','2026-12-08'),false);
+  assert.equal(models.find(m=>m.name==='Gemini 4 Argon').cells.get('stem')[0].row[1][0],2.444);
+  for (const lang of ['zh','en']){
+    const {el}=page('#stem','?lang='+lang);
+    assert.equal(el('track-title').textContent,'STEMBench120');
+    assert.equal(el('rows').children.length,13);
+    assert.match(flat(el('rows')),lang==='en'?/tool-enabled.*closed-book/:/可用工具.*闭卷/);
+    assert.match(flat(el('bench-access')),/60/);
+    const firstAPI=()=>el('rows').children[4].children[1].textContent;
+    assert.equal(firstAPI(),'Muse Wonder');
+    el('metric').on.change({currentTarget:{value:7}});
+    assert.equal(firstAPI(),'Gemini 4 Argon');
+    assert.match(flat(el('rows')),/105 \/ 120/);
+  }
+});
+
+test('PhiLiveBench preserves 12 candidates, outcome scale, and a real published zero',()=>{
+  const b=scores.find(x=>x.id==='philivebench');
+  assert.equal(b.rows.length,12);
+  assert.deepEqual(Array.from(b.units),Array(5).fill('/ 2'));
+  assert.equal(b.rows[0][1][0],0.856);
+  assert.equal(b.rows.find(r=>r[0]==='OpenEarthAgent')[1][3],0);
+  const results=buildOverview([b]);
+  assert.equal(results.models.find(m=>m.name===b.rows[0][0]).provider,'DeepSeek');
+  for (const lang of ['zh','en']){
+    const {el}=page('#philivebench','?lang='+lang);
+    assert.equal(el('track-title').textContent,'PhiLiveBench');
+    assert.equal(el('rows').children.length,12);
+    assert.match(flat(el('bench-access')),/Apache-2.0/);
+    assert.match(flat(el('bench-metric')),lang==='en'?/Overall outcome/:/总结果得分/);
+    el('metric').on.change({currentTarget:{value:2}});
+    assert.equal(el('rows').children[0].children[1].textContent,'Qwen3.6-27B');
   }
 });

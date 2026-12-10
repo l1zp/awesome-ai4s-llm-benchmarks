@@ -31,6 +31,7 @@ const zh = {
   scienceqa:['根据题干、图像及背景材料回答多选科学题。','约 2.1 万题；包括只含文本和含图像的题。本页采用原论文的成绩快照。','作者项目页与数据卡的许可标注冲突，不能把数据卡作为商用授权。'],
 };
 const zhOther = {
+  philivebench:["评估智能体能否调用工具、检索并分析地球观测数据，以及提交可核验的科研结果。","261 项人工核验任务，含实时、快照依赖和固定数据；论文表 3 给出 12 个配置。"],
   ai4scibench:["从原始数据或模拟器出发完成端到端计算科研分析；在封存参考下对提交产物和可复算结果评分。","100 项 · 10 个配置 · 每任务 3 次尝试"],
   tbscience:['评测终端智能体能否完成经过专家设计的科学研究工作。','0.1 版有 70 项任务，涵盖生命、物理、地球、数学和工程科学；按任务对应的测试评分。'],
   critpt:['考察研究级的前沿物理推理，用可机器验证的答案评分。','初始数据含 71 项综合挑战、190 个检查点；现行 v2 榜单使用 70 个测试挑战。'],
@@ -235,6 +236,8 @@ for (const score of scores) {
   const translated = custom || zhOther[score.id];
   if (!translated) throw new Error('Missing Chinese profile: ' + score.id);
   const explicitAccess = {
+    philivebench:["作者仓库公开，包含任务与评测配置；根许可为 Apache-2.0，未核实第三方素材权利或论文成绩能否精确复跑。本站只展示汇总分数。","The public author repository includes tasks and evaluation configuration and has a root Apache-2.0 license. Rights to third-party assets and exact replay of published results have not been verified. This site only displays aggregate scores."],
+    stem:["完整 120 题未公开；另有单独的 60 题公开版 STEMBench-small，不适用此榜成绩。","The full 120 tasks are private. STEMBench-small is a separate public 60-task release and is not covered by these results."],
     ai4scibench:["论文与汇总成绩公开。作者发布了 33 个任务包，其中 15 个具备公开输入；完整官方复评仍依赖受限参考资料。此处成绩覆盖 100 项，不是公开子集成绩。","The paper and aggregate results are public. The authors list 33 released task packages, 15 with public inputs; full official re-evaluation still depends on restricted reference materials. Scores cover 100 tasks, not the public-input subset."],
     tbscience:['0.1 版任务有公开发布。这里展示首发公告的成绩，不将持续更新的 Harbor 榜单或独立测试混入。','The 0.1 task release is public. Scores here are from the launch announcement, not the rolling Harbor leaderboard or separate evaluations.'],
     critpt:['作者公开了数据入口和评测代码。本页成绩来自 v2 榜单，不与论文早期数据版本混排。','The authors provide a public data release and evaluation code. This page uses the v2 leaderboard, not the paper’s earlier dataset.'],

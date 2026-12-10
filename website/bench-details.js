@@ -33,11 +33,11 @@ const BENCH_DETAILS = {
   "stem": {
     "focus": "评测模型对真实研究问题能推进多远，而不是只判断有没有答对。",
     "scope": "STEMBench120 覆盖 6 学科、120 题；以 0–4 分记录进展。",
-    "access": "完整 120 题未公开；另有 60 题的 STEMBench-small，它不是这 120 题的抽样。",
+    "access": "完整 120 题未公开；另有单独的 60 题公开版 STEMBench-small，不适用此榜成绩。",
     "en": {
       "focus": "Research progress across six STEM domains",
-      "scope": "STEMBench120 v1.0.0 keeps its 120 tasks private. STEMBench-small v1.0.2 is a separate public release of 60 tasks, not a subset of the private benchmark.",
-      "access": ""
+      "scope": "STEMBench120 v1.0.0 keeps its 120 tasks private. The 28 October 2026 audit covers 11 configurations. STEMBench-small v1.0.2 is a separate public release of 60 tasks, not a subset of the private benchmark.",
+      "access": "The full 120 tasks are private. STEMBench-small is a separate public 60-task release and is not covered by these results."
     }
   },
   "rxn": {
@@ -2048,6 +2048,16 @@ const BENCH_DETAILS = {
       "focus": "End-to-end computational research analysis from raw data or simulators (Scale Labs)",
       "scope": "100 tasks in six domain groups; 7 models in 10 configurations, with 3 attempts per task. 33 released task packages, 15 with public inputs; official reference materials are restricted.",
       "access": "The paper and aggregate results are public. The authors list 33 released task packages, 15 with public inputs; full official re-evaluation still depends on restricted reference materials. Scores cover 100 tasks, not the public-input subset."
+    }
+  },
+  "philivebench": {
+    "focus": "评估智能体能否调用工具、检索并分析地球观测数据，以及提交可核验的科研结果。",
+    "scope": "261 项人工核验任务，含实时、快照依赖和固定数据；论文表 3 给出 12 个配置。",
+    "access": "作者仓库公开，包含任务与评测配置；根许可为 Apache-2.0，未核实第三方素材权利或论文成绩能否精确复跑。本站只展示汇总分数。",
+    "en": {
+      "focus": "Agent workflows for Earth observation using live, snapshot-dependent, and fixed sources",
+      "scope": "261 human-validated tasks; 12 configurations in the paper’s outcome table. Public author repository; exact replay and third-party asset rights not verified.",
+      "access": "The public author repository includes tasks and evaluation configuration and has a root Apache-2.0 license. Rights to third-party assets and exact replay of published results have not been verified. This site only displays aggregate scores."
     }
   }
 };
