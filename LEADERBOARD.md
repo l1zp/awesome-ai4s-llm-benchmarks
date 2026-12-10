@@ -11,7 +11,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | FantasticML · AI for Science, 6 tasks | Claude Fable 5.2, **15.8** | Mean task score / 100 |
 | DeltaScience v1.0 · 65 tasks | GPT-6.2 Astra + Codex, **61.3** | Five-run continuous mean / 100 |
 | SCI-AGENT-EXAM · 120 tasks | GPT-6 Astra (Claude Code), **80.9** | Combined task score / 100 |
-| STEMBench120 · chemistry, 20 tasks | GPT-6 Astra xhigh + Codex, **2.777**; closed-book leader: Muse Wonder, **2.703** | Fractional progress / 4 |
+| STEMBench120 · 120 tasks, 11 configurations | GPT-6 Astra xhigh (Codex), **2.809**; API leader: Muse Wonder, **2.683** | Full-run mean progress / 4 |
 | RxnExBench · 266 figures, strict C3 | Gemini 3.1 Pro, **8.86%** | Standard-inference F1, not accuracy |
 | FrontierScience · Olympiad / Research | GPT-5.2, **77.1** / **25.2** | Accuracy % (judge-graded) |
 | PaperBench · 20 papers | IterativeAgent o1-high (36h limit), **26.0** | Replication score % |
@@ -21,6 +21,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | ResearchClawBench · 40 tasks | Claude Code (Claude-Opus-4.6), **21.5** | Overall score / 100 |
 | SGI-Bench · 4 task families | Gemini-3-Pro, **33.83** | SGI-Score / 100 |
 | AI4Sci-Bench · 100 tasks, 3 attempts each | GPT-6.2 Astra High and Max, **24.3%** (tie) | Single-attempt pass rate |
+| PhiLiveBench · 261 tasks, 12 configurations | DeepSeek-V4-Flash-Vision-Exp-multi, **0.856** | Mean outcome score / 2 |
 <!-- AUTO-GLANCE:BEGIN -->
 | AnewDesignBench · 作者自评 · 50 题私有集 · 4 种分子模态 | Gemini 4 Neon, **33.3%** | 总通过率 (%) |
 | CURIE · 6 类任务 · 零样本 | Gemini 1.5 Flash, **0.13** | DFT (/ 1) |
@@ -265,18 +266,23 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | 9 | Grok-4.6 | 52.4 ± 2.4 | 3.1% |
 | 10 | DeepSeek-V4-Pro | 50.9 ± 1.6 | 1.9% |
 
-## STEMBench120 · domain leaders
+## STEMBench120
 
-[Official launch snapshot](https://www.ulam.ai/introducing-stembench) · STEMBench120 v1.0.0, 14 Oct 2026 launch audit, 20 tasks per domain. [Live upstream board](https://www.ulam.ai/stembench) has a later audit. This table preserves the verified launch snapshot. Scores measure fractional progress on a 0–4 scale, **not the share solved**. The all-settings column includes tool-enabled runs; the closed-book column does not. No launch run achieved a full-target success. Do not apply these results to the separate public STEMBench-small release.
+[Ulam official audit](https://www.ulam.ai/stembench) · v1.0.0 · 28 October 2026. Eleven runs on 120 tasks across six domains, 20 tasks per domain. No full-target successes. Values are progress scores out of 4, not percentages. Codex and API are different settings; the full-run mean counts unusable responses as zero. The separate public STEMBench-small is not scored here.
 
-| Domain | Highest across available settings | Highest closed-book |
-| --- | --- | --- |
-| Biology | GPT-6 Astra xhigh + Codex · 2.709 | Muse Wonder · 2.615 |
-| Chemistry | GPT-6 Astra xhigh + Codex · 2.777 | Muse Wonder · 2.703 |
-| Physics | GPT-6 Astra xhigh + Codex · 3.025 | Claude Opus 5.5 · 2.808 |
-| Astronomy | Gemini 4 Argon · 2.778 | Gemini 4 Argon · 2.778 |
-| Earth science | Claude Opus 5.5 · 2.760 | Claude Opus 5.5 · 2.760 |
-| Engineering | GPT-6 Astra xhigh + Codex · 2.894 | Claude Opus 5.5 · 2.872 |
+| Configuration | Setting | Overall (all responses) | Biology | Chemistry | Physics | Astronomy | Earth science | Engineering | Usable / 120 | Usable responses only |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GPT-6 Astra xhigh | Codex | 2.809 | 2.709 | 2.777 | 3.025 | 2.723 | 2.726 | 2.894 | 120 | 2.809 |
+| GPT-6.1 Sol | Codex | 2.759 | 2.656 | 2.730 | 2.986 | 2.692 | 2.676 | 2.811 | 120 | 2.759 |
+| Muse Wonder | API | 2.683 | 2.615 | 2.703 | 2.714 | 2.647 | 2.659 | 2.759 | 120 | 2.683 |
+| Claude Opus 5.5 | API | 2.621 | 1.865 | 2.666 | 2.808 | 2.759 | 2.760 | 2.872 | 113 | 2.784 |
+| Hy4 Preview | API | 2.586 | 2.587 | 2.611 | 2.521 | 2.583 | 2.598 | 2.615 | 120 | 2.586 |
+| DeepSeek V4.1 Flash 1017 | API | 2.538 | 2.559 | 2.686 | 2.121 | 2.687 | 2.688 | 2.486 | 114 | 2.671 |
+| Mistral Large 4 | API | 2.501 | 2.459 | 2.432 | 2.431 | 2.597 | 2.486 | 2.602 | 118 | 2.543 |
+| DeepSeek V4.1 Flash | API | 2.491 | 2.546 | 2.462 | 2.202 | 2.602 | 2.594 | 2.538 | 117 | 2.554 |
+| Gemini 4 Argon | API | 2.444 | 2.348 | 2.336 | 2.083 | 2.778 | 2.647 | 2.471 | 105 | 2.793 |
+| Qwen3.8-27B NVFP4 | API | 2.314 | 2.289 | 2.517 | 1.788 | 2.400 | 2.516 | 2.376 | 109 | 2.548 |
+| MiMo V2.6 Pro | API | 2.172 | 2.533 | 2.498 | 0.983 | 2.223 | 2.623 | 2.172 | 100 | 2.606 |
 
 ## RxnExBench · standard inference
 
@@ -459,6 +465,25 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | 15 | Gemini-2.5-Flash | 10.69 | 39.13 | 21.03 | 18.55 | 34.36 | 24.75 |
 | 16 | Llama-4-Scout | 7.86 | 29.72 | 20.37 | 21.66 | 25.77 | 21.08 |
 | 17 | Intern-S1-mini | 11.06 | 36.04 | 16.97 | 12.42 | 16.84 | 18.67 |
+
+## PhiLiveBench
+
+[Paper v1, Table 3](https://arxiv.org/html/2612.03735v1#S3.T3) · 261 Earth observation tasks and 12 configurations; numeric outcomes averaged over three judge runs. Scores are on 0–2, not pass rates. Trace metrics are separate.
+
+| Candidate | Overall outcome | Agent-as-judge | Rubric | Numerical | Deterministic |
+| --- | --- | --- | --- | --- | --- |
+| DeepSeek-V4-Flash-Vision-Exp-multi | 0.856 | 1.196 | 0.740 | 0.424 | 0.404 |
+| Qwen3.6-27B | 0.790 | 1.021 | 0.823 | 0.138 | 0.386 |
+| Mistral-Small-4 | 0.717 | 1.056 | 0.581 | 0.235 | 0.281 |
+| MiMo-V2.6-Flash-multi | 0.699 | 1.042 | 0.536 | 0.212 | 0.456 |
+| Mistral-Large | 0.650 | 0.963 | 0.540 | 0.091 | 0.263 |
+| GLM-5.3-Flash-OR | 0.618 | 1.119 | 0.283 | 0.183 | 0.316 |
+| EVE-Instruct-multi | 0.545 | 0.762 | 0.499 | 0.069 | 0.333 |
+| Mistral-Small-3.2-single | 0.464 | 0.619 | 0.419 | 0.295 | 0.193 |
+| EVE-Instruct-single | 0.361 | 0.672 | 0.075 | 0.273 | 0.105 |
+| Qwen3-8B | 0.342 | 0.540 | 0.259 | 0.091 | 0.175 |
+| Mistral-Small-3.2-multi | 0.290 | 0.394 | 0.275 | 0.036 | 0.105 |
+| OpenEarthAgent | 0.187 | 0.405 | 0.006 | 0.000 | 0.105 |
 
 ## AI4Sci-Bench
 

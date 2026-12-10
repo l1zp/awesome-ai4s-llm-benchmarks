@@ -70,15 +70,15 @@ function draw(){
   if(asc)filtered=[...filtered].sort((a,b)=>(gIdx(a)-gIdx(b))||-cmp(a,b));
   el('metric').value=metric;el('direction').textContent=ascending?T('分数从低到高','Score: low to high'):T('分数从高到低','Score: high to low');el('count').textContent=T('显示 ','Showing ')+filtered.length+' / '+d.rows.length+T(' 项',' entries');
   const head=make('tr');const th=(x,c)=>{let n=make('th',x,c);n.scope='col';head.append(n);return n;};
-  if(d.id!=='stem')th(T('名次','Rank'));
-  th(d.id==='stem'?T('学科','Discipline'):T('模型','Model')+(d.id==='delta'?T(' + 框架',' + harness'):''));
+  th(T('名次','Rank'));
+  th(T('模型','Model')+(d.id==='delta'?T(' + 框架',' + harness'):''));
   metrics.forEach((name,i)=>{const h=th(undefined,'num');if(i===metric)h.setAttribute('aria-sort',ascending?'ascending':'descending');const b=make('button',name+(i===metric?(ascending?' ↑':' ↓'):''));b.type='button';b.onclick=()=>{asc=i===metric?!asc:false;metric=i;draw();el('head').querySelectorAll('button')[i].focus();};h.append(b);});
   if(d.inputColumn)th(T('输入配置','Input configuration'));
   if(d.id==='delta')th(T('95% 置信区间','95% confidence interval'),'num');
   el('head').replaceChildren(head);
   let lastG=null;
   let rows=filtered.flatMap(r=>{const out=[];if(d.groups&&gIdx(r)!==lastG){lastG=gIdx(r);const gt=make('tr','', 'group-row'),gd=make('td',groupLabel(groups[lastG]),'group-cell');gd.colSpan=head.children.length;gt.append(gd);out.push(gt);}
-    const tr=make('tr');if(d.id!=='stem')tr.append(make('td',String(ranks.get(r)),ranks.get(r)===1?'rank winner':'rank'));
+    const tr=make('tr');tr.append(make('td',String(ranks.get(r)),ranks.get(r)===1?'rank winner':'rank'));
     const name=make('th',rowLabel(r[0]),'model');name.scope='row';tr.append(name);
     r[1].forEach((v,i)=>{const td=make('td',fmt(d,v,i),'num'+(i===metric&&ranks.get(r)===1?' winner':''));if(r[2][i])td.append(make('span',r[2][i],'subval'));if((d.id==='sciexam'||d.pm)&&i===0&&r[3])td.append(make('span','± '+r[3]+(d.pmLabel===undefined?' SE':d.pmLabel),'subval'));tr.append(td);});
     if(d.inputColumn)tr.append(make('td',inputLabel(r[5])));
@@ -90,7 +90,7 @@ function draw(){
   const best=sorted.filter(r=>filtered.includes(r)&&gIdx(r)===chartGroup).slice(0,3);
   if(!best.length){c.append(make('div',filtered.length?T('匹配结果不参与排名。','The matching results are unranked.'):T('没有可显示的成绩。','No scores to display.')));return;}
   const max=scaleEnd(d,metric,Math.max(...best.map(r=>r[1][metric])));
-  top.append(make('span',metrics[metric]+' · '+(d.id==='stem'?T('前三学科','Top 3 disciplines'):T('前 3 项','Top 3'))+(d.groups?' · '+groupLabel(groups[chartGroup],true):''),'chart-title'),make('span','0–'+max+(d.units[metric]==='%'?'%':''),'scale'));c.append(top,chartRows);
+  top.append(make('span',metrics[metric]+' · '+T('前 3 项','Top 3')+(d.groups?' · '+groupLabel(groups[chartGroup],true):''),'chart-title'),make('span','0–'+max+(d.units[metric]==='%'?'%':''),'scale'));c.append(top,chartRows);
   for(const r of best){const line=make('div',undefined,'bar-line'),lbl=make('span',rowLabel(r[0]),'bar-label'),tr=make('div',undefined,'track'),fill=make('div',undefined,'bar-fill');lbl.title=lbl.textContent;fill.style.width=(Math.min(r[1][metric]/max,1)*100)+'%';tr.setAttribute('aria-hidden','true');tr.append(fill);line.append(lbl,tr,make('span',fmt(d,r[1][metric],metric),'bar-value'));chartRows.append(line);}
 }
 const catalogueButtons=new Map();

@@ -21,6 +21,7 @@ const SUBJECT_TAGS = {
   ai4scibench:'general biology chemistry materials physics math computing health',
   fantastic:'general computing', delta:'general',
   sciexam:'general',
+  philivebench:'earth',
   stem:'general biology chemistry physics earth engineering', rxn:'chemistry',
   frontier:'general biology chemistry physics', paperbench:'computing', scicode:'general biology chemistry physics math materials computing',
   see:'general biology chemistry materials', physclosure:'physics', rcbench:'general biology chemistry physics math materials earth computing engineering',

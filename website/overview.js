@@ -49,6 +49,7 @@ const SOURCE_MODEL_IDENTITIES = {
     'Fable 5.1 (Claude Code)':'Claude Fable 5.1',
     'Sonnet 5.5 (high) (Claude Code)':'Claude Sonnet 5.5',
   },
+  stem: {'Hy4 Preview':'Hunyuan-4 Preview'},
   sympybench: {'Anthropic Sonnet-3.7':'Claude 3.7 Sonnet'},
   qcstark: {'Sonnet 5':'Claude Sonnet 5','Opus 4.1':'Claude Opus 4.1'},
   // Issue #12: Science60 Table tab:science60-main and the HyBioBench results
@@ -64,12 +65,8 @@ const SOURCE_MODEL_IDENTITIES = {
 
 function buildOverview(boards) {
   const models = new Map();
-  const columns = boards.map(board => ({
-    board,
-    noteOnly: board.id === 'stem' ? '只公布各学科领先者，未发布可直接横比的模型整表' : '',
-  }));
-  for (const {board, noteOnly} of columns) {
-    if (noteOnly) continue;
+  const columns = boards.map(board => ({board}));
+  for (const {board} of columns) {
     for (const row of board.rows) {
       const name = row[0].normalize('NFKC').trim();
       const aliases = SOURCE_MODEL_IDENTITIES[board.id];
@@ -226,7 +223,7 @@ function mountOverview(boards) {
     const modelHeader = node('th', T('模型 / 报告配置','Model / reported configuration'), 'ov-pin'); modelHeader.scope='col';
     modelHeader.append(node('small',T('模型发布日期 ↓','Model release date ↓')));
     h.append(modelHeader);
-    for (const {board,noteOnly,suite,children,suiteToggle} of displayed) {
+    for (const {board,suite,children,suiteToggle} of displayed) {
       const th = node('th'); th.scope = 'col';
       if(suite){
         th.dataset.board=suite.id;
@@ -239,8 +236,8 @@ function mountOverview(boards) {
       const title = detailLink(board);
       const member=suiteMember(board.id);
       title.textContent=member? T(...member.group.label)+' · '+T(...member.label):board.name;
-      th.append(title, node('small', noteOnly ? T('无整表','No full table') : translated(board,'metrics')[board.metric]));
-      th.title = noteOnly ? T(noteOnly,'Only domain leaders are available, not a full model table.') : translated(board,'scope');
+      th.append(title, node('small', translated(board,'metrics')[board.metric]));
+      th.title = translated(board,'scope');
       h.append(th);
     }
     ui('head').replaceChildren(h);
@@ -256,7 +253,7 @@ function mountOverview(boards) {
         name.append(link);
       } else name.append(node('small',T('发布日期待核实','Release date unverified')));
       tr.append(name);
-      for (const {board,noteOnly,suite,children} of displayed) {
+      for (const {board,suite,children} of displayed) {
         if(suite){
           const count=children.filter(child=>m.cells.has(child.board.id)).length;
           const coverage=node('td',count?count+' / '+children.length:'·','ov-suite-cell');
@@ -275,7 +272,7 @@ function mountOverview(boards) {
           td.append(button);
         } else {
           td.textContent = '·';
-          td.setAttribute('aria-label', noteOnly ? T(noteOnly,'Only domain leaders are available, not a full model table.') : T('未收录该配置的可比成绩','No comparable score listed for this configuration'));
+          td.setAttribute('aria-label', T('未收录该配置的可比成绩','No comparable score listed for this configuration'));
         }
         tr.append(td);
       }
