@@ -20,6 +20,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | PhysClosureBench · 50 tasks | Claude Opus 5, **6.29** | Mean Atomic Score / 10 |
 | ResearchClawBench · 40 tasks | Claude Code (Claude-Opus-4.6), **21.5** | Overall score / 100 |
 | SGI-Bench · 4 task families | Gemini-3-Pro, **33.83** | SGI-Score / 100 |
+| AI4Sci-Bench · 100 tasks, 3 attempts each | GPT-6.2 Astra High and Max, **24.3%** (tie) | Single-attempt pass rate |
 <!-- AUTO-GLANCE:BEGIN -->
 | AnewDesignBench · 作者自评 · 50 题私有集 · 4 种分子模态 | Gemini 4 Neon, **33.3%** | 总通过率 (%) |
 | CURIE · 6 类任务 · 零样本 | Gemini 1.5 Flash, **0.13** | DFT (/ 1) |
@@ -458,6 +459,23 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | 15 | Gemini-2.5-Flash | 10.69 | 39.13 | 21.03 | 18.55 | 34.36 | 24.75 |
 | 16 | Llama-4-Scout | 7.86 | 29.72 | 20.37 | 21.66 | 25.77 | 21.08 |
 | 17 | Intern-S1-mini | 11.06 | 36.04 | 16.97 | 12.42 | 16.84 | 18.67 |
+
+## AI4Sci-Bench
+
+[Author Overall table](https://labs.scale.com/ai4science#results) · [Paper](https://arxiv.org/abs/2612.13502v1). The 100-task evaluation is not a rerun of the public-input subset. Preserve the three metrics and each model–harness–effort configuration separately. The provider’s pages describe refusal handling differently, so this table retains the author’s published values.
+
+| Model · harness · effort | Passed attempts / 300 | Pass@1 | At least one of 3 | All 3 passed |
+| :--- | ---: | ---: | ---: | ---: |
+| GPT-6.2 Astra · Codex CLI · Max | 73 | 24.3% | 33% | 16% |
+| GPT-6.2 Astra · Codex CLI · High | 73 | 24.3% | 35% | 14% |
+| Claude Fable 5.2 · Claude Code · Max | 61 | 20.3% | 39% | 5% |
+| Claude Fable 5.2 · Claude Code · High | 50 | 16.7% | 33% | 5% |
+| Gemini 4 Neon · Gemini CLI · xHigh | 43 | 14.3% | 23% | 6% |
+| Gemini 4 Neon · Gemini CLI · High | 35 | 11.7% | 22% | 3% |
+| Gemini 4 Carbon · Antigravity · High | 35 | 11.7% | 25% | 1% |
+| Claude Opus 5.5 · Claude Code · High | 22 | 7.3% | 20% | 0% |
+| GPT-6 Astra · Codex CLI · High | 17 | 5.7% | 16% | 0% |
+| Claude Fable 5.1 · Claude Code · High | 11 | 3.7% | 11% | 0% |
 
 <!-- AUTO-LEADERBOARDS:BEGIN -->
 ## More benchmarks (author-reported snapshots)

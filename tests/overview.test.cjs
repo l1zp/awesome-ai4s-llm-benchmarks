@@ -238,12 +238,13 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
   // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
   // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8). Issues #7–#9 add four boards (RSI4S-Bench, Science60, HyBioBench ×2; none has Anthropic rows in this view), so 69 boards are hidden (65 + 4).
-  assert.equal(header.length,8);
+  assert.equal(header.length,9);
+  assert.ok(header.includes('ai4scibench'));
   assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
   assert.ok(header.includes('tbscience')&&header.includes('biophysbridge'));
   assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(!header.includes('stem')&&!header.includes('frontier'));
-  assert.equal(el('ov-body').children.length,14);
+  assert.equal(el('ov-body').children.length,18);
   assert.match(el('ov-count').textContent,/隐藏 69/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
@@ -473,5 +474,30 @@ test('issue #12: shorthand Hy/ds labels resolve per board and MiMo maps to Xiaom
     select('ov-provider','DeepSeek');
     assert.match(flat(el('ov-body')),/ds-v4\.1-flash \(DSH\)/);
     if (lang==='en') assert.doesNotMatch(flat(el('ov-body'))+flat(el('ov-head'))+el('ov-count').textContent,/[\u4e00-\u9fff]/);
+  }
+});
+
+test('AI4Sci-Bench separates all ten published configurations and their denominators',()=>{
+  const b=scores.find(x=>x.id==='ai4scibench');
+  assert.equal(b.rows.length,10);
+  const cleaned=JSON.parse(JSON.stringify(b.rows.map(r=>[Number(r[2][0].split(' / ')[0]),...r[1]])));
+  assert.deepEqual(cleaned,[[73,24.3,33,16],[73,24.3,35,14],[61,20.3,39,5],[50,16.7,33,5],[43,14.3,23,6],[35,11.7,22,3],[35,11.7,25,1],[22,7.3,20,0],[17,5.7,16,0],[11,3.7,11,0]]);
+  assert.equal(cleaned.reduce((n,r)=>n+r[0],0),420);
+  const m=buildOverview([b]).models;
+  assert.equal(m.length,10);
+  assert.equal(m.filter(x=>releaseFilter(x,'recent','2026-06-08','2026-12-08')).length,10);
+  for(const lang of ['zh','en']){
+    const {el}=page('#ai4scibench','?lang='+lang);
+    assert.equal(el('track-title').textContent,'AI4Sci-Bench');
+    assert.equal(el('rows').children.length,10);
+    assert.deepEqual(el('rows').children.slice(0,2).map(r=>r.children[0].textContent),['1','1']);
+    assert.match(flat(el('rows')),/73 \/ 300/);
+    assert.match(flat(el('bench-access')),lang==='zh'?/33 个任务包.*15 个具备公开输入/:/33 released task packages, 15 with public inputs/);
+    assert.match(flat(el('bench-metric')),lang==='zh'?/单次通过率/:/Single-attempt pass rate/);
+    el('metric').on.change({currentTarget:{value:1}});
+    assert.match(el('rows').children[0].children[1].textContent,/Claude Fable 5.2.*Max/);
+    el('metric').on.change({currentTarget:{value:2}});
+    assert.match(el('rows').children[0].children[1].textContent,/GPT-6.2 Astra.*Max/);
+    assert.match(flat(el('bench-metric')),lang==='zh'?/三次全通过/:/All three passed/);
   }
 });

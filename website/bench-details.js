@@ -2039,5 +2039,15 @@ const BENCH_DETAILS = {
       "scope": "19 tasks: 13 end-to-end research assessments and 6 specialized assessments across five life-science domains. The main board reports 13 tasks × five runs per model; 65 is the number of runs, not independent tasks. Specialized tasks are scored on continuous task-specific metrics. Public access: 17 tasks are public (4 with data in Git, 4 via GitHub Releases `data-v1.0`, 9 rebuilt by local scripts from the original sources); 2 clinical specialized tasks are internal only. License: code, containers and verifiers Apache-2.0; third-party datasets keep their upstream terms, some non-commercial.",
       "access": "Public access: 17 tasks are public (4 with data in Git, 4 via GitHub Releases data-v1.0, 9 rebuilt by scripts from the original sources); 2 clinical specialized tasks are internal only. License: code, containers and verifiers are Apache-2.0; third-party data keeps upstream terms, some non-commercial (NC). Reproducibility: public tasks ship reference implementations and verifiers, but script-built tasks depend on upstream terms and internal tasks cannot be reproduced externally."
     }
+  },
+  "ai4scibench": {
+    "focus": "从原始数据或模拟器出发完成端到端计算科研分析；在封存参考下对提交产物和可复算结果评分。",
+    "scope": "100 项 · 10 个配置 · 每任务 3 次尝试",
+    "access": "论文与汇总成绩公开。作者发布了 33 个任务包，其中 15 个具备公开输入；完整官方复评仍依赖受限参考资料。此处成绩覆盖 100 项，不是公开子集成绩。",
+    "en": {
+      "focus": "End-to-end computational research analysis from raw data or simulators (Scale Labs)",
+      "scope": "100 tasks in six domain groups; 7 models in 10 configurations, with 3 attempts per task. 33 released task packages, 15 with public inputs; official reference materials are restricted.",
+      "access": "The paper and aggregate results are public. The authors list 33 released task packages, 15 with public inputs; full official re-evaluation still depends on restricted reference materials. Scores cover 100 tasks, not the public-input subset."
+    }
   }
 };
