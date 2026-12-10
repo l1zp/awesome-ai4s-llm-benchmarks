@@ -18,6 +18,7 @@ const SUBJECTS = {
 };
 const SUBJECT_TAGS = {
   tbscience:'general biology physics earth math engineering', critpt:'physics',
+  ai4scibench:'general biology chemistry materials physics math computing health',
   fantastic:'general computing', delta:'general',
   sciexam:'general',
   stem:'general biology chemistry physics earth engineering', rxn:'chemistry',

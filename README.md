@@ -8,6 +8,7 @@ A curated index of benchmarks for evaluating large language models, vision-langu
 
 | Benchmark | Focus | Scope | Official links and access |
 | :--- | :--- | :--- | :--- |
+| **AI4Sci-Bench** | End-to-end computational research analysis from raw data or simulators (Scale Labs) | 100 tasks in six domain groups; 7 models in 10 configurations, with 3 attempts per task. 33 released task packages, 15 with public inputs; official reference materials are restricted. | [Paper (v1)](https://arxiv.org/abs/2612.13502v1) · [Official results](https://labs.scale.com/ai4science#results) |
 | **FantasticML** | Frontier ML research, including AI for Science | 48 expert-verified research tasks across seven areas; AI for Science is one area, not the entire suite. | [Paper (v1)](https://arxiv.org/abs/2612.03329v1) · [Task index](https://fantastic-ml.com/tasks/) · [Code](https://github.com/imbernoulli/fantastic-ml) |
 | **DeltaScience** | Scientific agent workflows and deliverables | Platform v1.0 evaluates 65 private tasks across seven discipline groups. The report and platform are public; the evaluation tasks are not. | [Report (arXiv v2)](https://arxiv.org/abs/2611.35868v2) · [Platform code](https://github.com/deepmodeling/DeltaScience) |
 | **SCI-AGENT-EXAM** | End-to-end scientific research workflows | 120 expert-curated tasks across 11 fields and seven task types. Agents produce both executable and written artifacts. | [Paper (v1)](https://arxiv.org/abs/2610.32441v1) · [Author code and data](https://github.com/SKYLENAGE-AI/Sci-Agent-Exam) |
