@@ -23,6 +23,20 @@ const BENCH_SUITES = [
     ],
   },
   {
+    id:'autoresearcharena', name:'AutoResearch Arena',
+    subtitle:['计算研究 · 按协议独立排名','Computational research · protocol-specific ranks'],
+    groups:[
+      {id:'computation', label:['计算建模','Computational modeling'], children:[
+        ['arena-arc','ARC-WBE-2026','ARC-WBE-2026'],
+        ['arena-mountaincar','连续控制','MountainCar-Continuous'],
+      ]},
+      {id:'applied', label:['应用机器学习','Applied machine learning'], children:[
+        ['arena-psy','PsyDefDetect','PsyDefDetect'],
+        ['arena-admet','TDC-ADMET-Tox','TDC-ADMET-Tox'],
+      ]},
+    ],
+  },
+  {
     id:'hybiobench', name:'HyBioBench',
     subtitle:['生命科学科研智能体','Life-science research agents'],
     groups:[

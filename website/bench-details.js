@@ -2059,5 +2059,55 @@ const BENCH_DETAILS = {
       "scope": "261 human-validated tasks; 12 configurations in the paper’s outcome table. Public author repository; exact replay and third-party asset rights not verified.",
       "access": "The public author repository includes tasks and evaluation configuration and has a root Apache-2.0 license. Rights to third-party assets and exact replay of published results have not been verified. This site only displays aggregate scores."
     }
+  },
+  "arena-arc": {
+    "focus": "评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。",
+    "scope": "12 条已审核成绩 · 4 个分组",
+    "access": "作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。",
+    "en": {
+      "focus": "Computational research artifacts produced by model–framework configurations",
+      "scope": "Five topics. The paper reports 125 valid outcomes across 140 planned conditions; the reviewed CSV ranks only 35 observations across four topics, within each backbone and protocol. BabyLM is unranked.",
+      "access": "Author code and reviewed results are public; per-asset terms and exact replay were not verified."
+    }
+  },
+  "arena-mountaincar": {
+    "focus": "评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。",
+    "scope": "9 条已审核成绩 · 5 个分组",
+    "access": "作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。",
+    "en": {
+      "focus": "Computational research artifacts produced by model–framework configurations",
+      "scope": "Five topics. The paper reports 125 valid outcomes across 140 planned conditions; the reviewed CSV ranks only 35 observations across four topics, within each backbone and protocol. BabyLM is unranked.",
+      "access": "Author code and reviewed results are public; per-asset terms and exact replay were not verified."
+    }
+  },
+  "arena-psy": {
+    "focus": "评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。",
+    "scope": "9 条已审核成绩 · 3 个分组",
+    "access": "作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。",
+    "en": {
+      "focus": "Computational research artifacts produced by model–framework configurations",
+      "scope": "Five topics. The paper reports 125 valid outcomes across 140 planned conditions; the reviewed CSV ranks only 35 observations across four topics, within each backbone and protocol. BabyLM is unranked.",
+      "access": "Author code and reviewed results are public; per-asset terms and exact replay were not verified."
+    }
+  },
+  "arena-admet": {
+    "focus": "评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。",
+    "scope": "5 条已审核成绩 · 3 个分组",
+    "access": "作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。",
+    "en": {
+      "focus": "Computational research artifacts produced by model–framework configurations",
+      "scope": "Five topics. The paper reports 125 valid outcomes across 140 planned conditions; the reviewed CSV ranks only 35 observations across four topics, within each backbone and protocol. BabyLM is unranked.",
+      "access": "Author code and reviewed results are public; per-asset terms and exact replay were not verified."
+    }
+  },
+  "herbench": {
+    "focus": "让构建者在开发集上迭代科研执行框架，再看自选版本在未见论文上的表现。",
+    "scope": "164 项任务来自 37 篇 ICLR 2025 论文；表 2 的留出评测为 15 篇论文、66 项。",
+    "access": "作者公开 MIT 代码，另提供任务包入口；未核实任务包内容、访问条件和独立复现。",
+    "en": {
+      "focus": "Building and iterating executor harnesses for research agents",
+      "scope": "164 tasks from 37 ICLR 2025 papers. Table 2 covers 66 paper-disjoint held-out tasks from 15 papers, with seven builder configurations and a fixed executor.",
+      "access": "Author code is public under MIT; the authors link a separate task release. Contents, access conditions, and independent replay are not verified."
+    }
   }
 };

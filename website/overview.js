@@ -49,6 +49,10 @@ const SOURCE_MODEL_IDENTITIES = {
     'Fable 5.1 (Claude Code)':'Claude Fable 5.1',
     'Sonnet 5.5 (high) (Claude Code)':'Claude Sonnet 5.5',
   },
+  herbench: {
+    'Opus 5.5 / Claude Code':'Claude Opus 5.5',
+    'Haiku 5.5 / Claude Code':'Claude Haiku 5.5',
+  },
   stem: {'Hy4 Preview':'Hunyuan-4 Preview'},
   sympybench: {'Anthropic Sonnet-3.7':'Claude 3.7 Sonnet'},
   qcstark: {'Sonnet 5':'Claude Sonnet 5','Opus 4.1':'Claude Opus 4.1'},
