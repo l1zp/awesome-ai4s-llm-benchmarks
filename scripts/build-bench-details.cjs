@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const source = p => fs.readFileSync(path.join(root,p),'utf8');
 const scores = JSON.parse(source('website/data.js').trim().replace(/^const SCORES\s*=\s*/, '').replace(/;$/, ''));
-const aliases = {tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
+const aliases = {"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
 const catalogue = new Map(source('README.md').split(/\r?\n/).flatMap(line => {
   const m = /^\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/.exec(line);
   if (!m) return [];
@@ -31,6 +31,12 @@ const zh = {
   scienceqa:['根据题干、图像及背景材料回答多选科学题。','约 2.1 万题；包括只含文本和含图像的题。本页采用原论文的成绩快照。','作者项目页与数据卡的许可标注冲突，不能把数据卡作为商用授权。'],
 };
 const zhOther = {
+  "arena-arc":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","12 条已审核成绩 · 4 个分组"],
+  "arena-mountaincar":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","9 条已审核成绩 · 5 个分组"],
+  "arena-psy":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","9 条已审核成绩 · 3 个分组"],
+  "arena-admet":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","5 条已审核成绩 · 3 个分组"],
+  "herbench":["让构建者在开发集上迭代科研执行框架，再看自选版本在未见论文上的表现。","164 项任务来自 37 篇 ICLR 2025 论文；表 2 的留出评测为 15 篇论文、66 项。"],
+
   philivebench:["评估智能体能否调用工具、检索并分析地球观测数据，以及提交可核验的科研结果。","261 项人工核验任务，含实时、快照依赖和固定数据；论文表 3 给出 12 个配置。"],
   ai4scibench:["从原始数据或模拟器出发完成端到端计算科研分析；在封存参考下对提交产物和可复算结果评分。","100 项 · 10 个配置 · 每任务 3 次尝试"],
   tbscience:['评测终端智能体能否完成经过专家设计的科学研究工作。','0.1 版有 70 项任务，涵盖生命、物理、地球、数学和工程科学；按任务对应的测试评分。'],
@@ -236,6 +242,12 @@ for (const score of scores) {
   const translated = custom || zhOther[score.id];
   if (!translated) throw new Error('Missing Chinese profile: ' + score.id);
   const explicitAccess = {
+    "arena-arc":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
+    "arena-mountaincar":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
+    "arena-psy":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
+    "arena-admet":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
+    "herbench":["作者公开 MIT 代码，另提供任务包入口；未核实任务包内容、访问条件和独立复现。","Author code is public under MIT; the authors link a separate task release. Contents, access conditions, and independent replay are not verified."],
+
     philivebench:["作者仓库公开，包含任务与评测配置；根许可为 Apache-2.0，未核实第三方素材权利或论文成绩能否精确复跑。本站只展示汇总分数。","The public author repository includes tasks and evaluation configuration and has a root Apache-2.0 license. Rights to third-party assets and exact replay of published results have not been verified. This site only displays aggregate scores."],
     stem:["完整 120 题未公开；另有单独的 60 题公开版 STEMBench-small，不适用此榜成绩。","The full 120 tasks are private. STEMBench-small is a separate public 60-task release and is not covered by these results."],
     ai4scibench:["论文与汇总成绩公开。作者发布了 33 个任务包，其中 15 个具备公开输入；完整官方复评仍依赖受限参考资料。此处成绩覆盖 100 项，不是公开子集成绩。","The paper and aggregate results are public. The authors list 33 released task packages, 15 with public inputs; full official re-evaluation still depends on restricted reference materials. Scores cover 100 tasks, not the public-input subset."],

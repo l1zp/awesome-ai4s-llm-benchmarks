@@ -89,6 +89,14 @@ function draw(){
   const chartGroup=groups.findIndex((g,i)=>g.ranked!==false&&filtered.some(r=>gIdx(r)===i));
   const best=sorted.filter(r=>filtered.includes(r)&&gIdx(r)===chartGroup).slice(0,3);
   if(!best.length){c.append(make('div',filtered.length?T('匹配结果不参与排名。','The matching results are unranked.'):T('没有可显示的成绩。','No scores to display.')));return;}
+  // A negative CSS width is invalid. Show signed values without bars when
+  // the displayed leaders include negatives; do not imply a zero-based scale.
+  if(best.some(r=>r[1][metric]<0)){
+    top.append(make('span',metrics[metric]+(d.groups?' · '+groupLabel(groups[chartGroup],true):''),'chart-title'));
+    c.append(top,chartRows);
+    for(const r of best)chartRows.append(make('div',rowLabel(r[0])+' · '+fmt(d,r[1][metric],metric),'bar-value'));
+    return;
+  }
   const max=scaleEnd(d,metric,Math.max(...best.map(r=>r[1][metric])));
   top.append(make('span',metrics[metric]+' · '+T('前 3 项','Top 3')+(d.groups?' · '+groupLabel(groups[chartGroup],true):''),'chart-title'),make('span','0–'+max+(d.units[metric]==='%'?'%':''),'scale'));c.append(top,chartRows);
   for(const r of best){const line=make('div',undefined,'bar-line'),lbl=make('span',rowLabel(r[0]),'bar-label'),tr=make('div',undefined,'track'),fill=make('div',undefined,'bar-fill');lbl.title=lbl.textContent;fill.style.width=(Math.min(r[1][metric]/max,1)*100)+'%';tr.setAttribute('aria-hidden','true');tr.append(fill);line.append(lbl,tr,make('span',fmt(d,r[1][metric],metric),'bar-value'));chartRows.append(line);}

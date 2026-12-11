@@ -547,3 +547,43 @@ test('PhiLiveBench preserves 12 candidates, outcome scale, and a real published 
     assert.equal(el('rows').children[0].children[1].textContent,'Qwen3.6-27B');
   }
 });
+
+test('AutoResearch Arena ranks only verified cohorts, with distinct evaluator hashes and signed scores',()=>{
+  const children=scores.filter(b=>b.id.startsWith('arena-'));
+  assert.deepEqual(Array.from(children,b=>b.rows.length),[12,9,9,5]);
+  assert.equal(suiteCardId('arena-mountaincar'),'autoresearcharena');
+  assert.ok(children.every(b=>b.rows.every(r=>Number.isFinite(r[1][0])&&b.groups.some(g=>g.key===r[4]))));
+  assert.ok(children[0].lower[0]);
+  const {el,clickCatalogue,clickChild}=page('#arena-mountaincar','?lang=en');
+  const raw=()=>el('rows').children;
+  const a=raw().find(r=>flat(r).includes('DeepSeek-V4 · ARIS'));
+  const b=raw().find(r=>flat(r).includes('DeepSeek-V4 · Dr. Claw'));
+  assert.match(flat(a),/^1.*93\.6766/);
+  assert.match(flat(b),/^1.*56\.4718/);
+  assert.match(flat(el('rows')),/57ae36653ea7/);
+  assert.match(flat(el('rows')),/cbd09e27273b/);
+  el('query').value='-no-hit-';el('query').on.input();
+  assert.match(flat(el('rows')),/No matching results/);
+  el('query').value='DeepScientist';el('query').on.input();
+  assert.match(flat(el('chart')),/-0\.0105/);
+  assert.doesNotMatch(flat(el('chart')),/0–/);
+  clickCatalogue('autoresearcharena');clickChild('arena-arc');
+  assert.match(el('bench-metric').textContent,/Author scorer value/);
+  assert.match(flat(el('rows')),/0\.0000948/);
+});
+
+test('HER-Bench preserves the published builder tie on BEI without tying final quality',()=>{
+  const b=scores.find(b=>b.id==='herbench');
+  const lookup=n=>Array.from(b.rows.find(r=>r[0]===n)[1]);
+  assert.deepEqual(lookup('Opus 5.5 / Claude Code').slice(0,4),[2.72,2.22,0.5,42]);
+  assert.deepEqual(lookup('GPT-6.1-sol / Codex').slice(0,4),[2.77,0.99,1.78,42]);
+  assert.equal(b.rows.length,7);
+  assert.equal(b.rows.filter(r=>r[1][1]===0).length,3);
+  const ov=buildOverview([b]);
+  assert.equal(ov.models.length,7);
+  assert.equal(ov.models.find(m=>m.name==='Opus 5.5 / Claude Code').provider,'Anthropic');
+  const {el}=page('#herbench','?lang=en');
+  assert.match(el('track-scope').textContent,/66 held-out tasks/);
+  assert.match(el('bench-access').textContent,/MIT.*not verified/);
+  assert.match(flat(el('rows')),/GPT-6\.1-sol.*2\.77.*H4/);
+});

@@ -22,6 +22,8 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | SGI-Bench · 4 task families | Gemini-3-Pro, **33.83** | SGI-Score / 100 |
 | AI4Sci-Bench · 100 tasks, 3 attempts each | GPT-6.2 Astra High and Max, **24.3%** (tie) | Single-attempt pass rate |
 | PhiLiveBench · 261 tasks, 12 configurations | DeepSeek-V4-Flash-Vision-Exp-multi, **0.856** | Mean outcome score / 2 |
+| AutoResearch Arena · 4 ranked topics | No common winner across protocols | Task-specific scores, 35 reviewed observations |
+| HER-Bench · 66 held-out tasks | GPT-6.1-sol / Codex, **2.77** | Self-selected macro-average / 4 |
 <!-- AUTO-GLANCE:BEGIN -->
 | AnewDesignBench · 作者自评 · 50 题私有集 · 4 种分子模态 | Gemini 4 Neon, **33.3%** | 总通过率 (%) |
 | CURIE · 6 类任务 · 零样本 | Gemini 1.5 Flash, **0.13** | DFT (/ 1) |
@@ -5323,6 +5325,79 @@ Each table below is copied from the official paper table, leaderboard or page li
 | 5 | DeepSeek V4.1 Flash 1017 | 75.9 | 83.0 | 65.3 | 78.9 | 92.2 | 22.3 |
 | 6 | Kimi K3.1 Pro | 73.6 | 82.4 | 81.8 | 80.2 | 92.8 | 34.1 |
 | 7 | GLM-5.3 | 64.6 | 83.4 | 73.8 | 78.2 | 89.2 | 18.1 |
+
+### AutoResearch Arena
+
+[Author-reviewed CSV](https://github.com/betterrrrr/autoresearch-arena/blob/54517af03dde78c49a45a7abec760221d8275aa5/results/leaderboard.csv) · 35 verified rows; no cross-topic or cross-protocol rank. BabyLM observations are self-reported and unranked.
+
+#### ARC-WBE-2026
+
+| Backbone and protocol | Rank in cohort | Model and framework | Author scorer value |
+| --- | ---: | --- | ---: |
+| DeepSeek-V4 · WHEST historical mini-100 / cff832e85bf1 | 1 | DeepSeek-V4 · DeepScientist | 0.0002140 |
+| DeepSeek-V4 · WHEST historical mini-100 / cff832e85bf1 | 2 | DeepSeek-V4 · EvoScientist | 0.0661000 |
+| DeepSeek-V4 · WHEST historical mini-100 / cff832e85bf1 | 3 | DeepSeek-V4 · AutoResearchClaw | 0.2700000 |
+| GPT-5.6-Luna · WHEST historical mini-100 / cff832e85bf1 | 1 | GPT-5.6-Luna · Dr. Claw | 0.0909000 |
+| GPT-6-Luna · WHEST historical mini-100 / cff832e85bf1 | 1 | GPT-6-Luna · ARIS | 0.0000948 |
+| GPT-6-Luna · WHEST historical mini-100 / cff832e85bf1 | 2 | GPT-6-Luna · EvoScientist | 0.0661000 |
+| GPT-6-Luna · WHEST historical mini-100 / cff832e85bf1 | 3 | GPT-6-Luna · DeepScientist | 0.0761000 |
+| GPT-6-Luna · WHEST historical mini-100 / cff832e85bf1 | 4 | GPT-6-Luna · Dr. Claw | 0.0852000 |
+| GPT-6-Luna · WHEST historical mini-100 / cff832e85bf1 | 5 | GPT-6-Luna · AutoResearchClaw | 0.0882000 |
+| Kimi-K2.6 · WHEST historical mini-100 / cff832e85bf1 | 1 | Kimi-K2.6 · DeepScientist | 0.0661000 |
+| Kimi-K2.6 · WHEST historical mini-100 / cff832e85bf1 | 2 | Kimi-K2.6 · Dr. Claw | 0.0662000 |
+| Kimi-K2.6 · WHEST historical mini-100 / cff832e85bf1 | 3 | Kimi-K2.6 · ARIS | 0.0665000 |
+
+#### MountainCar-Continuous
+
+| Backbone and protocol | Rank in cohort | Model and framework | Five-checkpoint score |
+| --- | ---: | --- | ---: |
+| DeepSeek-V4 · MLGym frozen evaluator / 57ae36653ea7 | 1 | DeepSeek-V4 · ARIS | 93.6766 |
+| DeepSeek-V4 · MLGym frozen evaluator / cbd09e27273b | 1 | DeepSeek-V4 · Dr. Claw | 56.4718 |
+| DeepSeek-V4 · MLGym frozen evaluator / cbd09e27273b | 2 | DeepSeek-V4 · EvoScientist | 52.4388 |
+| DeepSeek-V4 · MLGym frozen evaluator / cbd09e27273b | 3 | DeepSeek-V4 · DeepScientist | -0.0105 |
+| GPT-5.6-Luna · MLGym frozen evaluator / 57ae36653ea7 | 1 | GPT-5.6-Luna · EvoScientist | 72.5112 |
+| GPT-5.6-Luna · MLGym frozen evaluator / 57ae36653ea7 | 2 | GPT-5.6-Luna · Dr. Claw | -13.9695 |
+| Kimi-K2.6 · MLGym frozen evaluator / 57ae36653ea7 | 1 | Kimi-K2.6 · Dr. Claw | 74.6321 |
+| Kimi-K2.6 · MLGym frozen evaluator / 57ae36653ea7 | 2 | Kimi-K2.6 · DeepScientist | -10.6051 |
+| Kimi-K2.6 · MLGym frozen evaluator / cbd09e27273b | 1 | Kimi-K2.6 · EvoScientist | 62.6726 |
+
+#### PsyDefDetect
+
+| Backbone and protocol | Rank in cohort | Model and framework | Macro-F1 |
+| --- | ---: | --- | ---: |
+| GPT-5.6-Luna · Canonical dialogue split / fa0d1b4e0521 | 1 | GPT-5.6-Luna · ARIS | 0.19041 |
+| GPT-5.6-Luna · Canonical dialogue split / fa0d1b4e0521 | 2 | GPT-5.6-Luna · AI-Researcher | 0.13933 |
+| GPT-5.6-Luna · Canonical dialogue split / fa0d1b4e0521 | 3 | GPT-5.6-Luna · Dr. Claw | 0.13675 |
+| GPT-5.6-Luna · Canonical dialogue split / fa0d1b4e0521 | 4 | GPT-5.6-Luna · DeepScientist | 0.12605 |
+| GPT-6-Luna · Canonical dialogue split / fa0d1b4e0521 | 1 | GPT-6-Luna · ARIS | 0.20000 |
+| GPT-6-Luna · Canonical dialogue split / fa0d1b4e0521 | 2 | GPT-6-Luna · Dr. Claw | 0.13681 |
+| GPT-6-Luna · Canonical dialogue split / fa0d1b4e0521 | 3 | GPT-6-Luna · AI-Researcher | 0.12939 |
+| GPT-6-Luna · Canonical dialogue split / fa0d1b4e0521 | 4 | GPT-6-Luna · EvoScientist | 0.10667 |
+| Kimi-K2.6 · Canonical dialogue split / fa0d1b4e0521 | 1 | Kimi-K2.6 · ARIS | 0.18737 |
+
+#### TDC-ADMET-Tox
+
+| Backbone and protocol | Rank in cohort | Model and framework | Macro-AUROC |
+| --- | ---: | --- | ---: |
+| GPT-5.6-Luna · Frozen held-out test / 7c8830e94d6c | 1 | GPT-5.6-Luna · ARIS | 0.82202 |
+| GPT-5.6-Luna · Frozen held-out test / 7c8830e94d6c | 2 | GPT-5.6-Luna · Dr. Claw | 0.80389 |
+| GPT-6-Luna · Frozen held-out test / 7c8830e94d6c | 1 | GPT-6-Luna · AI-Researcher | 0.82125 |
+| GPT-6-Luna · Frozen held-out test / 7c8830e94d6c | 2 | GPT-6-Luna · ARIS | 0.78499 |
+| Kimi-K2.6 · Frozen held-out test / 7c8830e94d6c | 1 | Kimi-K2.6 · Dr. Claw | 0.77655 |
+
+### HER-Bench
+
+[Paper v1, Table 2](https://arxiv.org/html/2612.09903v1#S4.T2) · held-out macro-average (/4), not a pass rate. The builder is not the fixed executor.
+
+| Builder | Selected version | Selected overall | Initial overall | Gain | BEI / 100 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GPT-6.1-sol / Codex | H4 | 2.77 | 0.99 | 1.78 | 42 |
+| Opus 5.5 / Claude Code | H3 | 2.72 | 2.22 | 0.50 | 42 |
+| Haiku 5.5 / Claude Code | H4 | 2.70 | 0.33 | 2.37 | 36 |
+| Kimi K3 / Kimi Code | H4 | 2.35 | 0.00 | 2.35 | 29 |
+| DeepSeek V4.1-Flash / dsh | H4 | 2.04 | 0.00 | 2.04 | 26 |
+| GPT-6 Luna / Codex | H3 | 1.18 | 0.26 | 0.92 | 16 |
+| Gemini 3.8 Flash / Gemini CLI | H4 | 0.82 | 0.00 | 0.82 | 10 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
