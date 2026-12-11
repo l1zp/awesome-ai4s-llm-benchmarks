@@ -238,13 +238,15 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
   // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
   // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8). Issues #7–#9 add four boards (RSI4S-Bench, Science60, HyBioBench ×2; none has Anthropic rows in this view), so 69 were hidden; STEMBench120 is now populated, leaving 68 hidden.
-  assert.equal(header.length,10);
+  // CryoAnalysisBench adds one suite column (two boards, Claude Fable 5.2 and Opus 5.5 rows, biology-tagged).
+  assert.equal(header.length,11);
+  assert.ok(header.includes('cryoanalysisbench'));
   assert.ok(header.includes('ai4scibench'));
   assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
   assert.ok(header.includes('tbscience')&&header.includes('biophysbridge'));
   assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(header.includes('stem')&&!header.includes('frontier'));
-  assert.equal(el('ov-body').children.length,18);
+  assert.equal(el('ov-body').children.length,20);
   assert.match(el('ov-count').textContent,/隐藏 68/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
@@ -586,4 +588,37 @@ test('HER-Bench preserves the published builder tie on BEI without tying final q
   assert.match(el('track-scope').textContent,/66 held-out tasks/);
   assert.match(el('bench-access').textContent,/MIT.*not verified/);
   assert.match(flat(el('rows')),/GPT-6\.1-sol.*2\.77.*H4/);
+});
+
+test('CryoAnalysisBench carries Ligo’s public Cryo-EM boards as a companion suite, with unranked reference rows',()=>{
+  const spa=scores.find(b=>b.id==='cryoanalysisbenchspa'), mdl=scores.find(b=>b.id==='cryoanalysisbenchmodel');
+  assert.equal(spa.rows.length,14); assert.equal(mdl.rows.length,8);
+  assert.equal(suiteCardId('cryoanalysisbenchspa'),'cryoanalysisbench');
+  assert.equal(suiteCardId('cryoanalysisbenchmodel'),'cryoanalysisbench');
+  for(const b of [spa,mdl]){
+    assert.ok(b.rows.every(r=>r[1].length===b.metrics.length&&r[1].every(v=>Number.isFinite(v))));
+    assert.match(b.note,/27 个任务/); assert.match(b.note,/不是论文 100 个任务的成绩/); assert.match(b.note,/2026-12-09/);
+  }
+  const ref=spa.groups.find(g=>g.ranked===false).key;
+  assert.deepEqual(Array.from(spa.rows.filter(r=>r[4]===ref),r=>r[0].replace(/^GPT 6\.2 Astra \(Codex\) · /,'')),
+    ['effort xhigh','effort medium','effort high','effort low','effort max · speed-run board','effort max · laptop board']);
+  const partial=spa.rows.filter(r=>/11\/12/.test(r[2][0]));
+  assert.deepEqual(Array.from(partial,r=>r[0]),['GPT 6.2 Astra (Codex) · effort high','GPT 6.2 Astra (Codex) · effort max · laptop board']);
+  const val=(b,name)=>Array.from(b.rows.find(r=>r[0]===name)[1]);
+  assert.deepEqual(val(spa,'GPT 6.2 Astra (Codex) · effort max').slice(0,2),[0.52,0.354]);
+  assert.deepEqual(val(mdl,'GPT 6.2 Astra (Codex) · effort max').slice(0,2),[0.77,0.627]);
+  assert.equal(val(mdl,'Grok 4.7 (Grok Build) · effort xhigh')[0],0.008);
+  // Every model name resolves to one provider and a verified release date; reference rows stay out of the matrix.
+  const ov=buildOverview([spa,mdl]);
+  assert.equal(ov.models.length,8);
+  assert.deepEqual(Array.from(new Set(ov.models.map(m=>m.provider))).sort(),['Anthropic','Google','Moonshot','OpenAI','xAI']);
+  assert.ok(ov.models.every(m=>m.release?.date&&m.cells.size===2));
+  for(const r of spa.rows.concat(mdl.rows)) assert.ok(modelProvider(r[0]),r[0]);
+  const {el,tab}=page('#cryoanalysisbenchspa','?lang=en');
+  assert.match(el('track-scope').textContent,/companion public board/);
+  assert.match(el('bench-access').textContent,/No public entry/);
+  assert.match(flat(el('rows')),/GPT 6\.2 Astra \(Codex\) · effort max.*0\.520/);
+  assert.match(flat(el('rows')),/11\/12 tasks graded/);
+  tab('cryoanalysisbenchmodel');
+  assert.match(flat(el('rows')),/GPT 6\.2 Astra \(Codex\) · effort max.*0\.770/);
 });

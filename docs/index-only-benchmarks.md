@@ -30,7 +30,7 @@
 
 **分类为初步判断，部分未逐篇复核。** “依据”一栏说明每条分类的来源：“开过论文源码”（86 条）表示建榜过程中下载并检查过该论文的 arXiv LaTeX 源码，其中一部分由脚本统计源码表格得出（原因里注明“脚本”）；“索引描述”（208 条）表示只根据 README 索引里的标题、描述和链接做了合理归类，没有打开论文。拿不准的标为“待复核”，没有硬归类。
 
-生成日期：2026-12-08（Asia/Shanghai）· 未上榜总数：**299** · 机读版：[index-only-benchmarks.csv](index-only-benchmarks.csv)（列：name, category, reason, url, basis）
+生成日期：2026-12-08（Asia/Shanghai）· 未上榜总数：**298** · 机读版：[index-only-benchmarks.csv](index-only-benchmarks.csv)（列：name, category, reason, url, basis）
 
 ## 分类计数
 
@@ -48,7 +48,7 @@
 | 超出自然科学范围 · 非 LLM 基础模型 | 1 |
 | 源突变效应数据集（无通用 LLM 可比总表） | 4 |
 | 超出自然科学范围 · 社会 / 行为科学 | 2 |
-| 论文无成绩表 / 结果只在图里 | 16 |
+| 论文无成绩表 / 结果只在图里 | 15 |
 | 只测自家或极少模型 | 11 |
 | 无统一主指标或总分 | 8 |
 | 模型名不可追溯（宏 / 模糊简称） | 2 |
@@ -57,7 +57,7 @@
 | 其他（注明） | 9 |
 | 待复核 | 74 |
 | 其中：超出自然科学范围小计 | 166 |
-| **合计** | **295** |
+| **合计** | **294** |
 
 ## 明细
 
@@ -274,7 +274,6 @@
 - **SoM-1K**：论文成绩在图里：源码里只有模型清单表，逐模型成绩只在图中 · [官方链接](https://arxiv.org/abs/2509.21079v2) · 依据：开过论文源码
 - **TadA-Bench**：脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断） · [官方链接](https://arxiv.org/abs/2606.02624v1) · 依据：开过论文源码
 - **VirBench**：脚本检查 LaTeX 源码：表格中无逐模型成绩行，结果以图呈现（初步判断） · [官方链接](https://arxiv.org/abs/2606.06749v1) · 依据：开过论文源码
-- **CryoAnalysisBench**：论文无逐模型成绩表，结果以图呈现，正文只给出 GPT-6.2 Astra 与 GPT-6.2 Sol 两个模型的汇总均值；Ligo 另有公开的 Cryo-EM leaderboard（12 个重构 + 15 个建模任务、8 个模型），但页面未标注 CryoAnalysisBench，数据集也与论文附录示例不重合，未当作本基准成绩 · [官方链接](https://papers.ligo.bio/cryoanalysisbench) · 依据：论文 PDF + Ligo Cryo-EM leaderboard 页面
 
 ### 只测自家或极少模型（11）
 

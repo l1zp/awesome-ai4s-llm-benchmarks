@@ -217,6 +217,8 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | Science60 / ASC-60 · 论文 v1 · 同一套 60 个任务 · Science60 受控评测 9 个模型–框架配置 × 60 任务 = 540/540 次运行 · ASC-60 开放竞赛 | gpt-6-astra (Codex) · effort: max, **0.748** | All-60 连续均分 (/ 1) |
 | HyBioBench · End-to-End Research · 官方仓库 README · 13 个端到端任务 × 每模型 5 次 = 65 次运行 · 7 个前沿模型 · Claude Code 框架 | GPT-6 Astra, **78.5%** | 单次运行通过率 (%) |
 | HyBioBench · Specialized Tasks · 官方仓库 README · 6 个专项任务 × 5 次运行 · 7 个前沿模型 · 各任务连续指标均值（%）· 无总分 | Qwen4-Max, **79.3%** | 配体构象与亲和力排序 (%) |
+| CryoAnalysisBench · Map reconstruction (Ligo public board) · Ligo 公开 Cryo-EM 榜 · 密度图重构 12 个任务 · 8 个模型（各取最高推理强度）· 配套公开榜，非论文 100 个任务成绩 | GPT 6.2 Astra (Codex) · effort max, **0.520** | 平均 reward (/ 1) |
+| CryoAnalysisBench · Atomic model building (Ligo public board) · Ligo 公开 Cryo-EM 榜 · 原子模型构建 15 个任务 · 8 个模型 · 配套公开榜，非论文 100 个任务成绩 | GPT 6.2 Astra (Codex) · effort max, **0.770** | 平均 reward (/ 1) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -5398,6 +5400,48 @@ Each table below is copied from the official paper table, leaderboard or page li
 | DeepSeek V4.1-Flash / dsh | H4 | 2.04 | 0.00 | 2.04 | 26 |
 | GPT-6 Luna / Codex | H3 | 1.18 | 0.26 | 0.92 | 16 |
 | Gemini 3.8 Flash / Gemini CLI | H4 | 0.82 | 0.00 | 0.82 | 10 |
+
+### CryoAnalysisBench · Map reconstruction (Ligo public board)
+
+[Ligo 公开 Cryo-EM leaderboard · data/boards.json（updated 2026-12-09）· CryoAnalysisBench 配套公开榜（非论文 100 任务成绩）](https://ligo.bio/leaderboards/cryo-em/board/?b=spa) · Ligo 公开 Cryo-EM 榜 · 密度图重构 12 个任务 · 8 个模型（各取最高推理强度）· 配套公开榜，非论文 100 个任务成绩 · sorted by **平均 reward** (higher is better).
+
+> 数据来自 Ligo Biosciences 公开的 Cryo-EM leaderboard（https://ligo.bio/leaderboards/cryo-em/ ，数据文件 data/boards.json，页面标注更新于 2026-12-09），共 27 个任务：密度图重构 12 个、原子模型构建 15 个。它是 CryoAnalysisBench（Ligo Biosciences × OpenAI，论文 100 个任务，2026-12-10）的配套公开榜，不是论文 100 个任务的成绩：官方页面和 JSON 都没有写明两者的对应关系；本榜任务的 39 个 EMPIAR / EMDB 编号，与论文附录示例图中出现的 18 个编号没有重合；论文只报告 GPT-6.2 Astra 和 GPT-6.2 Sol，其汇总均值与本榜不可直接比较。本榜为密度图重构（movies-to-map，12 个任务，8 个模型）。主指标为 12 个任务 reward 的平均（0–1，越高越好）；reward 由 5 个分项加权合成，权重：局部分辨率 vs 参考图 0.35、图 vs 参考图 0.25、局部分辨率（半图）0.2、方向 FSC 0.1、半图 FSC 0.1。各分项与平均耗时（分钟）为官方 entries 字段。多推理强度：按官方页面规则，同一模型有多个推理强度时取 max 档；只有一档的模型取该档（GPT 6.2 Astra 取 max；Gemini 4 Neon xhigh；Gemini 4 Carbon high；Grok 4.7 xhigh；其余 max）。GPT 6.2 Astra 的 xhigh、high、medium、low 四档，以及官方页面源码注明暂不展示的 speed-run（一小时运行）和 laptop（“Map reconstruction on minimal compute”）两个设置，放在不参与排名的参照组。Astra high 和 laptop 各有 1 个任务没有评分（分别为 ds-13251 E. coli 70S ribosome 和 ds-10551 AAV-DJ capsid），它们的均值按 11/12 个有评分的任务计算，不是 12 个，小注已标出。API 费用、硬件费用、token 数、95% 置信区间和逐任务成绩未转录（Kimi K3.1 Pro 的 API 费用官方为空）；逐任务结果见官方页面。
+
+| Rank | Model / system | 平均 reward (/ 1) | 局部分辨率 vs 参考图 ×0.35 (/ 1) | 图 vs 参考图 ×0.25 (/ 1) | 局部分辨率（半图）×0.2 (/ 1) | 方向 FSC ×0.1 (/ 1) | 半图 FSC ×0.1 (/ 1) | 平均耗时（分钟） (min) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| | **各模型最高推理强度（参与排名）** | | | | | | | |
+| 1 | GPT 6.2 Astra (Codex) · effort max | 0.520 | 0.354 | 0.517 | 0.667 | 0.593 | 0.742 | 479 |
+| 2 | Claude Fable 5.2 (Claude Code) · effort max | 0.485 | 0.327 | 0.500 | 0.618 | 0.525 | 0.698 | 470 |
+| 3 | Claude Opus 5.5 (Claude Code) · effort max | 0.409 | 0.239 | 0.391 | 0.536 | 0.601 | 0.597 | 400 |
+| 4 | Gemini 4 Neon (Antigravity CLI) · effort xhigh | 0.370 | 0.257 | 0.366 | 0.460 | 0.465 | 0.505 | 589 |
+| 5 | GPT 6.2 Sol (Codex) · effort max | 0.360 | 0.174 | 0.229 | 0.568 | 0.670 | 0.610 | 254 |
+| 6 | Gemini 4 Carbon (Antigravity CLI) · effort high | 0.220 | 0.110 | 0.191 | 0.315 | 0.342 | 0.369 | 577 |
+| 7 | Grok 4.7 (Grok Build) · effort xhigh | 0.142 | 0.012 | 0.049 | 0.228 | 0.476 | 0.329 | 237 |
+| 8 | Kimi K3.1 Pro (Kimi Code) · effort max | 0.110 | 0.022 | 0.061 | 0.138 | 0.385 | 0.211 | 220 |
+| | **参照行：Astra 其他推理强度，及官方页面暂未展示的 speed-run / laptop 设置 · 不参与排名** | | | | | | | |
+| — | GPT 6.2 Astra (Codex) · effort xhigh | 0.522 | 0.433 | 0.514 | 0.547 | 0.603 | 0.726 | 538 |
+| — | GPT 6.2 Astra (Codex) · effort medium | 0.508 | 0.374 | 0.471 | 0.623 | 0.639 | 0.715 | 244 |
+| — | GPT 6.2 Astra (Codex) · effort high | 0.508<br><sub>11/12 tasks graded</sub> | 0.364 | 0.506 | 0.624 | 0.556 | 0.730 | 239 |
+| — | GPT 6.2 Astra (Codex) · effort max · speed-run board | 0.429 | 0.288 | 0.432 | 0.539 | 0.481 | 0.640 | 59 |
+| — | GPT 6.2 Astra (Codex) · effort max · laptop board | 0.426<br><sub>11/12 tasks graded</sub> | 0.303 | 0.405 | 0.557 | 0.426 | 0.644 | 270 |
+| — | GPT 6.2 Astra (Codex) · effort low | 0.404 | 0.272 | 0.406 | 0.451 | 0.543 | 0.632 | 205 |
+
+### CryoAnalysisBench · Atomic model building (Ligo public board)
+
+[Ligo 公开 Cryo-EM leaderboard · data/boards.json（updated 2026-12-09）· CryoAnalysisBench 配套公开榜（非论文 100 任务成绩）](https://ligo.bio/leaderboards/cryo-em/board/?b=model) · Ligo 公开 Cryo-EM 榜 · 原子模型构建 15 个任务 · 8 个模型 · 配套公开榜，非论文 100 个任务成绩 · sorted by **平均 reward** (higher is better).
+
+> 数据来自 Ligo Biosciences 公开的 Cryo-EM leaderboard（https://ligo.bio/leaderboards/cryo-em/ ，数据文件 data/boards.json，页面标注更新于 2026-12-09），共 27 个任务：密度图重构 12 个、原子模型构建 15 个。它是 CryoAnalysisBench（Ligo Biosciences × OpenAI，论文 100 个任务，2026-12-10）的配套公开榜，不是论文 100 个任务的成绩：官方页面和 JSON 都没有写明两者的对应关系；本榜任务的 39 个 EMPIAR / EMDB 编号，与论文附录示例图中出现的 18 个编号没有重合；论文只报告 GPT-6.2 Astra 和 GPT-6.2 Sol，其汇总均值与本榜不可直接比较。本榜为原子模型构建（map-to-model，15 个任务，8 个模型）。主指标为 15 个任务 reward 的平均（0–1，越高越好）；reward 由 4 个分项加权合成，权重：化学合理性 0.3、局部 Q-score 0.3、Cα lDDT 0.2、相对参考模型的坐标 0.2。各分项与平均耗时（分钟）为官方 entries 字段。每个模型在本榜只有一个推理强度（GPT 6.2 Astra、GPT 6.2 Sol、Claude Fable 5.2、Claude Opus 5.5、Kimi K3.1 Pro 为 max；Gemini 4 Neon、Grok 4.7 为 xhigh；Gemini 4 Carbon 为 high），无参照组。API 费用、硬件费用、token 数、95% 置信区间和逐任务成绩未转录；逐任务结果见官方页面。
+
+| Rank | Model / system | 平均 reward (/ 1) | 化学合理性 ×0.3 (/ 1) | 局部 Q-score ×0.3 (/ 1) | Cα lDDT ×0.2 (/ 1) | 相对参考模型的坐标 ×0.2 (/ 1) | 平均耗时（分钟） (min) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | GPT 6.2 Astra (Codex) · effort max | 0.770 | 0.627 | 0.907 | 0.872 | 0.676 | 216 |
+| 2 | Claude Fable 5.2 (Claude Code) · effort max | 0.671 | 0.673 | 0.747 | 0.669 | 0.558 | 175 |
+| 3 | Gemini 4 Neon (Antigravity CLI) · effort xhigh | 0.549 | 0.548 | 0.680 | 0.549 | 0.355 | 139 |
+| 4 | GPT 6.2 Sol (Codex) · effort max | 0.540 | 0.480 | 0.693 | 0.560 | 0.381 | 132 |
+| 5 | Claude Opus 5.5 (Claude Code) · effort max | 0.446 | 0.412 | 0.546 | 0.440 | 0.353 | 114 |
+| 6 | Gemini 4 Carbon (Antigravity CLI) · effort high | 0.405 | 0.398 | 0.565 | 0.394 | 0.185 | 173 |
+| 7 | Kimi K3.1 Pro (Kimi Code) · effort max | 0.116 | 0.029 | 0.250 | 0.152 | 0.010 | 120 |
+| 8 | Grok 4.7 (Grok Build) · effort xhigh | 0.008 | 0.000 | 0.020 | 0.011 | 0.000 | 38 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
