@@ -297,3 +297,4 @@ ProteinGym,源突变效应数据集（无通用 LLM 可比总表）,官方榜以
 RNAGym,源突变效应数据集（无通用 LLM 可比总表）,官方榜以 RNA 专项模型为主，无通用 LLM 可比总表；LLM 对照见 MutaBench · RNA,https://rnagym.org/,官方站点 + MutaBench 论文引用
 BindingGYM,源突变效应数据集（无通用 LLM 可比总表）,PPI DMS 资源与专项基准，无通用 LLM 可比总表；LLM 对照见 MutaBench · Protein–Protein,https://www.biorxiv.org/content/10.1101/2024.12.03.626712v1,论文 + MutaBench 论文引用
 AbAgym,源突变效应数据集（无通用 LLM 可比总表）,力场 / ML 结合预测基准，无通用 LLM 可比总表；LLM 对照见 MutaBench 相互作用榜,https://github.com/3BioCompBio/Abagym,论文 / 代码 + MutaBench 论文引用
+CryoAnalysisBench,论文无成绩表 / 结果只在图里,论文无逐模型成绩表，结果以图呈现，正文只给出 GPT-6.2 Astra 与 GPT-6.2 Sol 两个模型的汇总均值；Ligo 另有公开的 Cryo-EM leaderboard（12 个重构 + 15 个建模任务、8 个模型），但页面未标注 CryoAnalysisBench，数据集也与论文附录示例不重合，未当作本基准成绩,https://papers.ligo.bio/cryoanalysisbench,论文 PDF + Ligo Cryo-EM leaderboard 页面
