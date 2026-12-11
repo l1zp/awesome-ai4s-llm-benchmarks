@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const source = p => fs.readFileSync(path.join(root,p),'utf8');
 const scores = JSON.parse(source('website/data.js').trim().replace(/^const SCORES\s*=\s*/, '').replace(/;$/, ''));
-const aliases = {"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
+const aliases = {cryoanalysisbenchspa:'CryoAnalysisBench',cryoanalysisbenchmodel:'CryoAnalysisBench',"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
 const catalogue = new Map(source('README.md').split(/\r?\n/).flatMap(line => {
   const m = /^\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/.exec(line);
   if (!m) return [];
@@ -31,6 +31,8 @@ const zh = {
   scienceqa:['根据题干、图像及背景材料回答多选科学题。','约 2.1 万题；包括只含文本和含图像的题。本页采用原论文的成绩快照。','作者项目页与数据卡的许可标注冲突，不能把数据卡作为商用授权。'],
 };
 const zhOther = {
+  cryoanalysisbenchspa:["评估智能体能否把冷冻电镜原始显微影像重构为三维密度图。","Ligo 公开 Cryo-EM 榜 · 12 个密度图重构任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。"],
+  cryoanalysisbenchmodel:["评估智能体能否根据密度图和蛋白序列构建原子模型。","Ligo 公开 Cryo-EM 榜 · 15 个原子模型构建任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。"],
   "arena-arc":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","12 条已审核成绩 · 4 个分组"],
   "arena-mountaincar":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","9 条已审核成绩 · 5 个分组"],
   "arena-psy":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","9 条已审核成绩 · 3 个分组"],
@@ -242,6 +244,8 @@ for (const score of scores) {
   const translated = custom || zhOther[score.id];
   if (!translated) throw new Error('Missing Chinese profile: ' + score.id);
   const explicitAccess = {
+    cryoanalysisbenchspa:["未发现任务数据或评测代码的公开入口：论文、论文页和 OpenAI 文章都没有链接。Ligo 公开榜的 data/boards.json 可读取，含每个模型的总分、分项、耗时和逐任务成绩，但不是任务输入数据。本站只展示该公开榜的汇总分数。","No public entry for task data or evaluation code was found: the paper, the paper page and the OpenAI article link none. Ligo’s public data/boards.json is readable and holds each model’s score, components, time and per-task results, but it is not task input data. This site only displays that public board’s aggregate scores."],
+    cryoanalysisbenchmodel:["未发现任务数据或评测代码的公开入口：论文、论文页和 OpenAI 文章都没有链接。Ligo 公开榜的 data/boards.json 可读取，含每个模型的总分、分项、耗时和逐任务成绩，但不是任务输入数据。本站只展示该公开榜的汇总分数。","No public entry for task data or evaluation code was found: the paper, the paper page and the OpenAI article link none. Ligo’s public data/boards.json is readable and holds each model’s score, components, time and per-task results, but it is not task input data. This site only displays that public board’s aggregate scores."],
     "arena-arc":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
     "arena-mountaincar":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
     "arena-psy":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],

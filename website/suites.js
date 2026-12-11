@@ -37,6 +37,18 @@ const BENCH_SUITES = [
     ],
   },
   {
+    id:'cryoanalysisbench', name:'CryoAnalysisBench',
+    subtitle:['冷冻电镜智能体 · Ligo 公开榜（27 个任务，非论文 100 任务）','Cryo-EM agents · Ligo public board (27 tasks, not the paper’s 100)'],
+    groups:[
+      {id:'map', label:['密度图重构（12 个任务）','Map reconstruction (12 tasks)'], children:[
+        ['cryoanalysisbenchspa','平均 reward','Mean reward'],
+      ]},
+      {id:'model', label:['原子模型构建（15 个任务）','Atomic model building (15 tasks)'], children:[
+        ['cryoanalysisbenchmodel','平均 reward','Mean reward'],
+      ]},
+    ],
+  },
+  {
     id:'hybiobench', name:'HyBioBench',
     subtitle:['生命科学科研智能体','Life-science research agents'],
     groups:[

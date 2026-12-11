@@ -2109,5 +2109,25 @@ const BENCH_DETAILS = {
       "scope": "164 tasks from 37 ICLR 2025 papers. Table 2 covers 66 paper-disjoint held-out tasks from 15 papers, with seven builder configurations and a fixed executor.",
       "access": "Author code is public under MIT; the authors link a separate task release. Contents, access conditions, and independent replay are not verified."
     }
+  },
+  "cryoanalysisbenchspa": {
+    "focus": "评估智能体能否把冷冻电镜原始显微影像重构为三维密度图。",
+    "scope": "Ligo 公开 Cryo-EM 榜 · 12 个密度图重构任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。",
+    "access": "未发现任务数据或评测代码的公开入口：论文、论文页和 OpenAI 文章都没有链接。Ligo 公开榜的 data/boards.json 可读取，含每个模型的总分、分项、耗时和逐任务成绩，但不是任务输入数据。本站只展示该公开榜的汇总分数。",
+    "en": {
+      "focus": "AI agents analysing cryo-EM data: map reconstruction, atomic model building and local resolution improvement (Ligo Biosciences and OpenAI)",
+      "scope": "100 tasks in the paper: 50 map reconstruction, 30 atomic model building from a density map, 10 end-to-end from raw movies to an atomic model, and 10 local resolution improvement. Agents run autonomously in isolated containers without internet access and are graded against the expert-deposited structure; several metrics combine into a reward between 0 and 1. The paper reports only GPT-6.2 Astra and GPT-6.2 Sol, mainly in figures (no results table). The site boards come from Ligo's separate public Cryo-EM leaderboard (27 tasks: 12 map reconstruction and 15 atomic model building, 8 models, stamped updated 2026-12-09), a companion public board whose official pages do not state how it relates to the paper's 100 tasks; it is not the paper's 100-task result. No public task data or evaluation code was found.",
+      "access": "No public entry for task data or evaluation code was found: the paper, the paper page and the OpenAI article link none. Ligo’s public data/boards.json is readable and holds each model’s score, components, time and per-task results, but it is not task input data. This site only displays that public board’s aggregate scores."
+    }
+  },
+  "cryoanalysisbenchmodel": {
+    "focus": "评估智能体能否根据密度图和蛋白序列构建原子模型。",
+    "scope": "Ligo 公开 Cryo-EM 榜 · 15 个原子模型构建任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。",
+    "access": "未发现任务数据或评测代码的公开入口：论文、论文页和 OpenAI 文章都没有链接。Ligo 公开榜的 data/boards.json 可读取，含每个模型的总分、分项、耗时和逐任务成绩，但不是任务输入数据。本站只展示该公开榜的汇总分数。",
+    "en": {
+      "focus": "AI agents analysing cryo-EM data: map reconstruction, atomic model building and local resolution improvement (Ligo Biosciences and OpenAI)",
+      "scope": "100 tasks in the paper: 50 map reconstruction, 30 atomic model building from a density map, 10 end-to-end from raw movies to an atomic model, and 10 local resolution improvement. Agents run autonomously in isolated containers without internet access and are graded against the expert-deposited structure; several metrics combine into a reward between 0 and 1. The paper reports only GPT-6.2 Astra and GPT-6.2 Sol, mainly in figures (no results table). The site boards come from Ligo's separate public Cryo-EM leaderboard (27 tasks: 12 map reconstruction and 15 atomic model building, 8 models, stamped updated 2026-12-09), a companion public board whose official pages do not state how it relates to the paper's 100 tasks; it is not the paper's 100-task result. No public task data or evaluation code was found.",
+      "access": "No public entry for task data or evaluation code was found: the paper, the paper page and the OpenAI article link none. Ligo’s public data/boards.json is readable and holds each model’s score, components, time and per-task results, but it is not task input data. This site only displays that public board’s aggregate scores."
+    }
   }
 };

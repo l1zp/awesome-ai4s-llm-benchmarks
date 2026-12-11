@@ -18,6 +18,7 @@ const SUBJECTS = {
 };
 const SUBJECT_TAGS = {
   tbscience:'general biology physics earth math engineering', critpt:'physics',
+  cryoanalysisbenchspa:'biology', cryoanalysisbenchmodel:'biology',
   'arena-arc':'computing', 'arena-mountaincar':'computing', 'arena-psy':'computing health', 'arena-admet':'computing chemistry health', herbench:'computing',
   ai4scibench:'general biology chemistry materials physics math computing health',
   fantastic:'general computing', delta:'general',
