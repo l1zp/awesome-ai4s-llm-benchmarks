@@ -31,6 +31,8 @@ const zh = {
   scienceqa:['根据题干、图像及背景材料回答多选科学题。','约 2.1 万题；包括只含文本和含图像的题。本页采用原论文的成绩快照。','作者项目页与数据卡的许可标注冲突，不能把数据卡作为商用授权。'],
 };
 const zhOther = {
+  autoscientistbench:["评估长程科研智能体能否以 2026 年发表论文的方法为基线自主改进，并在留出数据上独立复核。","104 项论文任务、9 个学科；本页为作者榜固定快照的 17 个模型–框架配置，提升分与通过任务数分列。"],
+  seechem:["考察视觉语言模型能否从分子渲染图完成三维化学推理：识别空间关系、应用化学规则并综合判断。","5,421 题、320 个母体分子、5 类任务 × 3 个阶段；本页为论文 v1 表 2 的 13 个 VLM 整套严格准确率。"],
   "arena-arc":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","12 条已审核成绩 · 4 个分组"],
   "arena-mountaincar":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","9 条已审核成绩 · 5 个分组"],
   "arena-psy":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","9 条已审核成绩 · 3 个分组"],
@@ -242,6 +244,8 @@ for (const score of scores) {
   const translated = custom || zhOther[score.id];
   if (!translated) throw new Error('Missing Chinese profile: ' + score.id);
   const explicitAccess = {
+    autoscientistbench:["作者公开项目页、MIT 许可代码仓库和 Hugging Face 数据集入口；本站只展示固定快照的汇总分数，不镜像任务素材或运行环境。数据集条款与完整复跑未核实。","The project page, an MIT-licensed code repository and a Hugging Face dataset entry are public. This site shows only aggregate scores from a pinned snapshot and mirrors no task assets or runtimes. Dataset terms and full replay were not verified."],
+    seechem:["下载与许可未核实：项目页称数据集和代码链接在发布准备期需项目方授权；Hugging Face 数据卡与 GitHub 仓库标注 Apache-2.0，但本站未下载、未核对内容。本站只展示论文表 2 成绩。","Download and license not verified: the project page says the dataset and code links need owner access during release preparation; the Hugging Face card and GitHub repository list Apache-2.0, but this site has not downloaded or checked them. Only paper Table 2 scores are shown."],
     "arena-arc":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
     "arena-mountaincar":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
     "arena-psy":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
