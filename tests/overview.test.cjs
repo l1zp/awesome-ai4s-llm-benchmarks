@@ -110,7 +110,10 @@ test('release registry resolves named models, not later snapshots or configurati
   assert.equal(findModelRelease('GPT-6 Astra (Max)')?.date,'2026-09-03');
   assert.equal(findModelRelease('Kimi-K3.1 Pro')?.date,'2026-10-23');
   assert.equal(findModelRelease('Claude Opus 5.5 (Max)*')?.date,'2026-09-22');
-  assert.equal(findModelRelease('GLM-5.3-Flash'),null);
+  // GLM-5.3-Flash has its own dated entry; it must not inherit GLM-5.3's date.
+  assert.equal(findModelRelease('GLM-5.3-Flash')?.date,'2026-08-26');
+  assert.equal(findModelRelease('GLM-5.3')?.date,'2026-08-28');
+  assert.equal(findModelRelease('Step 5 Preview'),null);
   assert.equal(findModelRelease('GPT-5.5 Pro')?.date,'2026-04-23');
   assert.equal(findModelRelease('Gemini 4 Neon 20261201'),null);
   for(const [date,url] of MODEL_RELEASES){
@@ -237,7 +240,7 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   select('ov-subject','biology');
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
   // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
-  // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8). Issues #7–#9 add four boards (RSI4S-Bench, Science60, HyBioBench ×2; none has Anthropic rows in this view), so 69 were hidden; STEMBench120 is now populated, leaving 68 hidden.
+  // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8). Issues #7–#9 add four boards (RSI4S-Bench, Science60, HyBioBench ×2; none has Anthropic rows in this view), so 69 were hidden; STEMBench120 is now populated, leaving 68 hidden. Issues #24/#25 add AutoScientistBench (biology among its tags, no Anthropic rows) and SeeChem (chemistry only), so 69 are hidden.
   assert.equal(header.length,10);
   assert.ok(header.includes('ai4scibench'));
   assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
@@ -245,7 +248,7 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(header.includes('stem')&&!header.includes('frontier'));
   assert.equal(el('ov-body').children.length,18);
-  assert.match(el('ov-count').textContent,/隐藏 68/);
+  assert.match(el('ov-count').textContent,/隐藏 69/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');
@@ -586,4 +589,58 @@ test('HER-Bench preserves the published builder tie on BEI without tying final q
   assert.match(el('track-scope').textContent,/66 held-out tasks/);
   assert.match(el('bench-access').textContent,/MIT.*not verified/);
   assert.match(flat(el('rows')),/GPT-6\.1-sol.*2\.77.*H4/);
+});
+
+test('AutoScientistBench keeps harness rows, pass counts and the pinned snapshot separate (#24)',()=>{
+  const b=scores.find(x=>x.id==='autoscientistbench');
+  assert.equal(b.rows.length,17);
+  assert.deepEqual(Array.from(b.metrics),['提升分','通过任务数']);
+  assert.deepEqual(Array.from(b.units),['%','/ 104']);
+  assert.match(b.url,/15b6a70f0fa55e133fc2f5bffa24dee782feb76f\/data\.json$/);
+  const get=n=>Array.from(b.rows.find(r=>r[0]===n)[1]);
+  // Issue #24 example: Step 5 + Step Code (max), 34.4% and 81/104.
+  assert.deepEqual(get('Step-5 · Step Code · max'),[34.4,81]);
+  assert.deepEqual(get('Step-5 · Codex · max'),[38.4,83]);
+  assert.deepEqual(get('GPT-6 Astra · Codex · xhigh'),[49.9,90]);
+  assert.ok(b.rows.every(r=>r[1].length===2&&Number.isInteger(r[1][1])&&r[1][1]<=104));
+  // Improvement rank and pass-count rank differ, so the metrics must stay separate.
+  assert.ok(get('Gemini 4 Neon · Antigravity · xhigh')[0]>get('Gemini 4 Hydrogen · Antigravity · high')[0]);
+  assert.ok(get('Gemini 4 Neon · Antigravity · xhigh')[1]<get('Gemini 4 Hydrogen · Antigravity · high')[1]);
+  const ov=buildOverview([b]);
+  assert.equal(ov.models.length,17);
+  const step=ov.models.filter(m=>m.provider==='StepFun');
+  assert.equal(step.length,2);
+  assert.ok(step.every(m=>m.release?.date==='2026-12-01'));
+  assert.ok(ov.models.every(m=>m.release),'every AutoScientistBench model has a sourced release date');
+  assert.equal(modelProvider('Do step 2 with GPT-5'),'OpenAI');
+  assert.equal(suiteCardId('autoscientistbench'),'autoscientistbench');
+  for (const lang of ['zh','en']){
+    const {el}=page('#autoscientistbench','?lang='+lang);
+    assert.equal(el('track-title').textContent,'AutoScientistBench');
+    assert.equal(el('rows').children.length,17);
+    assert.match(flat(el('rows')),/Step-5 · Step Code · max.*34\.4.*81/);
+    el('metric').on.change({currentTarget:{value:1}});
+    assert.match(flat(el('rows').children[0]),/GPT-6 Astra/);
+  }
+});
+
+test('SeeChem ranks whole-suite strict accuracy over 5,421 items for 13 configurations (#25)',()=>{
+  const b=scores.find(x=>x.id==='seechem');
+  assert.equal(b.rows.length,13);
+  assert.equal(b.metric,0);
+  assert.equal(b.metrics.length,16);
+  assert.ok(!b.groups,'no subset or chain cohort is ranked');
+  const get=n=>Array.from(b.rows.find(r=>r[0]===n)[1]);
+  assert.equal(get('GPT-5.5')[0],38.59);
+  assert.equal(get('Qwen3-VL-32B')[0],25.6);
+  assert.equal(get('TinyChemVL-4B')[0],5.96);
+  assert.deepEqual(get('RxnIM-7B').slice(10,13),[0.98,1.09,0.67]);
+  assert.doesNotMatch(JSON.stringify(b.rows),/GPT-6-Sol/);
+  const ov=buildOverview([b]);
+  assert.deepEqual(ov.models.map(m=>m.provider).sort(),['Alibaba','Alibaba','Alibaba','Google','OpenAI']);
+  assert.ok(ov.models.every(m=>m.release));
+  const {el}=page('#seechem','?lang=en');
+  assert.equal(el('rows').children.length,13);
+  assert.match(el('bench-access').textContent,/not verified/);
+  assert.match(el('track-scope').textContent,/5,421/);
 });

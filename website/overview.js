@@ -24,6 +24,9 @@ const MODEL_PROVIDERS = [
   ['Xiaomi', /\bmimo[ ._-]*(?:v[ ._-]*\d|(?:(?:vl|audio)[ ._-]+)?\d+(?:\.\d+)?b\b)/i],
   ['Amazon', /\bnova[- ](?:pro|lite|micro|premier|act|\d)/i],
   ['Cohere', /\bcommand[ ._-]*r(?=[ ._+\-]|$)/i],
+  // StepFun names start with Step-N / Step-R1; anchor at the start so a
+  // phrase such as "step 2" inside another label is never attributed.
+  ['StepFun', /^step[ ._-]*(?:\d|r\d)/i],
 ];
 
 function modelProvider(label) {
