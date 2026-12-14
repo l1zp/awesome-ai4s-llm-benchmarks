@@ -24,6 +24,9 @@ const MODEL_PROVIDERS = [
   ['Xiaomi', /\bmimo[ ._-]*(?:v[ ._-]*\d|(?:(?:vl|audio)[ ._-]+)?\d+(?:\.\d+)?b\b)/i],
   ['Amazon', /\bnova[- ](?:pro|lite|micro|premier|act|\d)/i],
   ['Cohere', /\bcommand[ ._-]*r(?=[ ._+\-]|$)/i],
+  // StepFun names start with Step-N / Step-R1; anchor at the start so a
+  // phrase such as "step 2" inside another label is never attributed.
+  ['StepFun', /^step[ ._-]*(?:\d|r\d)/i],
 ];
 
 function modelProvider(label) {
@@ -34,6 +37,9 @@ function modelProvider(label) {
 // Use source-specific identities for shorthand. Never infer the developer
 // from the harness or replace the display label with a canonical model name.
 const SOURCE_MODEL_IDENTITIES = {
+  opticslab: {"Hy4-Flash":"Hunyuan-4-Flash"},
+  stormdesktrack: {"StormDesk 14B":"Qwen2.5-14B-Instruct","StormDesk 14B · 4-bit AWQ":"Qwen2.5-14B-Instruct","StormDesk 72B":"Qwen2.5-72B-Instruct","StormDesk 72B · 4-bit AWQ":"Qwen2.5-72B-Instruct"},
+  stormdeskintensity: {"StormDesk 14B":"Qwen2.5-14B-Instruct","StormDesk 14B · 4-bit AWQ":"Qwen2.5-14B-Instruct","StormDesk 72B":"Qwen2.5-72B-Instruct","StormDesk 72B · 4-bit AWQ":"Qwen2.5-72B-Instruct"},
   // QFT-Bench Tables 3–4 list these labels alongside the Anthropic API names.
   qftbench: {
     'Opus-5.5':'Claude Opus 5.5',

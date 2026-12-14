@@ -17,7 +17,18 @@ const SUBJECTS = {
   safety:['安全与风险评估','Safety & risk evaluation'],
 };
 const SUBJECT_TAGS = {
+  opticslab:"physics engineering",
+  matscoutextraction:"materials",
+  matscoutretrieval:"materials",
+  kcpacid:"chemistry",
+  kcp1hop:"chemistry",
+  kcp2hop:"chemistry",
+  kcp3hop:"chemistry",
+  stormdesktrack:"earth",
+  stormdeskintensity:"earth",
   tbscience:'general biology physics earth math engineering', critpt:'physics',
+  cryoanalysisbenchspa:'biology', cryoanalysisbenchmodel:'biology',
+  autoscientistbench:'general computing biology math physics chemistry health earth', seechem:'chemistry',
   'arena-arc':'computing', 'arena-mountaincar':'computing', 'arena-psy':'computing health', 'arena-admet':'computing chemistry health', herbench:'computing',
   ai4scibench:'general biology chemistry materials physics math computing health',
   fantastic:'general computing', delta:'general',
