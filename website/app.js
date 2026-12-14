@@ -11,9 +11,9 @@ const availableBoard=suite=>{
 const target=()=>{
   const id=location.hash.slice(1);
   const suite=BENCH_SUITES.find(s=>s.id===id);
-  return boardById.get(id)||(suite&&(availableBoard(suite)||suiteChildIds(suite).map(k=>boardById.get(k)).find(Boolean)))||SCORES[4];
+  return boardById.get(id)||(suite&&(availableBoard(suite)||suiteChildIds(suite).map(k=>boardById.get(k)).find(Boolean)));
 };
-let view=target(), metric=view.metric, asc=false;
+let view=target()||SCORES[4], metric=view.metric, asc=false;
 const zh={Biology:'生物学',Chemistry:'化学',Physics:'物理学',Astronomy:'天文学','Earth science':'地球科学',Engineering:'工程'};
 const isApprox=(d,m)=>Array.isArray(d.approx)?!!d.approx[m]:!!d.approx;
 const fmt=(d,v,m)=>(isApprox(d,m)?'≈':'')+v.toFixed(d.dec?d.dec[m]:d.id==='stem'?3:d.id==='rxn'?2:1)+(d.units[m]==='%'?'%':'');
@@ -102,11 +102,34 @@ function draw(){
   for(const r of best){const line=make('div',undefined,'bar-line'),lbl=make('span',rowLabel(r[0]),'bar-label'),tr=make('div',undefined,'track'),fill=make('div',undefined,'bar-fill');lbl.title=lbl.textContent;fill.style.width=(Math.min(r[1][metric]/max,1)*100)+'%';tr.setAttribute('aria-hidden','true');tr.append(fill);line.append(lbl,tr,make('span',fmt(d,r[1][metric],metric),'bar-value'));chartRows.append(line);}
 }
 const catalogueButtons=new Map();
-function revealProfile(event){
-  if(!(event?.detail>0))return;
-  const title=el('track-title');
-  if(title.getBoundingClientRect().bottom>window.innerHeight)title.scrollIntoView({block:'start'});
+const catalogueQuery=el('catalogue-query'), catalogueToggle=el('catalogue-toggle');
+const catalogueResults=el('catalogue-results'), catalogueSubject=el('catalogue-subject');
+let catalogueMatches=[];
+// Match both languages and punctuation variants, including a suite's individual
+// children. Do not pool their scores or make extra cards for the same suite.
+const searchKey=text=>text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const catalogueIndex=new Map(SCORES.map(board=>{
+  const member=suiteMember(board.id);
+  const names=[board.id,board.name];
+  if(member)names.push(member.suite.id,member.suite.name,...member.label,
+    ...member.label.map(label=>member.suite.name+' '+label));
+  const fields=[...names,board.category,BENCH_EN[board.id]?.[0],
+    ...tagsFor(board).flatMap(key=>[key,...(SUBJECTS[key]||UNCLASSIFIED)])];
+  if(member)fields.push(...member.suite.subtitle,...member.group.label);
+  return [board.id,{searchable:fields.filter(Boolean).map(searchKey).join(' '),
+    exact:new Set(names.map(searchKey))}];
+}));
+function syncCatalogueSubjects(){
+  // Use the same counts and order as the desktop subject chips on small screens.
+  catalogueSubject.replaceChildren(...Array.from(el('subject-chips').children,chip=>{
+    const option=make('option',chip.textContent);
+    option.value=chip.dataset.subject;
+    return option;
+  }));
+  catalogueSubject.value=activeSubject;
 }
+syncCatalogueSubjects();
+catalogueSubject.addEventListener('change',()=>selectSubject(catalogueSubject.value));
 for(const board of SCORES){
   const id=suiteCardId(board.id);
   if(catalogueButtons.has(id))continue;
@@ -115,21 +138,82 @@ for(const board of SCORES){
   button.type='button';button.dataset.id=id;
   const caption=make('small');
   button.append(caption);
-  button.onclick=event=>{
-    const selected=suite?availableBoard(suite):board;
-    if(selected){choose(selected);revealProfile(event);}
+  const entry={button,caption,board,suite};
+  button.onclick=()=>{
+    if(!entry.selected)return;
+    catalogueResults.hidden=true;
+    catalogueQuery.value='';
+    choose(entry.selected);
+    catalogueToggle.focus();
   };
-  catalogueButtons.set(id,{button,caption,board,suite});
+  catalogueButtons.set(id,entry);
   el('tabs').append(button);
 }
 function refreshCatalogue(){
-  for(const [id,{button,caption,board,suite}] of catalogueButtons){
-    const visible=suite?visibleSuiteBoards(suite).length:+inSubject(board,activeSubject);
-    button.hidden=visible===0;
+  const terms=catalogueQuery.value.trim().split(/\s+/).map(searchKey).filter(Boolean);
+  const needle=searchKey(catalogueQuery.value);
+  const exact=[],partial=[],hidden=[];
+  for(const [id,entry] of catalogueButtons){
+    const {button,caption,board,suite}=entry;
+    const allowed=suite?visibleSuiteBoards(suite):inSubject(board,activeSubject)?[board]:[];
+    const matches=allowed.filter(d=>terms.every(term=>catalogueIndex.get(d.id).searchable.includes(term)));
+    const exactBoards=needle?matches.filter(d=>catalogueIndex.get(d.id).exact.has(needle)):[];
+    const picks=exactBoards.length?exactBoards:matches;
+    entry.selected=(suite&&picks.find(d=>d.id===rememberedBoards.get(id)))||picks[0];
+    button.hidden=!entry.selected;
+    if(button.hidden){hidden.push(entry);continue;}
+    (exactBoards.length?exact:partial).push(entry);
     button.setAttribute('aria-pressed',String(id===suiteCardId(view.id)));
-    caption.textContent=suite?T(visible+' 个子榜',visible+' sub-benchmarks')+' · '+T(...suite.subtitle):translated(board,'category');
+    if(!suite)caption.textContent=translated(board,'category');
+    else if(matches.length<allowed.length){
+      const hit=suiteMember(entry.selected.id);
+      caption.textContent=T(...hit.group.label)+' · '+T(...hit.label);
+    }else caption.textContent=T(allowed.length+' 个子榜',allowed.length+' sub-benchmarks')+' · '+T(...suite.subtitle);
   }
+  catalogueMatches=[...exact,...partial];
+  const count=catalogueMatches.length;
+  const tabs=el('tabs');
+  const ordered=[...catalogueMatches,...hidden].map(entry=>entry.button);
+  if(ordered.some((button,i)=>tabs.children[i]!==button))tabs.replaceChildren(...ordered);
+  el('hero-catalogue-count').textContent=String(catalogueButtons.size);
+  el('hero-score-count').textContent=T('含子榜共 '+SCORES.length+' 个成绩视图',SCORES.length+' score views incl. sub-benchmarks');
+  catalogueToggle.setAttribute('aria-expanded',String(!catalogueResults.hidden));
+  catalogueToggle.textContent=catalogueResults.hidden?T('浏览 '+count+' 项','Browse '+count):T('收起目录','Close list');
+  el('catalogue-count').textContent=count?T(count+' 项基准',count+(count===1?' benchmark':' benchmarks')):T('未找到匹配的基准，请换个关键词或学科。','No matches. Try another name or subject.');
+  el('catalogue-clear').hidden=!catalogueQuery.value;
+  el('tabs').hidden=!count;
 }
+function showCatalogue(open){
+  catalogueResults.hidden=!open;
+  if(!open)catalogueQuery.value='';
+  el('tabs').scrollTop=0;
+  refreshCatalogue();
+}
+catalogueToggle.addEventListener('click',()=>showCatalogue(catalogueResults.hidden));
+catalogueQuery.addEventListener('input',()=>showCatalogue(true));
+el('catalogue-clear').addEventListener('click',()=>{
+  catalogueQuery.value='';
+  showCatalogue(true);
+  catalogueQuery.focus();
+});
+el('catalogue').addEventListener('keydown',event=>{
+  if(event.isComposing)return;
+  if(event.key==='Escape'&&!catalogueResults.hidden){
+    event.preventDefault();
+    showCatalogue(false);
+    catalogueToggle.focus();
+  }else if(event.target===catalogueQuery&&(event.key==='Enter'||event.key==='ArrowDown')){
+    event.preventDefault();
+    showCatalogue(true);
+    const first=catalogueMatches[0];
+    if(event.key==='Enter'&&searchKey(catalogueQuery.value)&&catalogueMatches.length===1){
+      first.button.onclick();
+    }else if(first){
+      // Focus is a suggestion, not a selection; a second Enter activates the focused card.
+      first.button.focus();
+    }
+  }
+});
 function renderSuiteNav(restoreFocus){
   const nav=el('suite-nav');
   const member=suiteMember(view.id);
@@ -169,15 +253,41 @@ function renderSuiteNav(restoreFocus){
 el('query').addEventListener('input',draw);
 el('metric').addEventListener('change',e=>{metric=+e.currentTarget.value;asc=false;draw();});
 el('direction').onclick=()=>{asc=!asc;draw();};
+function jumpWithinPage(control, section, keepBoard=false){
+  el(control).addEventListener('click',event=>{
+    if(event.button>0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(keepBoard && location.hash!=='#'+view.id)history.replaceState(null,'','#'+view.id);
+    const destination=el(section);
+    destination.tabIndex=-1;
+    destination.focus({preventScroll:true});
+    destination.scrollIntoView({block:'start'});
+  });
+}
+jumpWithinPage('jump-results','track-results',true);
+jumpWithinPage('jump-board','board');
+jumpWithinPage('jump-overview','overview');
+// Benchmark fragments are logical IDs, not DOM anchors. Bring their
+// selected panel into view after the matrix above it has finished rendering.
+function revealSharedBoard(){
+  if(target())el('catalogue').scrollIntoView({block:'start'});
+}
+addEventListener('load',revealSharedBoard,{once:true});
 addEventListener('hashchange',()=>{
   const d=target();
+  if(!d)return; // In-page links such as #track-results must not reset the board.
   if(!inSubject(d,activeSubject))selectSubject('all');
+  catalogueResults.hidden=true;
+  catalogueQuery.value='';
   choose(d,false);
+  revealSharedBoard();
 });
 choose(view,false);
 
-document.addEventListener?.('ai4s-language',()=>{refreshCatalogue();renderSuiteNav();renderBenchProfile();draw();});
+document.addEventListener?.('ai4s-language',()=>{syncCatalogueSubjects();refreshCatalogue();renderSuiteNav();renderBenchProfile();draw();});
 document.addEventListener?.('ai4s-subject',()=>{
+  catalogueSubject.value=activeSubject;
+  el('tabs').scrollTop=0;
   if(!inSubject(view,activeSubject)){
     const suite=suiteMember(view.id)?.suite;
     const first=(suite&&availableBoard(suite))||SCORES.find(d=>inSubject(d,activeSubject));

@@ -214,7 +214,7 @@ test('subject chips and matrix dropdown stay in sync, including after changing l
   el('lang-en').on.click();
   assert.match(chip('biology').textContent,/Biology/);
   assert.equal(el('ov-subject').value,'biology');
-  assert.match(el('ov-count').textContent,/benchmarks with reported scores/);
+  assert.match(el('ov-count').textContent,/score views with reported scores/);
   el('ov-subject').value='chemistry';el('ov-subject').on.change();
   assert.equal(chip('chemistry').attrs['aria-pressed'],'true');
   assert.equal(el('tabs').children.find(x=>x.dataset.id==='rxn').hidden,false);
@@ -392,6 +392,69 @@ test('suite directory groups eight MutaBench boards into one card with stable de
     assert.equal(page('#'+id).el('track-title').textContent,scores.find(b=>b.id===id).name);
   assert.equal(page('#mutabench').el('track-title').textContent,'MutaBench · Protein');
 });
+
+test('explorer search respects subject filters and routes a matching child through its suite',()=>{
+  const {el,hash,clickCatalogue}=page('#mutabenchadmetcls');
+  const search=value=>{el('catalogue-query').value=value;el('catalogue-query').on.input();};
+  const visible=()=>el('tabs').children.filter(b=>!b.hidden).map(b=>b.dataset.id);
+  search('Muta ADMET 回归');
+  assert.deepEqual(visible(),['mutabench']);
+  assert.equal(hash(),'#mutabenchadmetcls'); // Typing does not alter the current score table.
+  el('lang-en').on.click();
+  assert.deepEqual(visible(),['mutabench']);
+  clickCatalogue('mutabench');
+  assert.equal(hash(),'#mutabenchadmetreg');
+  assert.match(el('bench-metric').textContent,/Spearman/);
+  assert.equal(el('catalogue-results').hidden,true);
+  search('muta-bench');
+  el('catalogue-subject').value='chemistry';el('catalogue-subject').on.change();
+  assert.equal(el('ov-subject').value,'chemistry');
+  assert.deepEqual(visible(),[]);
+  assert.match(el('catalogue-count').textContent,/No matches/);
+  el('ov-subject').value='biology';el('ov-subject').on.change();
+  assert.equal(el('catalogue-subject').value,'biology');
+  assert.deepEqual(visible(),['mutabench']);
+  el('catalogue-clear').on.click();
+  assert.ok(visible().length>1);
+});
+
+test('search is ordered by exact names and Enter does not silently choose an ambiguous result',()=>{
+  const {el,hash}=page('#mutabenchadmetreg');
+  const input=el('catalogue-query');
+  const key=key=>el('catalogue').on.keydown({key,target:input,preventDefault(){}});
+  const results=()=>el('tabs').children.filter(button=>!button.hidden);
+  input.value='chem';input.on.input();
+  assert.ok(results().length>1);
+  key('Enter');
+  assert.equal(hash(),'#mutabenchadmetreg');
+  assert.equal(el('catalogue-results').hidden,false);
+  input.value='rxn';input.on.input();
+  assert.ok(results().length>1);
+  assert.equal(results()[0].dataset.id,'rxn');
+  key('Enter');
+  assert.equal(hash(),'#mutabenchadmetreg');
+  input.value='ChemBench';input.on.input();
+  assert.equal(results().length,1);
+  key('Enter');
+  assert.equal(hash(),'#chembench');
+  assert.equal(el('catalogue-results').hidden,true);
+});
+
+test('jump to results keeps a shareable benchmark fragment including on default entry',()=>{
+  const pane=page('#mutabenchadmetreg');
+  pane.el('jump-results').on.click({preventDefault(){}});
+  assert.equal(pane.hash(),'#mutabenchadmetreg');
+  assert.equal(page(pane.hash()).el('track-title').textContent,'MutaBench · ADMET regression');
+  pane.el('jump-overview').on.click({preventDefault(){}});
+  pane.el('jump-board').on.click({preventDefault(){}});
+  assert.equal(pane.hash(),'#mutabenchadmetreg');
+  const home=page('');
+  home.el('jump-results').on.click({preventDefault(){}});
+  assert.equal(home.hash(),'#rxn');
+  assert.equal(home.el('hero-catalogue-count').textContent,'200');
+  assert.match(home.el('hero-score-count').textContent,/211/);
+});
+
 
 test('matrix suite collapses to a coverage count, then shows original child scores',()=>{
   const {el}=page('#mutabenchadmetreg','?lang=en');
@@ -586,4 +649,57 @@ test('HER-Bench preserves the published builder tie on BEI without tying final q
   assert.match(el('track-scope').textContent,/66 held-out tasks/);
   assert.match(el('bench-access').textContent,/MIT.*not verified/);
   assert.match(flat(el('rows')),/GPT-6\.1-sol.*2\.77.*H4/);
+});
+
+test('by-model list is lazy, preserves a genuine zero and switches back to the same matrix', () => {
+  const {el}=page('#rxn');
+  const original=el('ov-body').children.length;
+  const list=el('ov-list');
+  el('ov-models').on.click();
+  assert.equal(el('ov-body').children.length,0);
+  assert.equal(list.children.length,12);
+  assert.match(el('ov-list-count').textContent,/12 \/ /);
+  assert.equal(list.children[0].children.length,2);
+  const firstOpen=list.children[0];
+  el('ov-more').on.click();
+  assert.equal(list.children.length,24);
+  assert.equal(list.children[0],firstOpen);
+  assert.match(el('ov-list-count').textContent,/24 \/ /);
+  el('lang-en').on.click();
+  assert.equal(list.children.length,24);
+  assert.match(el('ov-list-count').textContent,/Showing 24 of/);
+  const second=list.children[1];
+  assert.equal(second.children.length,1);
+  second.open=true;
+  second.on.toggle();
+  assert.equal(second.children.length,2);
+  el('ov-period').value='all';el('ov-period').on.change();
+  el('ov-model').value='GPT-4o';el('ov-model').on.input();
+  el('ov-bench').value='rxnexbench';el('ov-bench').on.input();
+  const score=list.children[0].children[1].children[0].children[1];
+  assert.equal(score.textContent,'0.00%');
+  score.on.click();
+  assert.match(flat(el('ov-detail')),/RxnExBench.*GPT-4o/);
+  el('ov-matrix').on.click();
+  assert.equal(list.children.length,0);
+  assert.match(flat(el('ov-body')),/0\.00%/);
+  el('ov-reset').on.click();
+  assert.equal(el('ov-body').children.length,original);
+  assert.equal(el('ov-period').value,'recent');
+});
+
+test('by-model view groups suite coverage separately from actual child scores in both languages', () => {
+  const {el}=page('#rxn');
+  el('ov-models').on.click();
+  el('ov-bench').value='mutabench';el('ov-bench').on.input();
+  el('ov-model').value='Gemini 4 Argon';el('ov-model').on.input();
+  const list=el('ov-list');
+  assert.match(flat(list),/MutaBench · 8 \/ 8 项有成绩/);
+  assert.match(flat(list),/0\.9052/);
+  el('lang-en').on.click();
+  assert.match(flat(list),/8 \/ 8 covered/);
+  assert.doesNotMatch(flat(list),/\p{Script=Han}/u);
+  el('ov-model').value='no-such-model';el('ov-model').on.input();
+  assert.equal(list.hidden,true);
+  assert.equal(el('ov-window').hidden,true);
 });
