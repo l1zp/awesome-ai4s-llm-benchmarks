@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const source = p => fs.readFileSync(path.join(root,p),'utf8');
 const scores = JSON.parse(source('website/data.js').trim().replace(/^const SCORES\s*=\s*/, '').replace(/;$/, ''));
-const aliases = {"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
+const aliases = {matscoutextraction:"MatScout",matscoutretrieval:"MatScout",kcpacid:"KCP",kcp1hop:"KCP",kcp2hop:"KCP",kcp3hop:"KCP",stormdesktrack:"StormDesk",stormdeskintensity:"StormDesk",cryoanalysisbenchspa:'CryoAnalysisBench',cryoanalysisbenchmodel:'CryoAnalysisBench',"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
 const catalogue = new Map(source('README.md').split(/\r?\n/).flatMap(line => {
   const m = /^\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/.exec(line);
   if (!m) return [];
@@ -31,6 +31,19 @@ const zh = {
   scienceqa:['根据题干、图像及背景材料回答多选科学题。','约 2.1 万题；包括只含文本和含图像的题。本页采用原论文的成绩快照。','作者项目页与数据卡的许可标注冲突，不能把数据卡作为商用授权。'],
 };
 const zhOther = {
+  opticslab:["评估智能体完成模拟实验并提交满足校准要求的定量报告。","200 项 · 160 难 / 40 易 · 18 个模型"],
+  matscoutextraction:["从文献证据抽取结构化材料属性。","最多 22 种材料 · 14 个属性"],
+  matscoutretrieval:["比较同一组候选文档上的检索排名。","12 个查询 · 120 个带判断的候选文档"],
+  kcpacid:["评估同一组模型在闭卷、BM25 与图检索下的化学问答。","200 个题目实例 · 6 个开放权重模型 · 每设置 3 次"],
+  kcp1hop:["评估同一组模型在闭卷、BM25 与图检索下的化学问答。","80 个题目实例 · 6 个开放权重模型 · 每设置 3 次"],
+  kcp2hop:["评估同一组模型在闭卷、BM25 与图检索下的化学问答。","80 个题目实例 · 6 个开放权重模型 · 每设置 3 次"],
+  kcp3hop:["评估同一组模型在闭卷、BM25 与图检索下的化学问答。","80 个题目实例 · 6 个开放权重模型 · 每设置 3 次"],
+  stormdesktrack:["同一冻结测试清单上的热带气旋预报策略。","24 / 48 / 72 小时 · 1,282 / 1,102 / 907 个评估周期"],
+  stormdeskintensity:["同一冻结测试清单上的热带气旋预报策略。","24 / 48 / 72 小时 · 1,282 / 1,102 / 907 个评估周期"],
+  cryoanalysisbenchspa:["评估智能体能否把冷冻电镜原始显微影像重构为三维密度图。","Ligo 公开 Cryo-EM 榜 · 12 个密度图重构任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。"],
+  cryoanalysisbenchmodel:["评估智能体能否根据密度图和蛋白序列构建原子模型。","Ligo 公开 Cryo-EM 榜 · 15 个原子模型构建任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。"],
+  autoscientistbench:["评估长程科研智能体能否以 2026 年发表论文的方法为基线自主改进，并在留出数据上独立复核。","104 项论文任务、9 个学科；本页为作者榜固定快照的 17 个模型–框架配置，提升分与通过任务数分列。"],
+  seechem:["考察视觉语言模型能否从分子渲染图完成三维化学推理：识别空间关系、应用化学规则并综合判断。","5,421 题、320 个母体分子、5 类任务 × 3 个阶段；本页为论文 v1 表 2 的 13 个 VLM 整套严格准确率。"],
   "arena-arc":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","12 条已审核成绩 · 4 个分组"],
   "arena-mountaincar":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","9 条已审核成绩 · 5 个分组"],
   "arena-psy":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","9 条已审核成绩 · 3 个分组"],
@@ -242,6 +255,19 @@ for (const score of scores) {
   const translated = custom || zhOther[score.id];
   if (!translated) throw new Error('Missing Chinese profile: ' + score.id);
   const explicitAccess = {
+    opticslab:["作者仓库代码为 MIT；独立数据许可未核实。只展示论文汇总。","The author’s code is MIT; separate data terms were not verified. Paper aggregates only."],
+    matscoutextraction:["公开论文；任务数据、代码和独立许可未核实。","Public paper; separate tasks, code and license not verified."],
+    matscoutretrieval:["公开论文；完整检索样本和独立许可未核实。","Public paper; complete retrieval examples and separate terms not verified."],
+    kcpacid:["论文 CC BY 4.0、作者代码 MIT；上游数据各自许可，本站仅转录汇总分数。","Paper CC BY 4.0; author code MIT; upstream data have separate terms. Aggregates only."],
+    kcp1hop:["论文 CC BY 4.0、作者代码 MIT；上游数据各自许可，本站仅转录汇总分数。","Paper CC BY 4.0; author code MIT; upstream data have separate terms. Aggregates only."],
+    kcp2hop:["论文 CC BY 4.0、作者代码 MIT；上游数据各自许可，本站仅转录汇总分数。","Paper CC BY 4.0; author code MIT; upstream data have separate terms. Aggregates only."],
+    kcp3hop:["论文 CC BY 4.0、作者代码 MIT；上游数据各自许可，本站仅转录汇总分数。","Paper CC BY 4.0; author code MIT; upstream data have separate terms. Aggregates only."],
+    stormdesktrack:["作者论文和项目入口公开；代码、底层数据许可未核实。","Public paper and author project; code and underlying-data terms were not verified."],
+    stormdeskintensity:["作者论文和项目入口公开；代码、底层数据许可未核实。","Public paper and author project; code and underlying-data terms were not verified."],
+    cryoanalysisbenchspa:["未发现任务数据或评测代码的公开入口：论文、论文页和 OpenAI 文章都没有链接。Ligo 公开榜的 data/boards.json 可读取，含每个模型的总分、分项、耗时和逐任务成绩，但不是任务输入数据。本站只展示该公开榜的汇总分数。","No public entry for task data or evaluation code was found: the paper, the paper page and the OpenAI article link none. Ligo’s public data/boards.json is readable and holds each model’s score, components, time and per-task results, but it is not task input data. This site only displays that public board’s aggregate scores."],
+    cryoanalysisbenchmodel:["未发现任务数据或评测代码的公开入口：论文、论文页和 OpenAI 文章都没有链接。Ligo 公开榜的 data/boards.json 可读取，含每个模型的总分、分项、耗时和逐任务成绩，但不是任务输入数据。本站只展示该公开榜的汇总分数。","No public entry for task data or evaluation code was found: the paper, the paper page and the OpenAI article link none. Ligo’s public data/boards.json is readable and holds each model’s score, components, time and per-task results, but it is not task input data. This site only displays that public board’s aggregate scores."],
+    autoscientistbench:["作者公开项目页、MIT 许可代码仓库和 Hugging Face 数据集入口；本站只展示固定快照的汇总分数，不镜像任务素材或运行环境。数据集条款与完整复跑未核实。","The project page, an MIT-licensed code repository and a Hugging Face dataset entry are public. This site shows only aggregate scores from a pinned snapshot and mirrors no task assets or runtimes. Dataset terms and full replay were not verified."],
+    seechem:["下载与许可未核实：项目页称数据集和代码链接在发布准备期需项目方授权；Hugging Face 数据卡与 GitHub 仓库标注 Apache-2.0，但本站未下载、未核对内容。本站只展示论文表 2 成绩。","Download and license not verified: the project page says the dataset and code links need owner access during release preparation; the Hugging Face card and GitHub repository list Apache-2.0, but this site has not downloaded or checked them. Only paper Table 2 scores are shown."],
     "arena-arc":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
     "arena-mountaincar":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],
     "arena-psy":["作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。","Author code and reviewed results are public; per-asset terms and exact replay were not verified."],

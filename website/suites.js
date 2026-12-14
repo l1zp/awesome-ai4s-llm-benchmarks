@@ -37,6 +37,18 @@ const BENCH_SUITES = [
     ],
   },
   {
+    id:'cryoanalysisbench', name:'CryoAnalysisBench',
+    subtitle:['冷冻电镜智能体 · Ligo 公开榜（27 个任务，非论文 100 任务）','Cryo-EM agents · Ligo public board (27 tasks, not the paper’s 100)'],
+    groups:[
+      {id:'map', label:['密度图重构（12 个任务）','Map reconstruction (12 tasks)'], children:[
+        ['cryoanalysisbenchspa','平均 reward','Mean reward'],
+      ]},
+      {id:'model', label:['原子模型构建（15 个任务）','Atomic model building (15 tasks)'], children:[
+        ['cryoanalysisbenchmodel','平均 reward','Mean reward'],
+      ]},
+    ],
+  },
+  {
     id:'hybiobench', name:'HyBioBench',
     subtitle:['生命科学科研智能体','Life-science research agents'],
     groups:[
@@ -48,6 +60,9 @@ const BENCH_SUITES = [
       ]},
     ],
   },
+  {"id":"matscout","name":"MatScout","subtitle":["材料属性与证据检索","Materials properties and retrieval"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["matscoutextraction","属性抽取","Property extraction"],["matscoutretrieval","文献检索","Evidence retrieval"]]}]},
+  {"id":"kcp","name":"KCP","subtitle":["化学本体问答","Chemical ontology QA"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["kcpacid","酸碱","Acid–base"],["kcp1hop","一跳","1 hop"],["kcp2hop","二跳","2 hops"],["kcp3hop","三跳","3 hops"]]}]},
+  {"id":"stormdesk","name":"StormDesk","subtitle":["热带气旋预报","Tropical-cyclone forecasting"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["stormdesktrack","路径误差","Track error"],["stormdeskintensity","强度误差","Intensity MAE"]]}]},
 ];
 const SUITE_MEMBERS = new Map(BENCH_SUITES.flatMap(suite=>suite.groups.flatMap(group=>
   group.children.map(([id,zh,en])=>[id,{suite,group,label:[zh,en]}])

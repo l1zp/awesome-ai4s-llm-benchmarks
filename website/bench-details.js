@@ -2109,5 +2109,135 @@ const BENCH_DETAILS = {
       "scope": "164 tasks from 37 ICLR 2025 papers. Table 2 covers 66 paper-disjoint held-out tasks from 15 papers, with seven builder configurations and a fixed executor.",
       "access": "Author code is public under MIT; the authors link a separate task release. Contents, access conditions, and independent replay are not verified."
     }
+  },
+  "cryoanalysisbenchspa": {
+    "focus": "评估智能体能否把冷冻电镜原始显微影像重构为三维密度图。",
+    "scope": "Ligo 公开 Cryo-EM 榜 · 12 个密度图重构任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。",
+    "access": "未发现任务数据或评测代码的公开入口：论文、论文页和 OpenAI 文章都没有链接。Ligo 公开榜的 data/boards.json 可读取，含每个模型的总分、分项、耗时和逐任务成绩，但不是任务输入数据。本站只展示该公开榜的汇总分数。",
+    "en": {
+      "focus": "AI agents analysing cryo-EM data: map reconstruction, atomic model building and local resolution improvement (Ligo Biosciences and OpenAI)",
+      "scope": "100 tasks in the paper: 50 map reconstruction, 30 atomic model building from a density map, 10 end-to-end from raw movies to an atomic model, and 10 local resolution improvement. Agents run autonomously in isolated containers without internet access and are graded against the expert-deposited structure; several metrics combine into a reward between 0 and 1. The paper reports only GPT-6.2 Astra and GPT-6.2 Sol, mainly in figures (no results table). The site boards come from Ligo's separate public Cryo-EM leaderboard (27 tasks: 12 map reconstruction and 15 atomic model building, 8 models, stamped updated 2026-12-09), a companion public board whose official pages do not state how it relates to the paper's 100 tasks; it is not the paper's 100-task result. No public task data or evaluation code was found.",
+      "access": "No public entry for task data or evaluation code was found: the paper, the paper page and the OpenAI article link none. Ligo’s public data/boards.json is readable and holds each model’s score, components, time and per-task results, but it is not task input data. This site only displays that public board’s aggregate scores."
+    }
+  },
+  "cryoanalysisbenchmodel": {
+    "focus": "评估智能体能否根据密度图和蛋白序列构建原子模型。",
+    "scope": "Ligo 公开 Cryo-EM 榜 · 15 个原子模型构建任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。",
+    "access": "未发现任务数据或评测代码的公开入口：论文、论文页和 OpenAI 文章都没有链接。Ligo 公开榜的 data/boards.json 可读取，含每个模型的总分、分项、耗时和逐任务成绩，但不是任务输入数据。本站只展示该公开榜的汇总分数。",
+    "en": {
+      "focus": "AI agents analysing cryo-EM data: map reconstruction, atomic model building and local resolution improvement (Ligo Biosciences and OpenAI)",
+      "scope": "100 tasks in the paper: 50 map reconstruction, 30 atomic model building from a density map, 10 end-to-end from raw movies to an atomic model, and 10 local resolution improvement. Agents run autonomously in isolated containers without internet access and are graded against the expert-deposited structure; several metrics combine into a reward between 0 and 1. The paper reports only GPT-6.2 Astra and GPT-6.2 Sol, mainly in figures (no results table). The site boards come from Ligo's separate public Cryo-EM leaderboard (27 tasks: 12 map reconstruction and 15 atomic model building, 8 models, stamped updated 2026-12-09), a companion public board whose official pages do not state how it relates to the paper's 100 tasks; it is not the paper's 100-task result. No public task data or evaluation code was found.",
+      "access": "No public entry for task data or evaluation code was found: the paper, the paper page and the OpenAI article link none. Ligo’s public data/boards.json is readable and holds each model’s score, components, time and per-task results, but it is not task input data. This site only displays that public board’s aggregate scores."
+    }
+  },
+  "autoscientistbench": {
+    "focus": "评估长程科研智能体能否以 2026 年发表论文的方法为基线自主改进，并在留出数据上独立复核。",
+    "scope": "104 项论文任务、9 个学科；本页为作者榜固定快照的 17 个模型–框架配置，提升分与通过任务数分列。",
+    "access": "作者公开项目页、MIT 许可代码仓库和 Hugging Face 数据集入口；本站只展示固定快照的汇总分数，不镜像任务素材或运行环境。数据集条款与完整复跑未核实。",
+    "en": {
+      "focus": "Long-horizon research agents improving on reproduced baselines from 104 published papers (Visual AI Lab)",
+      "scope": "104 CPU-only computational tasks from 104 papers across nine disciplines. Agents start from a reproduced baseline, submit a code patch, and an independent judge retrains and scores it on held-out test data. Two separate metrics: improvement score (reproduced baseline 0% to calibrated ceiling 100%, negatives clipped, averaged over all 104 tasks) and tasks passed (x/104). Site board: author leaderboard data.json pinned at gh-pages commit 15b6a70 (exported 2026-12-07 UTC), 17 model–harness configurations, aggregates only; the Step Code and Codex runs of Step-5 stay separate. Distinct from AutoResearch Arena and AI4Sci-Bench.",
+      "access": "The project page, an MIT-licensed code repository and a Hugging Face dataset entry are public. This site shows only aggregate scores from a pinned snapshot and mirrors no task assets or runtimes. Dataset terms and full replay were not verified."
+    }
+  },
+  "seechem": {
+    "focus": "考察视觉语言模型能否从分子渲染图完成三维化学推理：识别空间关系、应用化学规则并综合判断。",
+    "scope": "5,421 题、320 个母体分子、5 类任务 × 3 个阶段；本页为论文 v1 表 2 的 13 个 VLM 整套严格准确率。",
+    "access": "下载与许可未核实：项目页称数据集和代码链接在发布准备期需项目方授权；Hugging Face 数据卡与 GitHub 仓库标注 Apache-2.0，但本站未下载、未核对内容。本站只展示论文表 2 成绩。",
+    "en": {
+      "focus": "Chemistry · multimodal: 3D chemical reasoning from rendered molecular images in vision-language models",
+      "scope": "5,421 zero-shot questions built from 320 molecular parents; five tasks (CIP priority, Re/Si face, torsion preference, E2 antiperiplanar and Bürgi–Dunitz geometry) across three diagnostic stages. Site board: paper v1 Table 2 whole-suite strict accuracy (correct answers ÷ 5,421) for 13 VLM configurations, plus its task × stage columns; modality-subset, few-shot, chain-failure and human results are not ranked. Download and license not verified: the project page says dataset and code links need owner access during release preparation, although the Hugging Face card and GitHub repository list Apache-2.0.",
+      "access": "Download and license not verified: the project page says the dataset and code links need owner access during release preparation; the Hugging Face card and GitHub repository list Apache-2.0, but this site has not downloaded or checked them. Only paper Table 2 scores are shown."
+    }
+  },
+  "opticslab": {
+    "focus": "评估智能体完成模拟实验并提交满足校准要求的定量报告。",
+    "scope": "200 项 · 160 难 / 40 易 · 18 个模型",
+    "access": "作者仓库代码为 MIT；独立数据许可未核实。只展示论文汇总。",
+    "en": {
+      "focus": "Simulated optics experiments",
+      "scope": "200 frozen evaluation tasks across 20 simulated labs; specification and calibration required. Code MIT; separate data terms not verified.",
+      "access": "The author’s code is MIT; separate data terms were not verified. Paper aggregates only."
+    }
+  },
+  "matscoutextraction": {
+    "focus": "从文献证据抽取结构化材料属性。",
+    "scope": "最多 22 种材料 · 14 个属性",
+    "access": "公开论文；任务数据、代码和独立许可未核实。",
+    "en": {
+      "focus": "Evidence-grounded materials property extraction",
+      "scope": "Up to 22 materials and 14 properties; separate 12-query retrieval test. Task data and implementation not verified.",
+      "access": "Public paper; separate tasks, code and license not verified."
+    }
+  },
+  "matscoutretrieval": {
+    "focus": "比较同一组候选文档上的检索排名。",
+    "scope": "12 个查询 · 120 个带判断的候选文档",
+    "access": "公开论文；完整检索样本和独立许可未核实。",
+    "en": {
+      "focus": "Evidence-grounded materials property extraction",
+      "scope": "Up to 22 materials and 14 properties; separate 12-query retrieval test. Task data and implementation not verified.",
+      "access": "Public paper; complete retrieval examples and separate terms not verified."
+    }
+  },
+  "kcpacid": {
+    "focus": "评估同一组模型在闭卷、BM25 与图检索下的化学问答。",
+    "scope": "200 个题目实例 · 6 个开放权重模型 · 每设置 3 次",
+    "access": "论文 CC BY 4.0、作者代码 MIT；上游数据各自许可，本站仅转录汇总分数。",
+    "en": {
+      "focus": "Chemical ontology reasoning",
+      "scope": "200 acid–base instances across four representations, plus 80 instances per reaction-classification hop. Paper CC BY 4.0; author code MIT.",
+      "access": "Paper CC BY 4.0; author code MIT; upstream data have separate terms. Aggregates only."
+    }
+  },
+  "kcp1hop": {
+    "focus": "评估同一组模型在闭卷、BM25 与图检索下的化学问答。",
+    "scope": "80 个题目实例 · 6 个开放权重模型 · 每设置 3 次",
+    "access": "论文 CC BY 4.0、作者代码 MIT；上游数据各自许可，本站仅转录汇总分数。",
+    "en": {
+      "focus": "Chemical ontology reasoning",
+      "scope": "200 acid–base instances across four representations, plus 80 instances per reaction-classification hop. Paper CC BY 4.0; author code MIT.",
+      "access": "Paper CC BY 4.0; author code MIT; upstream data have separate terms. Aggregates only."
+    }
+  },
+  "kcp2hop": {
+    "focus": "评估同一组模型在闭卷、BM25 与图检索下的化学问答。",
+    "scope": "80 个题目实例 · 6 个开放权重模型 · 每设置 3 次",
+    "access": "论文 CC BY 4.0、作者代码 MIT；上游数据各自许可，本站仅转录汇总分数。",
+    "en": {
+      "focus": "Chemical ontology reasoning",
+      "scope": "200 acid–base instances across four representations, plus 80 instances per reaction-classification hop. Paper CC BY 4.0; author code MIT.",
+      "access": "Paper CC BY 4.0; author code MIT; upstream data have separate terms. Aggregates only."
+    }
+  },
+  "kcp3hop": {
+    "focus": "评估同一组模型在闭卷、BM25 与图检索下的化学问答。",
+    "scope": "80 个题目实例 · 6 个开放权重模型 · 每设置 3 次",
+    "access": "论文 CC BY 4.0、作者代码 MIT；上游数据各自许可，本站仅转录汇总分数。",
+    "en": {
+      "focus": "Chemical ontology reasoning",
+      "scope": "200 acid–base instances across four representations, plus 80 instances per reaction-classification hop. Paper CC BY 4.0; author code MIT.",
+      "access": "Paper CC BY 4.0; author code MIT; upstream data have separate terms. Aggregates only."
+    }
+  },
+  "stormdesktrack": {
+    "focus": "同一冻结测试清单上的热带气旋预报策略。",
+    "scope": "24 / 48 / 72 小时 · 1,282 / 1,102 / 907 个评估周期",
+    "access": "作者论文和项目入口公开；代码、底层数据许可未核实。",
+    "en": {
+      "focus": "Tropical-cyclone forecast judgment",
+      "scope": "1,433 frozen forecast cycles across 180 cyclones. Table 2 uses matched lead-specific subsets. Code and data terms not verified.",
+      "access": "Public paper and author project; code and underlying-data terms were not verified."
+    }
+  },
+  "stormdeskintensity": {
+    "focus": "同一冻结测试清单上的热带气旋预报策略。",
+    "scope": "24 / 48 / 72 小时 · 1,282 / 1,102 / 907 个评估周期",
+    "access": "作者论文和项目入口公开；代码、底层数据许可未核实。",
+    "en": {
+      "focus": "Tropical-cyclone forecast judgment",
+      "scope": "1,433 frozen forecast cycles across 180 cyclones. Table 2 uses matched lead-specific subsets. Code and data terms not verified.",
+      "access": "Public paper and author project; code and underlying-data terms were not verified."
+    }
   }
 };

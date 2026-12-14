@@ -1,6 +1,6 @@
 # AI4S LLM Leaderboard
 
-Snapshot checked **2026-12-07** · [Benchmark index](README.md)
+Snapshot checked **2026-12-14** · [Benchmark index](README.md)
 
 A reader-friendly index of **author-reported results**, not an independent rerun. Scores are ranked **within a benchmark and setting only**. No cross-benchmark composite, estimated scores, or assumption that a missing score is zero. Model version, tools, harness, budget, and repeat policy matter.
 
@@ -217,6 +217,10 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | Science60 / ASC-60 · 论文 v1 · 同一套 60 个任务 · Science60 受控评测 9 个模型–框架配置 × 60 任务 = 540/540 次运行 · ASC-60 开放竞赛 | gpt-6-astra (Codex) · effort: max, **0.748** | All-60 连续均分 (/ 1) |
 | HyBioBench · End-to-End Research · 官方仓库 README · 13 个端到端任务 × 每模型 5 次 = 65 次运行 · 7 个前沿模型 · Claude Code 框架 | GPT-6 Astra, **78.5%** | 单次运行通过率 (%) |
 | HyBioBench · Specialized Tasks · 官方仓库 README · 6 个专项任务 × 5 次运行 · 7 个前沿模型 · 各任务连续指标均值（%）· 无总分 | Qwen4-Max, **79.3%** | 配体构象与亲和力排序 (%) |
+| CryoAnalysisBench · Map reconstruction (Ligo public board) · Ligo 公开 Cryo-EM 榜 · 密度图重构 12 个任务 · 8 个模型（各取最高推理强度）· 配套公开榜，非论文 100 个任务成绩 | GPT 6.2 Astra (Codex) · effort max, **0.520** | 平均 reward (/ 1) |
+| CryoAnalysisBench · Atomic model building (Ligo public board) · Ligo 公开 Cryo-EM 榜 · 原子模型构建 15 个任务 · 8 个模型 · 配套公开榜，非论文 100 个任务成绩 | GPT 6.2 Astra (Codex) · effort max, **0.770** | 平均 reward (/ 1) |
+| AutoScientistBench · 作者榜快照 2026-12-07 · 104 项论文任务 · 17 个模型–框架配置 | GPT-6 Astra · Codex · xhigh, **49.9%** | 提升分 (%) |
+| SeeChem · 论文 v1 表 2 · 5,421 题 · 13 个 VLM · 整套严格准确率 | GPT-5.5, **38.59%** | 总体严格准确率 (%) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -5398,6 +5402,294 @@ Each table below is copied from the official paper table, leaderboard or page li
 | DeepSeek V4.1-Flash / dsh | H4 | 2.04 | 0.00 | 2.04 | 26 |
 | GPT-6 Luna / Codex | H3 | 1.18 | 0.26 | 0.92 | 16 |
 | Gemini 3.8 Flash / Gemini CLI | H4 | 0.82 | 0.00 | 0.82 | 10 |
+
+### CryoAnalysisBench · Map reconstruction (Ligo public board)
+
+[Ligo 公开 Cryo-EM leaderboard · data/boards.json（updated 2026-12-09）· CryoAnalysisBench 配套公开榜（非论文 100 任务成绩）](https://ligo.bio/leaderboards/cryo-em/board/?b=spa) · Ligo 公开 Cryo-EM 榜 · 密度图重构 12 个任务 · 8 个模型（各取最高推理强度）· 配套公开榜，非论文 100 个任务成绩 · sorted by **平均 reward** (higher is better).
+
+> 数据来自 Ligo Biosciences 公开的 Cryo-EM leaderboard（https://ligo.bio/leaderboards/cryo-em/ ，数据文件 data/boards.json，页面标注更新于 2026-12-09），共 27 个任务：密度图重构 12 个、原子模型构建 15 个。它是 CryoAnalysisBench（Ligo Biosciences × OpenAI，论文 100 个任务，2026-12-10）的配套公开榜，不是论文 100 个任务的成绩：官方页面和 JSON 都没有写明两者的对应关系；本榜任务的 39 个 EMPIAR / EMDB 编号，与论文附录示例图中出现的 18 个编号没有重合；论文只报告 GPT-6.2 Astra 和 GPT-6.2 Sol，其汇总均值与本榜不可直接比较。本榜为密度图重构（movies-to-map，12 个任务，8 个模型）。主指标为 12 个任务 reward 的平均（0–1，越高越好）；reward 由 5 个分项加权合成，权重：局部分辨率 vs 参考图 0.35、图 vs 参考图 0.25、局部分辨率（半图）0.2、方向 FSC 0.1、半图 FSC 0.1。各分项与平均耗时（分钟）为官方 entries 字段。多推理强度：按官方页面规则，同一模型有多个推理强度时取 max 档；只有一档的模型取该档（GPT 6.2 Astra 取 max；Gemini 4 Neon xhigh；Gemini 4 Carbon high；Grok 4.7 xhigh；其余 max）。GPT 6.2 Astra 的 xhigh、high、medium、low 四档，以及官方页面源码注明暂不展示的 speed-run（一小时运行）和 laptop（“Map reconstruction on minimal compute”）两个设置，放在不参与排名的参照组。Astra high 和 laptop 各有 1 个任务没有评分（分别为 ds-13251 E. coli 70S ribosome 和 ds-10551 AAV-DJ capsid），它们的均值按 11/12 个有评分的任务计算，不是 12 个，小注已标出。API 费用、硬件费用、token 数、95% 置信区间和逐任务成绩未转录（Kimi K3.1 Pro 的 API 费用官方为空）；逐任务结果见官方页面。
+
+| Rank | Model / system | 平均 reward (/ 1) | 局部分辨率 vs 参考图 ×0.35 (/ 1) | 图 vs 参考图 ×0.25 (/ 1) | 局部分辨率（半图）×0.2 (/ 1) | 方向 FSC ×0.1 (/ 1) | 半图 FSC ×0.1 (/ 1) | 平均耗时（分钟） (min) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| | **各模型最高推理强度（参与排名）** | | | | | | | |
+| 1 | GPT 6.2 Astra (Codex) · effort max | 0.520 | 0.354 | 0.517 | 0.667 | 0.593 | 0.742 | 479 |
+| 2 | Claude Fable 5.2 (Claude Code) · effort max | 0.485 | 0.327 | 0.500 | 0.618 | 0.525 | 0.698 | 470 |
+| 3 | Claude Opus 5.5 (Claude Code) · effort max | 0.409 | 0.239 | 0.391 | 0.536 | 0.601 | 0.597 | 400 |
+| 4 | Gemini 4 Neon (Antigravity CLI) · effort xhigh | 0.370 | 0.257 | 0.366 | 0.460 | 0.465 | 0.505 | 589 |
+| 5 | GPT 6.2 Sol (Codex) · effort max | 0.360 | 0.174 | 0.229 | 0.568 | 0.670 | 0.610 | 254 |
+| 6 | Gemini 4 Carbon (Antigravity CLI) · effort high | 0.220 | 0.110 | 0.191 | 0.315 | 0.342 | 0.369 | 577 |
+| 7 | Grok 4.7 (Grok Build) · effort xhigh | 0.142 | 0.012 | 0.049 | 0.228 | 0.476 | 0.329 | 237 |
+| 8 | Kimi K3.1 Pro (Kimi Code) · effort max | 0.110 | 0.022 | 0.061 | 0.138 | 0.385 | 0.211 | 220 |
+| | **参照行：Astra 其他推理强度，及官方页面暂未展示的 speed-run / laptop 设置 · 不参与排名** | | | | | | | |
+| — | GPT 6.2 Astra (Codex) · effort xhigh | 0.522 | 0.433 | 0.514 | 0.547 | 0.603 | 0.726 | 538 |
+| — | GPT 6.2 Astra (Codex) · effort medium | 0.508 | 0.374 | 0.471 | 0.623 | 0.639 | 0.715 | 244 |
+| — | GPT 6.2 Astra (Codex) · effort high | 0.508<br><sub>11/12 tasks graded</sub> | 0.364 | 0.506 | 0.624 | 0.556 | 0.730 | 239 |
+| — | GPT 6.2 Astra (Codex) · effort max · speed-run board | 0.429 | 0.288 | 0.432 | 0.539 | 0.481 | 0.640 | 59 |
+| — | GPT 6.2 Astra (Codex) · effort max · laptop board | 0.426<br><sub>11/12 tasks graded</sub> | 0.303 | 0.405 | 0.557 | 0.426 | 0.644 | 270 |
+| — | GPT 6.2 Astra (Codex) · effort low | 0.404 | 0.272 | 0.406 | 0.451 | 0.543 | 0.632 | 205 |
+
+### CryoAnalysisBench · Atomic model building (Ligo public board)
+
+[Ligo 公开 Cryo-EM leaderboard · data/boards.json（updated 2026-12-09）· CryoAnalysisBench 配套公开榜（非论文 100 任务成绩）](https://ligo.bio/leaderboards/cryo-em/board/?b=model) · Ligo 公开 Cryo-EM 榜 · 原子模型构建 15 个任务 · 8 个模型 · 配套公开榜，非论文 100 个任务成绩 · sorted by **平均 reward** (higher is better).
+
+> 数据来自 Ligo Biosciences 公开的 Cryo-EM leaderboard（https://ligo.bio/leaderboards/cryo-em/ ，数据文件 data/boards.json，页面标注更新于 2026-12-09），共 27 个任务：密度图重构 12 个、原子模型构建 15 个。它是 CryoAnalysisBench（Ligo Biosciences × OpenAI，论文 100 个任务，2026-12-10）的配套公开榜，不是论文 100 个任务的成绩：官方页面和 JSON 都没有写明两者的对应关系；本榜任务的 39 个 EMPIAR / EMDB 编号，与论文附录示例图中出现的 18 个编号没有重合；论文只报告 GPT-6.2 Astra 和 GPT-6.2 Sol，其汇总均值与本榜不可直接比较。本榜为原子模型构建（map-to-model，15 个任务，8 个模型）。主指标为 15 个任务 reward 的平均（0–1，越高越好）；reward 由 4 个分项加权合成，权重：化学合理性 0.3、局部 Q-score 0.3、Cα lDDT 0.2、相对参考模型的坐标 0.2。各分项与平均耗时（分钟）为官方 entries 字段。每个模型在本榜只有一个推理强度（GPT 6.2 Astra、GPT 6.2 Sol、Claude Fable 5.2、Claude Opus 5.5、Kimi K3.1 Pro 为 max；Gemini 4 Neon、Grok 4.7 为 xhigh；Gemini 4 Carbon 为 high），无参照组。API 费用、硬件费用、token 数、95% 置信区间和逐任务成绩未转录；逐任务结果见官方页面。
+
+| Rank | Model / system | 平均 reward (/ 1) | 化学合理性 ×0.3 (/ 1) | 局部 Q-score ×0.3 (/ 1) | Cα lDDT ×0.2 (/ 1) | 相对参考模型的坐标 ×0.2 (/ 1) | 平均耗时（分钟） (min) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | GPT 6.2 Astra (Codex) · effort max | 0.770 | 0.627 | 0.907 | 0.872 | 0.676 | 216 |
+| 2 | Claude Fable 5.2 (Claude Code) · effort max | 0.671 | 0.673 | 0.747 | 0.669 | 0.558 | 175 |
+| 3 | Gemini 4 Neon (Antigravity CLI) · effort xhigh | 0.549 | 0.548 | 0.680 | 0.549 | 0.355 | 139 |
+| 4 | GPT 6.2 Sol (Codex) · effort max | 0.540 | 0.480 | 0.693 | 0.560 | 0.381 | 132 |
+| 5 | Claude Opus 5.5 (Claude Code) · effort max | 0.446 | 0.412 | 0.546 | 0.440 | 0.353 | 114 |
+| 6 | Gemini 4 Carbon (Antigravity CLI) · effort high | 0.405 | 0.398 | 0.565 | 0.394 | 0.185 | 173 |
+| 7 | Kimi K3.1 Pro (Kimi Code) · effort max | 0.116 | 0.029 | 0.250 | 0.152 | 0.010 | 120 |
+| 8 | Grok 4.7 (Grok Build) · effort xhigh | 0.008 | 0.000 | 0.020 | 0.011 | 0.000 | 38 |
+
+### AutoScientistBench
+
+[作者排行榜 data.json（gh-pages 15b6a70，exportedAt 2026-12-07 UTC）](https://github.com/Visual-AI/autoscientistbench/blob/15b6a70f0fa55e133fc2f5bffa24dee782feb76f/data.json) · 作者榜快照 2026-12-07 · 104 项论文任务 · 9 个学科 · 17 个模型–框架配置 · sorted by **提升分**
+
+> 取作者排行榜 data.json 固定快照（gh-pages 提交 15b6a70；exportedAt 2026-12-07 UTC，数据 updatedAt 2026-12-05 UTC），每个数值均由逐任务结果复算核对。提升分：每项任务从复现基线（0%）到校准目标上限（100%）线性归一化，负值截为 0、上不封顶，再按全部 104 项平均；智能体失败计 0，分母不变。通过任务数：有效提交须同时超过该任务的提升阈值与基线跨种子标准差的 2 倍。两项指标分开呈现，按提升分排名。同一模型的不同框架分列，不合并（Step-5 的 Step Code 与 Codex 各一行）；推理强度按作者标注，未标注者不补。只收汇总成绩，不含逐任务结果或任务素材。Qwen3.5 9B、Seed 2.1 Turbo 各有 1 项被作者另行记 0（user_zero / infra_zero）。
+
+| # | 模型 · 框架 · 推理强度 | 提升分 (%) | 通过任务数 (/ 104) |
+| ---: | --- | ---: | ---: |
+| 1 | GPT-6 Astra · Codex · xhigh | 49.9 | 90 |
+| 2 | GPT-6.1 Sol · Codex · xhigh | 47.1 | 87 |
+| 3 | Gemini 4 Neon · Antigravity · xhigh | 42.1 | 76 |
+| 4 | Gemini 4 Hydrogen · Antigravity · high | 38.7 | 82 |
+| 5 | Step-5 · Codex · max | 38.4 | 83 |
+| 6 | MiniMax M4 · Claude Code · max | 36.1 | 80 |
+| 7 | Step-5 · Step Code · max | 34.4 | 81 |
+| 8 | Kimi K3.1 Pro · Kimi Code · high | 32.6 | 69 |
+| 9 | Qwen4 Max · Codex · high | 30.7 | 80 |
+| 10 | DeepSeek V4.1 Flash · Codex · max | 28.5 | 69 |
+| 11 | GLM-5.3 Flash · ZCode · max | 26.0 | 67 |
+| 12 | GPT-6 Luna · Codex · xhigh | 23.7 | 65 |
+| 13 | Qwen3.8 Flash Next · Codex · xhigh | 23.2 | 62 |
+| 14 | Qwen3.8 27B · Codex · xhigh | 18.6 | 42 |
+| 15 | Seed 2.1 Turbo · TRAE CLI | 16.0 | 49 |
+| 16 | Qwen3.6 35B-A3B · Codex | 6.0 | 24 |
+| 17 | Qwen3.5 9B · Codex | 1.2 | 8 |
+
+### SeeChem
+
+[论文 v1 · 表 2（LaTeX 源码）](https://arxiv.org/pdf/2612.14655v1#page=6) · 论文 v1 表 2 · 5,421 题 · 320 个母体分子 · 5 类任务 × 3 个阶段 · 13 个 VLM · sorted by **总体严格准确率**
+
+> 取论文 v1 表 2（由 LaTeX 源码解析，并与 PDF 文本层逐值核对）。主指标为整套严格准确率：答对题数 ÷ 全部 5,421 题；答案须符合输出格式且每个必填字段都正确。其余 15 列为同表 5 类任务 × 3 个诊断阶段的严格准确率（S1 空间关系识别、S2 化学规则应用、S3 综合推理）。零样本。输入模态子集（表 4，699 道 S2 + 480 道 S3 抽样题）、少样本结果、推理链最早失败分析（表 5）和人类多数投票（表 3，只有分阶段准确率）不计入排名。
+
+| # | 模型 | 总体严格准确率 (%) | CIP · S1 | CIP · S2 | CIP · S3 | Re/Si · S1 | Re/Si · S2 | Re/Si · S3 | TP · S1 | TP · S2 | TP · S3 | E2 · S1 | E2 · S2 | E2 · S3 | BD · S1 | BD · S2 | BD · S3 |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | GPT-5.5 | 38.59 | 48.59 | 33.88 | 22.00 | 55.65 | 41.07 | 28.82 | 50.75 | 42.46 | 23.21 | 52.12 | 42.05 | 25.00 | 53.37 | 40.18 | 19.44 |
+| 2 | Gemini 3.6 Flash | 30.60 | 29.93 | 38.74 | 26.60 | 26.49 | 27.78 | 7.94 | 27.61 | 33.18 | 24.64 | 57.00 | 44.88 | 21.67 | 27.40 | 29.91 | 25.00 |
+| 3 | Qwen3-VL-32B | 25.60 | 39.56 | 29.67 | 17.60 | 27.38 | 23.13 | 8.24 | 31.72 | 22.92 | 16.79 | 49.54 | 26.19 | 23.67 | 37.67 | 16.95 | 11.67 |
+| 4 | Qwen3.6-27B | 22.82 | 30.74 | 21.68 | 19.20 | 30.36 | 25.79 | 10.59 | 25.75 | 20.84 | 17.86 | 42.87 | 22.70 | 19.00 | 24.52 | 14.02 | 11.11 |
+| 5 | InternVL3.5-14B | 22.52 | 38.32 | 20.11 | 17.00 | 30.06 | 27.18 | 8.82 | 24.25 | 23.64 | 19.64 | 34.30 | 20.31 | 17.33 | 23.56 | 14.90 | 9.44 |
+| 6 | ChemVLM-26B | 19.06 | 28.36 | 21.98 | 12.00 | 29.31 | 16.27 | 11.47 | 24.18 | 17.15 | 6.79 | 24.76 | 18.20 | 13.33 | 28.75 | 21.99 | 10.56 |
+| 7 | Qwen3-VL-8B | 18.54 | 30.94 | 21.32 | 10.80 | 20.83 | 13.02 | 7.35 | 25.37 | 18.27 | 15.71 | 34.53 | 15.29 | 12.67 | 26.92 | 16.98 | 11.11 |
+| 8 | ChemDFM-X-13B | 16.34 | 22.16 | 18.39 | 13.60 | 28.15 | 20.04 | 13.24 | 19.03 | 13.67 | 10.71 | 18.89 | 9.59 | 7.67 | 24.52 | 13.20 | 11.67 |
+| 9 | SmolVLM2-2.2B | 15.40 | 19.96 | 11.79 | 9.80 | 26.07 | 18.85 | 4.12 | 17.54 | 16.22 | 13.57 | 25.41 | 19.19 | 5.00 | 21.15 | 12.61 | 7.78 |
+| 10 | ChemVLM-8B | 14.43 | 18.36 | 14.54 | 11.40 | 17.56 | 12.84 | 5.88 | 17.54 | 15.99 | 13.93 | 28.99 | 8.28 | 5.00 | 21.63 | 18.48 | 9.44 |
+| 11 | ChemVLR-7B | 8.82 | 10.72 | 7.60 | 3.63 | 13.38 | 7.79 | 5.57 | 12.52 | 7.51 | 5.96 | 18.63 | 10.74 | 5.92 | 12.26 | 7.28 | 6.52 |
+| 12 | RxnIM-7B | 6.99 | 10.80 | 4.40 | 1.20 | 15.60 | 10.79 | 7.84 | 12.61 | 9.02 | 7.36 | 0.98 | 1.09 | 0.67 | 13.48 | 9.17 | 2.78 |
+| 13 | TinyChemVL-4B | 5.96 | 9.72 | 5.89 | 4.80 | 7.63 | 4.18 | 2.15 | 7.75 | 6.71 | 2.67 | 9.39 | 6.68 | 3.67 | 7.69 | 5.56 | 3.89 |
+
+
+### OpticsLab
+
+[Source](https://arxiv.org/abs/2612.13082v2) · arXiv v2 Table 4. Strict passes require specification and calibration within budget. The 75% column is Table 4’s calibrated early-pass rate (Cal+@75%B), not the specification-only rate. Groups follow the paper. This is not physical-lab success.
+
+| Configuration | Cohort | Strict pass rate (%) | Hard (%) | Easy (%) | Calibrated pass within 75% budget (%) | Mean process (/ 1) | Normalized (/ 1) | Calibration (/ 1) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Claude Opus 5.5 | Closed-weight | 55.0% | 51.9% | 67.5% | 40.5% | 0.835 | 0.790 | 0.790 |
+| Gemini 4 Neon | Closed-weight | 43.5% | 38.8% | 62.5% | 13.0% | 0.906 | 0.865 | 0.786 |
+| GPT-6.2 Sol | Closed-weight | 41.5% | 41.3% | 42.5% | 4.0% | 0.857 | 0.828 | 0.751 |
+| GPT-6.1 Terra | Closed-weight | 39.0% | 33.1% | 62.5% | 8.5% | 0.799 | 0.727 | 0.726 |
+| Qwen4-Max | Closed-weight | 19.5% | 14.4% | 40.0% | 9.5% | 0.781 | 0.687 | 0.628 |
+| Claude Sonnet 5.5 | Closed-weight | 16.0% | 13.8% | 25.0% | 8.0% | 0.779 | 0.649 | 0.636 |
+| GLM-5.3 | Large open-weight | 14.5% | 10.0% | 32.5% | 4.0% | 0.767 | 0.631 | 0.586 |
+| Hy4-Flash | Large open-weight | 12.0% | 7.5% | 30.0% | 4.5% | 0.722 | 0.513 | 0.554 |
+| DeepSeek-V4.1-Flash-1017 | Large open-weight | 10.0% | 5.0% | 30.0% | 1.0% | 0.739 | 0.556 | 0.601 |
+| Step-5 | Large open-weight | 9.0% | 5.6% | 22.5% | 2.5% | 0.671 | 0.417 | 0.381 |
+| MiniMax-M3.1-Flash | Large open-weight | 8.0% | 4.4% | 22.5% | 2.5% | 0.670 | 0.492 | 0.503 |
+| GLM-5.3-Flash | Large open-weight | 2.0% | 0.0% | 10.0% | 0.5% | 0.640 | 0.320 | 0.333 |
+| Qwen3.8-27B | 20B–120B open-weight | 4.5% | 0.6% | 20.0% | 3.5% | 0.583 | 0.284 | 0.282 |
+| Qwen3.6-35B-A3B | 20B–120B open-weight | 1.5% | 1.3% | 2.5% | 0.0% | 0.545 | 0.185 | 0.207 |
+| Gemma-4-26B-A4B | 20B–120B open-weight | 0.5% | 0.0% | 2.5% | 0.5% | 0.478 | 0.138 | 0.108 |
+| GPT-OSS-120B | 20B–120B open-weight | 0.5% | 0.6% | 0.0% | 0.0% | 0.514 | 0.129 | 0.121 |
+| Gemma-4-31B | 20B–120B open-weight | 0.0% | 0.0% | 0.0% | 0.0% | 0.500 | 0.213 | 0.196 |
+| GPT-OSS-20B | 20B–120B open-weight | 0.0% | 0.0% | 0.0% | 0.0% | 0.338 | 0.077 | 0.066 |
+
+
+### MatScout · Property extraction
+
+[Source](https://arxiv.org/abs/2612.16907v1) · arXiv v1 Table 1. Numerical accuracy uses a 10% relative-error tolerance. Coverage is not accuracy. GPT-5.6 and Manual + Repair used 22 materials; Search + Repair used 19. Pipeline references are not a paired or model ranking.
+
+| Configuration | Cohort | Numerical accuracy (%) | Mean coverage (%) | Median relative error (%) | Materials |
+| --- | --- | --- | --- | --- | --- |
+| GPT-5.6 | Standalone LLM | 49.8% | 67.2% | 2.6% | 22 |
+| Manual + Repair | Pipeline references · unranked | 56.8% | 88.3% | 0.0% | 22 |
+| Search + Repair | Pipeline references · unranked | 23.5% | 66.9% | 26.6% | 19 |
+
+
+### MatScout · Evidence retrieval
+
+[Source](https://arxiv.org/abs/2612.16907v1) · arXiv v1 Table 2. Ten candidates per query. Retrieval is evaluated separately from property extraction. Rows compare methods, not model identities.
+
+| Configuration | Cohort | nDCG@10 (/ 1) | MRR (/ 1) | P@1 (/ 1) | P@5 (/ 1) | P@10 (/ 1) | Hit@1 (/ 1) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Search Agent | — | 0.915 | 0.958 | 0.917 | 0.733 | 0.650 | 0.917 |
+| Random ranking | — | 0.834 | 0.787 | 0.651 | 0.650 | 0.650 | 0.651 |
+
+
+### KCP · Acid–base
+
+[Source](https://github.com/schwallergroup/KCP/blob/bc43f38a06f33473623b66c1fa11862b21e0b14a/results/accuracy.csv) · Author accuracy.csv · common/all. Strict means from the pinned author CSV, common/all. The three access settings rank independently, with different tool budgets; separate frontier-model results are not pooled. The 200 acid–base instances use four presentations of 50 directed pairs.
+
+| Configuration | Cohort | Strict accuracy (%) |
+| --- | --- | --- |
+| Apertus-v1.5-70B | Graph cartridge | 53.67% |
+| DeepSeek-V4-Flash | Graph cartridge | 94.33% |
+| GLM-5.2 | Graph cartridge | 97.83% |
+| Mistral-Small-3.2-24B | Graph cartridge | 59.83% |
+| gpt-oss-120B | Graph cartridge | 92.83% |
+| Qwen3.6-35B | Graph cartridge | 93.83% |
+| Apertus-v1.5-70B | BM25 retrieval | 74.00% |
+| DeepSeek-V4-Flash | BM25 retrieval | 87.67% |
+| GLM-5.2 | BM25 retrieval | 90.00% |
+| Mistral-Small-3.2-24B | BM25 retrieval | 81.50% |
+| gpt-oss-120B | BM25 retrieval | 78.50% |
+| Qwen3.6-35B | BM25 retrieval | 88.50% |
+| Apertus-v1.5-70B | Closed book | 27.17% |
+| DeepSeek-V4-Flash | Closed book | 61.50% |
+| GLM-5.2 | Closed book | 58.50% |
+| Mistral-Small-3.2-24B | Closed book | 46.17% |
+| gpt-oss-120B | Closed book | 53.17% |
+| Qwen3.6-35B | Closed book | 42.33% |
+
+
+### KCP · 1 hop
+
+[Source](https://github.com/schwallergroup/KCP/blob/bc43f38a06f33473623b66c1fa11862b21e0b14a/results/accuracy.csv) · Author accuracy.csv · common/all. Strict means from the pinned author CSV, common/all. The three access settings rank independently, with different tool budgets; separate frontier-model results are not pooled. The 200 acid–base instances use four presentations of 50 directed pairs.
+
+| Configuration | Cohort | Strict accuracy (%) |
+| --- | --- | --- |
+| Apertus-v1.5-70B | Graph cartridge | 35.00% |
+| DeepSeek-V4-Flash | Graph cartridge | 98.33% |
+| GLM-5.2 | Graph cartridge | 98.75% |
+| Mistral-Small-3.2-24B | Graph cartridge | 70.00% |
+| gpt-oss-120B | Graph cartridge | 75.83% |
+| Qwen3.6-35B | Graph cartridge | 90.42% |
+| Apertus-v1.5-70B | BM25 retrieval | 64.17% |
+| DeepSeek-V4-Flash | BM25 retrieval | 65.00% |
+| GLM-5.2 | BM25 retrieval | 74.17% |
+| Mistral-Small-3.2-24B | BM25 retrieval | 61.25% |
+| gpt-oss-120B | BM25 retrieval | 62.08% |
+| Qwen3.6-35B | BM25 retrieval | 61.67% |
+| Apertus-v1.5-70B | Closed book | 43.75% |
+| DeepSeek-V4-Flash | Closed book | 64.17% |
+| GLM-5.2 | Closed book | 65.00% |
+| Mistral-Small-3.2-24B | Closed book | 60.83% |
+| gpt-oss-120B | Closed book | 62.92% |
+| Qwen3.6-35B | Closed book | 64.58% |
+
+
+### KCP · 2 hops
+
+[Source](https://github.com/schwallergroup/KCP/blob/bc43f38a06f33473623b66c1fa11862b21e0b14a/results/accuracy.csv) · Author accuracy.csv · common/all. Strict means from the pinned author CSV, common/all. The three access settings rank independently, with different tool budgets; separate frontier-model results are not pooled. The 200 acid–base instances use four presentations of 50 directed pairs.
+
+| Configuration | Cohort | Strict accuracy (%) |
+| --- | --- | --- |
+| Apertus-v1.5-70B | Graph cartridge | 40.00% |
+| DeepSeek-V4-Flash | Graph cartridge | 99.58% |
+| GLM-5.2 | Graph cartridge | 94.58% |
+| Mistral-Small-3.2-24B | Graph cartridge | 65.83% |
+| gpt-oss-120B | Graph cartridge | 90.00% |
+| Qwen3.6-35B | Graph cartridge | 91.25% |
+| Apertus-v1.5-70B | BM25 retrieval | 64.17% |
+| DeepSeek-V4-Flash | BM25 retrieval | 66.67% |
+| GLM-5.2 | BM25 retrieval | 59.17% |
+| Mistral-Small-3.2-24B | BM25 retrieval | 48.33% |
+| gpt-oss-120B | BM25 retrieval | 59.17% |
+| Qwen3.6-35B | BM25 retrieval | 65.42% |
+| Apertus-v1.5-70B | Closed book | 31.67% |
+| DeepSeek-V4-Flash | Closed book | 65.83% |
+| GLM-5.2 | Closed book | 70.00% |
+| Mistral-Small-3.2-24B | Closed book | 50.00% |
+| gpt-oss-120B | Closed book | 72.50% |
+| Qwen3.6-35B | Closed book | 74.17% |
+
+
+### KCP · 3 hops
+
+[Source](https://github.com/schwallergroup/KCP/blob/bc43f38a06f33473623b66c1fa11862b21e0b14a/results/accuracy.csv) · Author accuracy.csv · common/all. Strict means from the pinned author CSV, common/all. The three access settings rank independently, with different tool budgets; separate frontier-model results are not pooled. The 200 acid–base instances use four presentations of 50 directed pairs.
+
+| Configuration | Cohort | Strict accuracy (%) |
+| --- | --- | --- |
+| Apertus-v1.5-70B | Graph cartridge | 27.50% |
+| DeepSeek-V4-Flash | Graph cartridge | 99.58% |
+| GLM-5.2 | Graph cartridge | 100.00% |
+| Mistral-Small-3.2-24B | Graph cartridge | 72.92% |
+| gpt-oss-120B | Graph cartridge | 76.25% |
+| Qwen3.6-35B | Graph cartridge | 86.25% |
+| Apertus-v1.5-70B | BM25 retrieval | 60.00% |
+| DeepSeek-V4-Flash | BM25 retrieval | 41.25% |
+| GLM-5.2 | BM25 retrieval | 45.83% |
+| Mistral-Small-3.2-24B | BM25 retrieval | 45.00% |
+| gpt-oss-120B | BM25 retrieval | 46.25% |
+| Qwen3.6-35B | BM25 retrieval | 45.83% |
+| Apertus-v1.5-70B | Closed book | 28.75% |
+| DeepSeek-V4-Flash | Closed book | 67.50% |
+| GLM-5.2 | Closed book | 66.67% |
+| Mistral-Small-3.2-24B | Closed book | 56.67% |
+| gpt-oss-120B | Closed book | 47.50% |
+| Qwen3.6-35B | Closed book | 55.83% |
+
+
+### StormDesk · Track error
+
+[Source](https://arxiv.org/abs/2612.07644v1) · arXiv v1 Table 2. Lower error is better; horizons are not averaged. Static, supervised, unbounded and track-only references are separate. Unreported intensity scores are not zero. Not an operational forecast.
+
+| Configuration | Cohort | 24 h (km) | 48 h (km) | 72 h (km) |
+| --- | --- | --- | --- | --- |
+| Hybrid prior | Static references | 70.0 | 124.1 | 213.7 |
+| Convex, global | Static references | 69.5 | 123.5 | 209.1 |
+| Convex, basin × lead | Static references | 65.9 | 117.0 | 197.5 |
+| Gate + stack | Supervised references | 65.5 | 117.6 | 179.5 |
+| Gate factors in office assembly | Supervised references | 65.4 | 117.2 | 181.1 |
+| AIWP post-processor | Supervised references | 70.0 | 124.1 | 213.7 |
+| Gate + stack · unbounded | Unbounded reference | 64.4 | 116.0 | 175.7 |
+| StormDesk 14B | Zero-shot LLM policies | 71.5 | 127.4 | 209.7 |
+| StormDesk 14B · 4-bit AWQ | Zero-shot LLM policies | 71.3 | 128.9 | 215.7 |
+| StormDesk 72B · 4-bit AWQ | Zero-shot LLM policies | 73.6 | 130.8 | 215.1 |
+| StormDesk 72B | Zero-shot LLM policies | 73.5 | 130.1 | 216.1 |
+| StormDesk gpt-oss-120b | Zero-shot LLM policies | 85.0 | 150.8 | 243.7 |
+| Single agent, self-refine | Zero-shot LLM policies | 71.3 | 126.3 | 212.5 |
+| Office + gate advice | Zero-shot LLM policies | 68.9 | 123.0 | 204.1 |
+| Office + explicit features | Zero-shot LLM policies | 85.1 | 149.1 | 232.5 |
+| Office + worked examples | Zero-shot LLM policies | 103.1 | 198.9 | 282.5 |
+| Zero-shot 14B | Track-only · separate training setups | 70.1 | 126.2 | 208.2 |
+| LoRA-tuned 14B | Track-only · separate training setups | 65.3 | 115.9 | 180.6 |
+
+
+### StormDesk · Intensity MAE
+
+[Source](https://arxiv.org/abs/2612.07644v1) · arXiv v1 Table 2. Lower error is better; horizons are not averaged. Static, supervised, unbounded and track-only references are separate. Unreported intensity scores are not zero. Not an operational forecast.
+
+| Configuration | Cohort | 24 h (kt) | 48 h (kt) | 72 h (kt) |
+| --- | --- | --- | --- | --- |
+| Hybrid prior | Static references | 12.0 | 16.4 | 17.9 |
+| Gate + stack | Supervised references | 11.2 | 15.6 | 17.8 |
+| AIWP post-processor | Supervised references | 10.5 | 13.6 | 14.8 |
+| Gate + stack · unbounded | Unbounded reference | 10.9 | 15.2 | 17.1 |
+| StormDesk 14B | Zero-shot LLM policies | 12.5 | 16.8 | 18.5 |
+| StormDesk 14B · 4-bit AWQ | Zero-shot LLM policies | 12.3 | 16.9 | 18.1 |
+| StormDesk 72B · 4-bit AWQ | Zero-shot LLM policies | 12.8 | 16.4 | 17.5 |
+| StormDesk 72B | Zero-shot LLM policies | 12.6 | 16.9 | 17.6 |
+| StormDesk gpt-oss-120b | Zero-shot LLM policies | 12.3 | 16.4 | 18.0 |
+| Single agent, self-refine | Zero-shot LLM policies | 11.8 | 16.5 | 18.0 |
+| Office + gate advice | Zero-shot LLM policies | 12.3 | 16.7 | 18.4 |
+| Office + explicit features | Zero-shot LLM policies | 12.4 | 16.7 | 18.4 |
+| Office + worked examples | Zero-shot LLM policies | 12.7 | 16.7 | 18.9 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
