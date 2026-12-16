@@ -31,6 +31,7 @@ const zh = {
   scienceqa:['根据题干、图像及背景材料回答多选科学题。','约 2.1 万题；包括只含文本和含图像的题。本页采用原论文的成绩快照。','作者项目页与数据卡的许可标注冲突，不能把数据卡作为商用授权。'],
 };
 const zhOther = {
+  eartharena:["评估智能体完成依赖中间产物的地球观测科研流程。","36 个案例 · 129 项关联任务 · 18 个模型–框架组合"],
   "dogmabench":["评估智能体能不能端到端完成跨 DNA、RNA、蛋白质和跨模态复合物的生物分子科研任务。", "v0.1.0 · 46 项任务 · 15 个模型–框架配置"],
   "pfe":["评估智能体能否只靠视觉交互完成交互式本科物理实验。", "110 项实验 · 5 个学科 · 9 个模型–框架组合"],
   "matquant":["评估模型从材料科学论文图表中定量读数的能力。", "800 组图表–问题 · 383 篇论文 · 26 个配置"],
@@ -261,6 +262,7 @@ for (const score of scores) {
   const translated = custom || zhOther[score.id];
   if (!translated) throw new Error('Missing Chinese profile: ' + score.id);
   const explicitAccess = {
+    eartharena:["论文与汇总分公开；独立任务包、框架发布和使用许可尚未核实。","The paper and aggregate results are public; a separate task or harness release and its license were not verified."],
     "dogmabench":["作者公开官方榜、Apache-2.0 代码与任务规范；上游科学数据集沿用各自条款。本站只展示汇总成绩，不镜像任务包、解答或轨迹。", "The official leaderboard and Apache-2.0 code and task specifications are public; upstream scientific datasets keep their own terms. Aggregates only; no task bundles, solutions or trajectories are mirrored."],
     "pfe":["作者仓库代码为 Apache-2.0；数据集素材的单独条款未核实。本站只展示论文汇总。", "The author’s code is Apache-2.0; separate dataset asset terms were not verified. Paper aggregates only."],
     "matquant":["尚未核实到独立公开的数据集或代码发布；第三方图表的再分发权利不作假定。", "No independently verified public dataset or code release yet; redistribution rights for third-party figures are not assumed."],

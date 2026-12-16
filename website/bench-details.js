@@ -2299,5 +2299,15 @@ const BENCH_DETAILS = {
       "scope": "Not experimental validation or real-world synthesis. 20 worlds per difficulty (Easy / Medium / Hard), three runs per world–model pair, nine model names with uneven difficulty coverage. Site boards: paper v1 Table 1 Pass@1, Pass@3 and Pass³ per difficulty. Success includes correct infeasibility judgments, so scores are not synthesis rates. GPT-5.5 Hard Pass@1 is left out because Table 1 (53.3%) and Table 2 (30/60) disagree. Unreported difficulty cells stay absent. Full Hard artifacts and the harness reuse license are not verified.",
       "access": "The author repository is public; full Hard artifacts, raw logs and the harness reuse license are not verified. Links to the original release only."
     }
+  },
+  "eartharena": {
+    "focus": "评估智能体完成依赖中间产物的地球观测科研流程。",
+    "scope": "36 个案例 · 129 项关联任务 · 18 个模型–框架组合",
+    "access": "论文与汇总分公开；独立任务包、框架发布和使用许可尚未核实。",
+    "en": {
+      "focus": "Earth observation · long-horizon scientific workflows",
+      "scope": "36 paper-grounded cases containing 129 linked tasks. Table 2 compares 18 model–harness configurations by case-averaged Rubric score (0–100), not task pass rate. Answer and artifact scores are separate. The paper is public; a separate task or harness release and its terms have not been verified.",
+      "access": "The paper and aggregate results are public; a separate task or harness release and its license were not verified."
+    }
   }
 };

@@ -1,6 +1,6 @@
 # AI4S LLM Leaderboard
 
-Snapshot checked **2026-12-14** · [Benchmark index](README.md)
+Snapshot checked **2026-12-16** · [Benchmark index](README.md)
 
 A reader-friendly index of **author-reported results**, not an independent rerun. Scores are ranked **within a benchmark and setting only**. No cross-benchmark composite, estimated scores, or assumption that a missing score is zero. Model version, tools, harness, budget, and repeat policy matter.
 
@@ -221,6 +221,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | CryoAnalysisBench · Atomic model building (Ligo public board) · Ligo 公开 Cryo-EM 榜 · 原子模型构建 15 个任务 · 8 个模型 · 配套公开榜，非论文 100 个任务成绩 | GPT 6.2 Astra (Codex) · effort max, **0.770** | 平均 reward (/ 1) |
 | AutoScientistBench · 作者榜快照 2026-12-07 · 104 项论文任务 · 17 个模型–框架配置 | GPT-6 Astra · Codex · xhigh, **49.9%** | 提升分 (%) |
 | SeeChem · 论文 v1 表 2 · 5,421 题 · 13 个 VLM · 整套严格准确率 | GPT-5.5, **38.59%** | 总体严格准确率 (%) |
+| EarthArena · 36 cases · 18 model–harness configurations | GPT-6-Luna · DeepSeek harness, **43.92** | Case-averaged Rubric / 100 |
 | DogmaBench · v0.1.0 · 46 项任务 · 15 个模型–框架配置 | GPT-6.2 Astra · Codex · max, **67.39%** (31/46) | Pass@1 (%) |
 | Physics First Exam (PFE) · 论文 v1 表 2 · 110 项实验 · 9 个模型–框架组合 | GPT-6-Astra · Codex, **50.0%** | 总体通过率 (%) |
 | MatQuant · 论文 v1 表 4 · 800 组图表–问题 · 一次性作答 / 智能体 / Plan–Measure–Verify 分组 | 一次性作答 GPT-6.1 Terra, **94.12%**；Plan–Measure–Verify MatQuant (GPT-6.1 Terra), **97.62%** | 成功率 @τ (%) |
@@ -5826,3 +5827,28 @@ Each table below is copied from the official paper table, leaderboard or page li
 ## Inclusion notes
 
 - **AnewDesignBench:** ranked above using the scores Anew Labs reports for its own [50-task private evaluation](https://anewbt.com/blog/anewdesignbench/). They are author-run results on a private set: not results on the gated 10-task public example release, and not rerun by this project.
+
+### EarthArena
+
+[Paper v1 · Table 2](https://arxiv.org/html/2612.22462v1#S4.SS2) · 36 cases, 129 linked tasks. Rubric is averaged equally across cases on a 0–100 scale, not a pass percentage. EarthArena-Lite is excluded.
+
+| Rank | Model · harness | Rubric / 100 | Answer / 100 | Artifact / 100 |
+| ---: | :--- | ---: | ---: | ---: |
+| 1 | GPT-6-Luna · DeepSeek harness | 43.92 | 47.92 | 31.68 |
+| 2 | DeepSeek-V4-Pro · Codex harness | 40.55 | 42.98 | 31.92 |
+| 3 | DeepSeek-V4-Pro · DeepSeek harness | 39.61 | 41.26 | 31.52 |
+| 4 | DeepSeek-V4.1-Flash · DeepSeek harness | 39.26 | 42.09 | 32.84 |
+| 5 | DeepSeek-V4.1-Flash · Claude Code harness | 34.51 | 37.32 | 24.90 |
+| 6 | DeepSeek-V4-Pro · Claude Code harness | 34.44 | 34.55 | 26.86 |
+| 7 | GPT-6-Luna · Codex harness | 32.16 | 35.58 | 25.56 |
+| 8 | DeepSeek-V4.1-Flash · Codex harness | 30.21 | 30.29 | 25.66 |
+| 9 | GLM-5.3-Flash · Codex harness | 25.48 | 25.55 | 23.02 |
+| 10 | GLM-5.3-Flash · DeepSeek harness | 18.94 | 20.18 | 17.36 |
+| 11 | GLM-5.3-Flash · Claude Code harness | 15.35 | 15.37 | 13.25 |
+| 12 | GPT-6-Luna · Claude Code harness | 15.13 | 14.66 | 15.52 |
+| 13 | Qwen3.6-35B-A3B · DeepSeek harness | 15.01 | 13.80 | 13.41 |
+| 14 | Qwen3.8-27B · DeepSeek harness | 13.01 | 11.38 | 11.33 |
+| 15 | Qwen3.8-27B · Codex harness | 12.49 | 12.00 | 9.89 |
+| 16 | Qwen3.8-27B · Claude Code harness | 10.89 | 11.00 | 6.48 |
+| 17 | Qwen3.6-35B-A3B · Claude Code harness | 10.14 | 9.84 | 7.11 |
+| 18 | Qwen3.6-35B-A3B · Codex harness | 9.58 | 9.41 | 9.85 |

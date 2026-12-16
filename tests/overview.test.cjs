@@ -452,8 +452,8 @@ test('jump to results keeps a shareable benchmark fragment including on default 
   const home=page('');
   home.el('jump-results').on.click({preventDefault(){}});
   assert.equal(home.hash(),'#rxn');
-  assert.equal(home.el('hero-catalogue-count').textContent,'211');
-  assert.match(home.el('hero-score-count').textContent,/230/);
+  assert.equal(home.el('hero-catalogue-count').textContent,'212');
+  assert.match(home.el('hero-score-count').textContent,/231/);
 });
 
 
@@ -795,8 +795,8 @@ test('SeeChem ranks whole-suite strict accuracy over 5,421 items for 13 configur
 });
 
 test('December intake adds seven searchable entries with independent score views',()=>{
-  assert.equal(scores.length,230);
-  assert.equal(new Set(scores.map(b=>b.id)).size,230);
+  assert.equal(scores.length,231);
+  assert.equal(new Set(scores.map(b=>b.id)).size,231);
   for(const [suite,ids] of Object.entries({
     matscout:['matscoutextraction','matscoutretrieval'],
     kcp:['kcpacid','kcp1hop','kcp2hop','kcp3hop'],
@@ -869,5 +869,21 @@ test('December 15 intake adds issues #33-#37 with separate metrics and settings'
   assert.ok(!scores.some(b=>/orlova|yield/i.test(b.id)),'#37 stays index-only');
   for(const id of ['dogmabench','pfe','matquant','chemverseasy','chemversemedium','chemversehard']){
     for(const lang of ['','?lang=en']) assert.ok(page('#'+id,lang).el('note').textContent.length>20,id+lang);
+  }
+});
+
+test('EarthArena preserves eighteen model–harness results and uses case-averaged Rubric',()=>{
+  const board=scores.find(b=>b.id==='eartharena');
+  assert.equal(board.rows.length,18);
+  assert.equal(new Set(board.rows.map(r=>r[0])).size,18);
+  assert.deepEqual(Array.from(board.rows[0][1]),[43.92,47.92,31.68]);
+  assert.deepEqual(Array.from(board.units),['/ 100','/ 100','/ 100']);
+  assert.equal(board.metric,0);
+  for(const lang of ['', '?lang=en']) {
+    const {el}=page('#eartharena',lang);
+    assert.equal(el('track-title').textContent,'EarthArena');
+    assert.match(el('bench-metric').textContent,/Rubric/);
+    assert.match(el('note').textContent,lang ? /not task pass rate/ : /不是任务通过率/);
+    assert.match(flat(el('rows').children[0]),/GPT-6-Luna.*DeepSeek harness.*43\.92/);
   }
 });
