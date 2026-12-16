@@ -17,6 +17,13 @@ const SUBJECTS = {
   safety:['安全与风险评估','Safety & risk evaluation'],
 };
 const SUBJECT_TAGS = {
+  eartharena:"earth",
+  dogmabench:"biology",
+  pfe:"physics",
+  matquant:"materials",
+  chemverseasy:"chemistry",
+  chemversemedium:"chemistry",
+  chemversehard:"chemistry",
   opticslab:"physics engineering",
   matscoutextraction:"materials",
   matscoutretrieval:"materials",

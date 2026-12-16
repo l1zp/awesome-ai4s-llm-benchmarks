@@ -2239,5 +2239,75 @@ const BENCH_DETAILS = {
       "scope": "1,433 frozen forecast cycles across 180 cyclones. Table 2 uses matched lead-specific subsets. Code and data terms not verified.",
       "access": "Public paper and author project; code and underlying-data terms were not verified."
     }
+  },
+  "dogmabench": {
+    "focus": "评估智能体能不能端到端完成跨 DNA、RNA、蛋白质和跨模态复合物的生物分子科研任务。",
+    "scope": "v0.1.0 · 46 项任务 · 15 个模型–框架配置",
+    "access": "作者公开官方榜、Apache-2.0 代码与任务规范；上游科学数据集沿用各自条款。本站只展示汇总成绩，不镜像任务包、解答或轨迹。",
+    "en": {
+      "focus": "Biology · biomolecular research agents across the central dogma (SeekBio)",
+      "scope": "Release v0.1.0 has 46 execution-grounded tasks: DNA 10, RNA 11, protein 12, cross-modal 13, packaged in the Harbor / Terminal-Bench-Science container format. Each task is checked by an offline verifier for scientific accuracy and standalone reproducibility. Site board: 15 model–harness configurations from the official leaderboard data (updated 2026-12-13), ranked by aggregate Pass@1 (tasks passed / 46); Scientific Completion is shown separately and not averaged in. GPT-6.2 Astra + Codex (max) leads with 31/46 (67.39%). The authors' context-window ablations are not on the main board. Code and task specifications are Apache-2.0; upstream scientific datasets keep their own terms. Only aggregate results are indexed.",
+      "access": "The official leaderboard and Apache-2.0 code and task specifications are public; upstream scientific datasets keep their own terms. Aggregates only; no task bundles, solutions or trajectories are mirrored."
+    }
+  },
+  "pfe": {
+    "focus": "评估智能体能否只靠视觉交互完成交互式本科物理实验。",
+    "scope": "110 项实验 · 5 个学科 · 9 个模型–框架组合",
+    "access": "作者仓库代码为 Apache-2.0；数据集素材的单独条款未核实。本站只展示论文汇总。",
+    "en": {
+      "focus": "Physics · interactive, visual-only agents completing undergraduate physics experiments",
+      "scope": "110 experiments in five disciplines: mechanics 28, optics 26, electromagnetism 26, thermodynamics 15, modern physics 15. Site board: paper v1 Table 2 binary pass rate for nine model–harness pairs, overall and per discipline. GPT-6 Astra + Codex leads at 50.0%. Completion is binary; partial or sub-goal credit is not mixed in. Code is Apache-2.0; separate dataset asset terms not verified.",
+      "access": "The author’s code is Apache-2.0; separate dataset asset terms were not verified. Paper aggregates only."
+    }
+  },
+  "matquant": {
+    "focus": "评估模型从材料科学论文图表中定量读数的能力。",
+    "scope": "800 组图表–问题 · 383 篇论文 · 26 个配置",
+    "access": "尚未核实到独立公开的数据集或代码发布；第三方图表的再分发权利不作假定。",
+    "en": {
+      "focus": "Materials science · quantitative reading of figures from materials papers",
+      "scope": "800 figure–question pairs from 383 materials-science papers, with source-grounded answers and a question-specific numerical tolerance τ. Site board: paper v1 Table 4, success at τ, τ/4 and τ/10 plus relative-error statistics, with one-shot VLMs, coding/VLM agents and the authors' Plan–Measure–Verify harness ranked as separate groups. No independently verified public dataset or code release yet; third-party figure rights not assumed.",
+      "access": "No independently verified public dataset or code release yet; redistribution rights for third-party figures are not assumed."
+    }
+  },
+  "chemverseasy": {
+    "focus": "评估智能体在虚构化学世界里通过实验交互完成发现任务。",
+    "scope": "Easy · 20 个世界 × 3 次 · 8 个模型",
+    "access": "作者仓库公开；完整 Hard 产物、原始运行日志和框架复用许可见证不足，链接原发布，不镜像。",
+    "en": {
+      "focus": "Chemistry · scientific agents discovering synthesis in simulated, invented chemistry worlds",
+      "scope": "Not experimental validation or real-world synthesis. 20 worlds per difficulty (Easy / Medium / Hard), three runs per world–model pair, nine model names with uneven difficulty coverage. Site boards: paper v1 Table 1 Pass@1, Pass@3 and Pass³ per difficulty. Success includes correct infeasibility judgments, so scores are not synthesis rates. GPT-5.5 Hard Pass@1 is left out because Table 1 (53.3%) and Table 2 (30/60) disagree. Unreported difficulty cells stay absent. Full Hard artifacts and the harness reuse license are not verified.",
+      "access": "The author repository is public; full Hard artifacts, raw logs and the harness reuse license are not verified. Links to the original release only."
+    }
+  },
+  "chemversemedium": {
+    "focus": "评估智能体在虚构化学世界里通过实验交互完成发现任务。",
+    "scope": "Medium · 20 个世界 × 3 次 · 8 个模型",
+    "access": "作者仓库公开；完整 Hard 产物、原始运行日志和框架复用许可见证不足，链接原发布，不镜像。",
+    "en": {
+      "focus": "Chemistry · scientific agents discovering synthesis in simulated, invented chemistry worlds",
+      "scope": "Not experimental validation or real-world synthesis. 20 worlds per difficulty (Easy / Medium / Hard), three runs per world–model pair, nine model names with uneven difficulty coverage. Site boards: paper v1 Table 1 Pass@1, Pass@3 and Pass³ per difficulty. Success includes correct infeasibility judgments, so scores are not synthesis rates. GPT-5.5 Hard Pass@1 is left out because Table 1 (53.3%) and Table 2 (30/60) disagree. Unreported difficulty cells stay absent. Full Hard artifacts and the harness reuse license are not verified.",
+      "access": "The author repository is public; full Hard artifacts, raw logs and the harness reuse license are not verified. Links to the original release only."
+    }
+  },
+  "chemversehard": {
+    "focus": "评估智能体在虚构化学世界里通过实验交互完成发现任务。",
+    "scope": "Hard · 20 个世界 × 3 次 · 4 个模型",
+    "access": "作者仓库公开；完整 Hard 产物、原始运行日志和框架复用许可见证不足，链接原发布，不镜像。",
+    "en": {
+      "focus": "Chemistry · scientific agents discovering synthesis in simulated, invented chemistry worlds",
+      "scope": "Not experimental validation or real-world synthesis. 20 worlds per difficulty (Easy / Medium / Hard), three runs per world–model pair, nine model names with uneven difficulty coverage. Site boards: paper v1 Table 1 Pass@1, Pass@3 and Pass³ per difficulty. Success includes correct infeasibility judgments, so scores are not synthesis rates. GPT-5.5 Hard Pass@1 is left out because Table 1 (53.3%) and Table 2 (30/60) disagree. Unreported difficulty cells stay absent. Full Hard artifacts and the harness reuse license are not verified.",
+      "access": "The author repository is public; full Hard artifacts, raw logs and the harness reuse license are not verified. Links to the original release only."
+    }
+  },
+  "eartharena": {
+    "focus": "评估智能体完成依赖中间产物的地球观测科研流程。",
+    "scope": "36 个案例 · 129 项关联任务 · 18 个模型–框架组合",
+    "access": "论文与汇总分公开；独立任务包、框架发布和使用许可尚未核实。",
+    "en": {
+      "focus": "Earth observation · long-horizon scientific workflows",
+      "scope": "36 paper-grounded cases containing 129 linked tasks. Table 2 compares 18 model–harness configurations by case-averaged Rubric score (0–100), not task pass rate. Answer and artifact scores are separate. The paper is public; a separate task or harness release and its terms have not been verified.",
+      "access": "The paper and aggregate results are public; a separate task or harness release and its license were not verified."
+    }
   }
 };

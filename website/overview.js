@@ -37,6 +37,7 @@ function modelProvider(label) {
 // Use source-specific identities for shorthand. Never infer the developer
 // from the harness or replace the display label with a canonical model name.
 const SOURCE_MODEL_IDENTITIES = {
+  matquant: {"Claude Code (Opus-5.5 xhigh)":"Claude Opus 5.5","MatQuant (Haiku 5.5)":"Claude Haiku 5.5","MatQuant (Sonnet 5.5)":"Claude Sonnet 5.5"},
   opticslab: {"Hy4-Flash":"Hunyuan-4-Flash"},
   stormdesktrack: {"StormDesk 14B":"Qwen2.5-14B-Instruct","StormDesk 14B · 4-bit AWQ":"Qwen2.5-14B-Instruct","StormDesk 72B":"Qwen2.5-72B-Instruct","StormDesk 72B · 4-bit AWQ":"Qwen2.5-72B-Instruct"},
   stormdeskintensity: {"StormDesk 14B":"Qwen2.5-14B-Instruct","StormDesk 14B · 4-bit AWQ":"Qwen2.5-14B-Instruct","StormDesk 72B":"Qwen2.5-72B-Instruct","StormDesk 72B · 4-bit AWQ":"Qwen2.5-72B-Instruct"},

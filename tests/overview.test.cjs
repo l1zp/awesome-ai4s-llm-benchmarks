@@ -238,14 +238,14 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
   // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
   // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8). Issues #7–#9 add four boards (RSI4S-Bench, Science60, HyBioBench ×2; none has Anthropic rows in this view), so 69 were hidden; STEMBench120 is now populated, leaving 68 hidden before AutoScientistBench and CryoAnalysisBench.
-  assert.equal(header.length,11);
+  assert.equal(header.length,12);
   assert.ok(header.includes('cryoanalysisbench'));
   assert.ok(header.includes('ai4scibench'));
   assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
   assert.ok(header.includes('tbscience')&&header.includes('biophysbridge'));
   assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(header.includes('stem')&&!header.includes('frontier'));
-  assert.equal(el('ov-body').children.length,20);
+  assert.equal(el('ov-body').children.length,21);
   assert.match(el('ov-count').textContent,/隐藏 69/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
@@ -452,8 +452,8 @@ test('jump to results keeps a shareable benchmark fragment including on default 
   const home=page('');
   home.el('jump-results').on.click({preventDefault(){}});
   assert.equal(home.hash(),'#rxn');
-  assert.equal(home.el('hero-catalogue-count').textContent,'207');
-  assert.match(home.el('hero-score-count').textContent,/224/);
+  assert.equal(home.el('hero-catalogue-count').textContent,'212');
+  assert.match(home.el('hero-score-count').textContent,/231/);
 });
 
 
@@ -795,8 +795,8 @@ test('SeeChem ranks whole-suite strict accuracy over 5,421 items for 13 configur
 });
 
 test('December intake adds seven searchable entries with independent score views',()=>{
-  assert.equal(scores.length,224);
-  assert.equal(new Set(scores.map(b=>b.id)).size,224);
+  assert.equal(scores.length,231);
+  assert.equal(new Set(scores.map(b=>b.id)).size,231);
   for(const [suite,ids] of Object.entries({
     matscout:['matscoutextraction','matscoutretrieval'],
     kcp:['kcpacid','kcp1hop','kcp2hop','kcp3hop'],
@@ -843,4 +843,47 @@ test('MatScout, KCP and StormDesk keep unlike evaluation settings separate',()=>
   const {el}=page('#stormdeskintensity','?lang=en');
   assert.match(flat(el('rows').children[1]),/Single agent, self-refine.*11\.8/);
   assert.doesNotMatch(flat(el('rows')),/LoRA-tuned/);
+});
+
+test('December 15 intake adds issues #33-#37 with separate metrics and settings',()=>{
+  const get=id=>scores.find(b=>b.id===id);
+  const dogma=get('dogmabench');
+  assert.equal(dogma.rows.length,15);
+  assert.deepEqual(JSON.parse(JSON.stringify(dogma.rows[0].slice(0,2))),['GPT-6.2 Astra · Codex · max',[67.39,31,85.81,80,72.73,75,46.15]]);
+  assert.equal(dogma.metric,0,'ranked by Pass@1, not Scientific Completion');
+  assert.ok(!dogma.rows.some(r=>/128K|256K|500K|1M/.test(r[0])),'context ablations stay off the main board');
+  const pfe=get('pfe');
+  assert.equal(pfe.rows.length,9);
+  assert.equal(pfe.rows[0][1][0],50);
+  assert.ok(pfe.rows.some(r=>r[1].includes(0)),'genuine zeros kept');
+  const mq=get('matquant');
+  assert.equal(mq.rows.length,26);
+  assert.deepEqual(Array.from(mq.groups.map(g=>g.key)),['oneshot','mqagent','pmv']);
+  assert.ok(mq.rows.filter(r=>r[4]==='pmv').every(r=>/^MatQuant/.test(r[0])));
+  const easy=get('chemverseasy'),medium=get('chemversemedium'),hard=get('chemversehard');
+  assert.equal(easy.rows.length,8);assert.equal(medium.rows.length,8);assert.equal(hard.rows.length,4);
+  assert.ok(![...easy.rows,...medium.rows].some(r=>r[0]==='Claude 5 Opus'));
+  assert.deepEqual(Array.from(hard.metrics),['Pass@3','Pass³'],'unresolved GPT-5.5 Hard Pass@1 is not imported');
+  assert.deepEqual(Array.from(hard.rows.find(r=>r[0]==='GPT-5.5')[1]),[90,20]);
+  assert.ok(medium.rows.some(r=>r[0]==='DeepSeek V4 Pro'&&r[1].every(v=>v===0)),'measured zeros kept');
+  assert.ok(!scores.some(b=>/orlova|yield/i.test(b.id)),'#37 stays index-only');
+  for(const id of ['dogmabench','pfe','matquant','chemverseasy','chemversemedium','chemversehard']){
+    for(const lang of ['','?lang=en']) assert.ok(page('#'+id,lang).el('note').textContent.length>20,id+lang);
+  }
+});
+
+test('EarthArena preserves eighteen model–harness results and uses case-averaged Rubric',()=>{
+  const board=scores.find(b=>b.id==='eartharena');
+  assert.equal(board.rows.length,18);
+  assert.equal(new Set(board.rows.map(r=>r[0])).size,18);
+  assert.deepEqual(Array.from(board.rows[0][1]),[43.92,47.92,31.68]);
+  assert.deepEqual(Array.from(board.units),['/ 100','/ 100','/ 100']);
+  assert.equal(board.metric,0);
+  for(const lang of ['', '?lang=en']) {
+    const {el}=page('#eartharena',lang);
+    assert.equal(el('track-title').textContent,'EarthArena');
+    assert.match(el('bench-metric').textContent,/Rubric/);
+    assert.match(el('note').textContent,lang ? /not task pass rate/ : /不是任务通过率/);
+    assert.match(flat(el('rows').children[0]),/GPT-6-Luna.*DeepSeek harness.*43\.92/);
+  }
 });

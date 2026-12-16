@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const source = p => fs.readFileSync(path.join(root,p),'utf8');
 const scores = JSON.parse(source('website/data.js').trim().replace(/^const SCORES\s*=\s*/, '').replace(/;$/, ''));
-const aliases = {matscoutextraction:"MatScout",matscoutretrieval:"MatScout",kcpacid:"KCP",kcp1hop:"KCP",kcp2hop:"KCP",kcp3hop:"KCP",stormdesktrack:"StormDesk",stormdeskintensity:"StormDesk",cryoanalysisbenchspa:'CryoAnalysisBench',cryoanalysisbenchmodel:'CryoAnalysisBench',"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
+const aliases = {chemverseasy:"ChemVerse",chemversemedium:"ChemVerse",chemversehard:"ChemVerse",matscoutextraction:"MatScout",matscoutretrieval:"MatScout",kcpacid:"KCP",kcp1hop:"KCP",kcp2hop:"KCP",kcp3hop:"KCP",stormdesktrack:"StormDesk",stormdeskintensity:"StormDesk",cryoanalysisbenchspa:'CryoAnalysisBench',cryoanalysisbenchmodel:'CryoAnalysisBench',"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
 const catalogue = new Map(source('README.md').split(/\r?\n/).flatMap(line => {
   const m = /^\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/.exec(line);
   if (!m) return [];
@@ -31,6 +31,13 @@ const zh = {
   scienceqa:['根据题干、图像及背景材料回答多选科学题。','约 2.1 万题；包括只含文本和含图像的题。本页采用原论文的成绩快照。','作者项目页与数据卡的许可标注冲突，不能把数据卡作为商用授权。'],
 };
 const zhOther = {
+  eartharena:["评估智能体完成依赖中间产物的地球观测科研流程。","36 个案例 · 129 项关联任务 · 18 个模型–框架组合"],
+  "dogmabench":["评估智能体能不能端到端完成跨 DNA、RNA、蛋白质和跨模态复合物的生物分子科研任务。", "v0.1.0 · 46 项任务 · 15 个模型–框架配置"],
+  "pfe":["评估智能体能否只靠视觉交互完成交互式本科物理实验。", "110 项实验 · 5 个学科 · 9 个模型–框架组合"],
+  "matquant":["评估模型从材料科学论文图表中定量读数的能力。", "800 组图表–问题 · 383 篇论文 · 26 个配置"],
+  "chemverseasy":["评估智能体在虚构化学世界里通过实验交互完成发现任务。", "Easy · 20 个世界 × 3 次 · 8 个模型"],
+  "chemversemedium":["评估智能体在虚构化学世界里通过实验交互完成发现任务。", "Medium · 20 个世界 × 3 次 · 8 个模型"],
+  "chemversehard":["评估智能体在虚构化学世界里通过实验交互完成发现任务。", "Hard · 20 个世界 × 3 次 · 4 个模型"],
   opticslab:["评估智能体完成模拟实验并提交满足校准要求的定量报告。","200 项 · 160 难 / 40 易 · 18 个模型"],
   matscoutextraction:["从文献证据抽取结构化材料属性。","最多 22 种材料 · 14 个属性"],
   matscoutretrieval:["比较同一组候选文档上的检索排名。","12 个查询 · 120 个带判断的候选文档"],
@@ -255,6 +262,13 @@ for (const score of scores) {
   const translated = custom || zhOther[score.id];
   if (!translated) throw new Error('Missing Chinese profile: ' + score.id);
   const explicitAccess = {
+    eartharena:["论文与汇总分公开；独立任务包、框架发布和使用许可尚未核实。","The paper and aggregate results are public; a separate task or harness release and its license were not verified."],
+    "dogmabench":["作者公开官方榜、Apache-2.0 代码与任务规范；上游科学数据集沿用各自条款。本站只展示汇总成绩，不镜像任务包、解答或轨迹。", "The official leaderboard and Apache-2.0 code and task specifications are public; upstream scientific datasets keep their own terms. Aggregates only; no task bundles, solutions or trajectories are mirrored."],
+    "pfe":["作者仓库代码为 Apache-2.0；数据集素材的单独条款未核实。本站只展示论文汇总。", "The author’s code is Apache-2.0; separate dataset asset terms were not verified. Paper aggregates only."],
+    "matquant":["尚未核实到独立公开的数据集或代码发布；第三方图表的再分发权利不作假定。", "No independently verified public dataset or code release yet; redistribution rights for third-party figures are not assumed."],
+    "chemverseasy":["作者仓库公开；完整 Hard 产物、原始运行日志和框架复用许可见证不足，链接原发布，不镜像。", "The author repository is public; full Hard artifacts, raw logs and the harness reuse license are not verified. Links to the original release only."],
+    "chemversemedium":["作者仓库公开；完整 Hard 产物、原始运行日志和框架复用许可见证不足，链接原发布，不镜像。", "The author repository is public; full Hard artifacts, raw logs and the harness reuse license are not verified. Links to the original release only."],
+    "chemversehard":["作者仓库公开；完整 Hard 产物、原始运行日志和框架复用许可见证不足，链接原发布，不镜像。", "The author repository is public; full Hard artifacts, raw logs and the harness reuse license are not verified. Links to the original release only."],
     opticslab:["作者仓库代码为 MIT；独立数据许可未核实。只展示论文汇总。","The author’s code is MIT; separate data terms were not verified. Paper aggregates only."],
     matscoutextraction:["公开论文；任务数据、代码和独立许可未核实。","Public paper; separate tasks, code and license not verified."],
     matscoutretrieval:["公开论文；完整检索样本和独立许可未核实。","Public paper; complete retrieval examples and separate terms not verified."],
