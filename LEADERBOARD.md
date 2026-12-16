@@ -221,6 +221,12 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | CryoAnalysisBench · Atomic model building (Ligo public board) · Ligo 公开 Cryo-EM 榜 · 原子模型构建 15 个任务 · 8 个模型 · 配套公开榜，非论文 100 个任务成绩 | GPT 6.2 Astra (Codex) · effort max, **0.770** | 平均 reward (/ 1) |
 | AutoScientistBench · 作者榜快照 2026-12-07 · 104 项论文任务 · 17 个模型–框架配置 | GPT-6 Astra · Codex · xhigh, **49.9%** | 提升分 (%) |
 | SeeChem · 论文 v1 表 2 · 5,421 题 · 13 个 VLM · 整套严格准确率 | GPT-5.5, **38.59%** | 总体严格准确率 (%) |
+| DogmaBench · v0.1.0 · 46 项任务 · 15 个模型–框架配置 | GPT-6.2 Astra · Codex · max, **67.39%** (31/46) | Pass@1 (%) |
+| Physics First Exam (PFE) · 论文 v1 表 2 · 110 项实验 · 9 个模型–框架组合 | GPT-6-Astra · Codex, **50.0%** | 总体通过率 (%) |
+| MatQuant · 论文 v1 表 4 · 800 组图表–问题 · 一次性作答 / 智能体 / Plan–Measure–Verify 分组 | 一次性作答 GPT-6.1 Terra, **94.12%**；Plan–Measure–Verify MatQuant (GPT-6.1 Terra), **97.62%** | 成功率 @τ (%) |
+| ChemVerse · Easy · 论文 v1 表 1 · 20 个世界 × 3 次 · 8 个模型 | GPT-6 sol, **95.0%** | Pass@1 (%) |
+| ChemVerse · Medium · 论文 v1 表 1 · 20 个世界 × 3 次 · 8 个模型 | GPT-6 sol, **96.7%** | Pass@1 (%) |
+| ChemVerse · Hard · 论文 v1 表 1 · 20 个世界 × 3 次 · 4 个模型 · 按 Pass@3 | GPT-5.5, **90.0%** (18/20) | Pass@3 (%) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -5690,6 +5696,130 @@ Each table below is copied from the official paper table, leaderboard or page li
 | Office + gate advice | Zero-shot LLM policies | 12.3 | 16.7 | 18.4 |
 | Office + explicit features | Zero-shot LLM policies | 12.4 | 16.7 | 18.4 |
 | Office + worked examples | Zero-shot LLM policies | 12.7 | 16.7 | 18.9 |
+
+### DogmaBench
+
+[Source](https://dogmabench.com/) · 官方榜 data.js（updated 2026-12-13） · v0.1.0 · 46 项任务（DNA 10 / RNA 11 / 蛋白质 12 / 跨模态 13）· 15 个模型–框架配置
+
+> 取官方榜 data.js（标注 updated 2026-12-13，version 0.1），Pass@1 与分模态通过数由 46 项逐任务结果汇总，与作者 README 给出的 15.2%–67.4% 区间一致。Pass@1 为通过任务数 ÷ 46；Scientific Completion 为 46 项任务的均值，是单独指标，不并入 Pass@1 也不参与排名。每行是一个模型–框架配置，不是单独模型成绩。主榜 15 个配置；作者另做的上下文窗口消融（DeepSeek V4.1 Flash 与 GPT-6.1 Terra 在 DSH 下 128K/256K/500K/1M）不进主榜。只展示汇总成绩，不镜像任务包、解答或轨迹。
+
+| Rank | Configuration | Pass@1 (%) | 通过任务数 (/ 46) | Scientific Completion (%) | DNA (%) | RNA (%) | 蛋白质 (%) | 跨模态 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | GPT-6.2 Astra · Codex · max | 67.39% (31/46) | 31 | 85.81% | 80.00% (8/10) | 72.73% (8/11) | 75.00% (9/12) | 46.15% (6/13) |
+| 2 | GPT-6 Astra · Codex · max | 63.04% (29/46) | 29 | 89.24% | 60.00% (6/10) | 54.55% (6/11) | 66.67% (8/12) | 69.23% (9/13) |
+| 3 | GPT-6.1 Terra · Codex · max | 56.52% (26/46) | 26 | 88.99% | 60.00% (6/10) | 63.64% (7/11) | 58.33% (7/12) | 46.15% (6/13) |
+| 4 | GPT-6.2 Sol · Codex · max | 54.35% (25/46) | 25 | 85.61% | 60.00% (6/10) | 54.55% (6/11) | 58.33% (7/12) | 46.15% (6/13) |
+| 5 | Gemini 4 Hydrogen · Antigravity · xhigh | 50.00% (23/46) | 23 | 77.11% | 80.00% (8/10) | 36.36% (4/11) | 41.67% (5/12) | 46.15% (6/13) |
+| 6 | GPT-6.1 Sol · Codex · max | 43.48% (20/46) | 20 | 89.23% | 50.00% (5/10) | 45.45% (5/11) | 33.33% (4/12) | 46.15% (6/13) |
+| 6 | Claude Opus 5 · Claude Code · max | 43.48% (20/46) | 20 | 84.44% | 50.00% (5/10) | 45.45% (5/11) | 41.67% (5/12) | 38.46% (5/13) |
+| 6 | Gemini 4 Carbon · Antigravity · high | 43.48% (20/46) | 20 | 70.10% | 70.00% (7/10) | 45.45% (5/11) | 41.67% (5/12) | 23.08% (3/13) |
+| 9 | GPT-5.6 Sol · Codex · max | 41.30% (19/46) | 19 | 81.83% | 50.00% (5/10) | 36.36% (4/11) | 41.67% (5/12) | 38.46% (5/13) |
+| 10 | DeepSeek V4.1 Flash · DSH · max | 28.26% (13/46) | 13 | 72.55% | 40.00% (4/10) | 27.27% (3/11) | 16.67% (2/12) | 30.77% (4/13) |
+| 10 | MiniMax-M4 · Mcode · max | 28.26% (13/46) | 13 | 77.12% | 60.00% (6/10) | 18.18% (2/11) | 16.67% (2/12) | 23.08% (3/13) |
+| 12 | Kimi K3.1 Pro · Kimi Code · max | 23.91% (11/46) | 11 | 71.40% | 40.00% (4/10) | 9.09% (1/11) | 33.33% (4/12) | 15.38% (2/13) |
+| 13 | Qwen4-Max · Qwen Code · max | 21.74% (10/46) | 10 | 75.16% | 20.00% (2/10) | 9.09% (1/11) | 25.00% (3/12) | 30.77% (4/13) |
+| 14 | GPT-5.6 Terra · Codex · max | 17.39% (8/46) | 8 | 74.61% | 30.00% (3/10) | 18.18% (2/11) | 16.67% (2/12) | 7.69% (1/13) |
+| 15 | GLM-5.3 · Zcode · max | 15.22% (7/46) | 7 | 70.20% | 0.00% (0/10) | 27.27% (3/11) | 16.67% (2/12) | 15.38% (2/13) |
+
+### Physics First Exam (PFE)
+
+[Source](https://arxiv.org/html/2612.17605v1) · 论文 v1 · 表 2 · 论文 v1 · 110 项实验 · 5 个学科 · 9 个模型–框架组合
+
+> 取论文 v1 表 2 的通过率（%），主指标为 110 项实验的总体通过率，按学科列出力学 28、光学 26、电磁学 26、热力学 15、现代物理 15 项。通过为二元判定，部分完成或子目标得分不计入。每行是模型–框架组合；同一开源模型在 Codex 与 Claude Code 下分列。推理强度统一为 high，每题只允许一次尝试，工具调用上限 500 次。真实的 0.0 保留为 0。
+
+| Rank | Configuration | 总体通过率 (%) | 力学 (%) | 光学 (%) | 电磁学 (%) | 热力学 (%) | 现代物理 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | GPT-6-Astra · Codex | 50.0% | 39.3% | 65.4% | 46.2% | 40.0% | 60.0% |
+| 2 | Claude-Opus-5.5 · Claude Code | 43.6% | 32.1% | 53.8% | 38.5% | 46.7% | 53.3% |
+| 3 | GPT-6.1-Sol · Codex | 36.4% | 25.0% | 42.3% | 23.1% | 40.0% | 66.7% |
+| 4 | Kimi-K3.1 · Claude Code | 11.8% | 10.7% | 15.4% | 7.7% | 0.0% | 26.7% |
+| 5 | Kimi-K3.1 · Codex | 10.9% | 7.1% | 7.7% | 3.8% | 13.3% | 33.3% |
+| 6 | DeepSeek-V4.1-Flash · Codex | 10.0% | 10.7% | 15.4% | 11.5% | 0.0% | 6.7% |
+| 7 | GLM-5.3-Flash · Codex | 9.1% | 7.1% | 15.4% | 7.7% | 6.7% | 6.7% |
+| 8 | DeepSeek-V4.1-Flash · Claude Code | 8.2% | 10.7% | 11.5% | 7.7% | 0.0% | 6.7% |
+| 8 | GLM-5.3-Flash · Claude Code | 8.2% | 3.6% | 19.2% | 7.7% | 0.0% | 6.7% |
+
+### MatQuant
+
+[Source](https://arxiv.org/html/2612.15768v1) · 论文 v1 · 表 4 · 论文 v1 · 800 组图表–问题（383 篇材料论文）· 26 个配置
+
+> 取论文 v1 表 4。成功率按每题给定的误差容忍度 τ 判定；τ/4 与 τ/10 两列只在 661 道数值答案题上计算。相对误差为绝对值百分比。三组设置分开排名：一次性作答的 VLM（含 CodeV-RL、ReFocus-FT 等已有方法）、编码 / 视觉智能体、作者的 Plan–Measure–Verify 框架（MatQuant）。τ 口径的成功率不与其他基准的准确率混比。
+
+| Rank | Configuration | Setting | 成功率 @τ (%) | 成功率 @τ/4 (%) | 成功率 @τ/10 (%) | 平均相对误差 (%) | P90 相对误差 (%) | P99 相对误差 (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | GPT-6.1 Terra | One-shot VLMs and existing methods | 94.12% | 63.99% | 41.75% | 4.83% | 12.40% | 52.76% |
+| 2 | GPT-6.1 Sol | One-shot VLMs and existing methods | 92.62% | 61.27% | 36.76% | 5.95% | 13.98% | 65.11% |
+| 3 | Gemini 4 Carbon | One-shot VLMs and existing methods | 92.12% | 66.41% | 42.06% | 5.90% | 9.09% | 56.27% |
+| 4 | Claude Opus 5.5 | One-shot VLMs and existing methods | 89.50% | 54.46% | 34.95% | 6.29% | 15.10% | 61.34% |
+| 5 | GPT-6 Luna | One-shot VLMs and existing methods | 84.12% | 45.54% | 29.65% | 11.40% | 25.00% | 114.20% |
+| 6 | Claude Sonnet 5.5 | One-shot VLMs and existing methods | 82.50% | 46.14% | 28.74% | 10.85% | 24.99% | 102.23% |
+| 7 | Claude Haiku 5.5 | One-shot VLMs and existing methods | 79.38% | 44.02% | 27.99% | 11.35% | 26.87% | 122.89% |
+| 8 | Qwen3.8-27B | One-shot VLMs and existing methods | 65.50% | 28.14% | 17.55% | 24.65% | 46.43% | 259.86% |
+| 9 | Gemma-4-12B | One-shot VLMs and existing methods | 64.25% | 28.14% | 16.79% | 25.59% | 55.19% | 342.15% |
+| 10 | Gemma-4-31B | One-shot VLMs and existing methods | 62.75% | 24.51% | 15.43% | 23.51% | 50.10% | 236.21% |
+| 11 | DeepSeek-V4.1-Flash | One-shot VLMs and existing methods | 55.50% | 22.09% | 14.98% | 255.21% | 87.61% | 475.58% |
+| 12 | Qwen3-VL-8B | One-shot VLMs and existing methods | 37.75% | 13.31% | 10.14% | 261.34% | 125.43% | 834.98% |
+| 13 | CodeV-RL | One-shot VLMs and existing methods | 31.12% | 10.29% | 7.72% | 1997.68% | 174.36% | 2376.52% |
+| 14 | ReFocus-FT (Phi-3.5-Vision) | One-shot VLMs and existing methods | 22.50% | 6.05% | 4.69% | 738.70% | 332.58% | 5380.46% |
+| 1 | Visual Sketchpad (GPT-6.1 Terra) | Coding / VLM agents | 97.12% | 74.13% | 49.02% | 3.40% | 7.20% | 46.40% |
+| 2 | Claude Code (Opus-5.5 xhigh) | Coding / VLM agents | 97.00% | 79.12% | 55.98% | 4.38% | 6.37% | 49.49% |
+| 3 | CharTool (GPT-6.1 Terra) | Coding / VLM agents | 94.38% | 74.58% | 49.92% | 3.39% | 6.86% | 52.48% |
+| 4 | Codex (GPT-6.1-Sol xhigh) | Coding / VLM agents | 93.62% | 62.33% | 39.64% | 4.34% | 9.53% | 44.42% |
+| 5 | ReFocus (GPT-6.1 Terra) | Coding / VLM agents | 93.12% | 63.09% | 42.21% | 4.24% | 10.00% | 49.55% |
+| 6 | CharTool (GPT-6 Luna) | Coding / VLM agents | 87.88% | 57.64% | 35.40% | 7.86% | 15.91% | 99.24% |
+| 7 | Visual Sketchpad (GPT-6 Luna) | Coding / VLM agents | 86.00% | 52.04% | 35.55% | 11.01% | 21.34% | 103.59% |
+| 8 | ReFocus (GPT-6 Luna) | Coding / VLM agents | 83.00% | 45.84% | 29.80% | 9.65% | 25.96% | 93.07% |
+| 1 | MatQuant (GPT-6.1 Terra) | MatQuant · Plan–Measure–Verify harness | 97.62% | 79.88% | 57.49% | 2.74% | 5.11% | 39.18% |
+| 2 | MatQuant (GPT-6 Luna) | MatQuant · Plan–Measure–Verify harness | 96.38% | 72.62% | 52.65% | 3.16% | 7.00% | 37.84% |
+| 3 | MatQuant (Sonnet 5.5) | MatQuant · Plan–Measure–Verify harness | 94.75% | 73.83% | 51.29% | 3.03% | 7.39% | 39.00% |
+| 4 | MatQuant (Haiku 5.5) | MatQuant · Plan–Measure–Verify harness | 88.38% | 65.81% | 47.96% | 4.37% | 8.22% | 53.83% |
+
+### ChemVerse · Easy
+
+[Source](https://arxiv.org/html/2612.19752v1#S4) · 论文 v1 · 表 1 · 论文 v1 · Easy · 20 个世界 × 3 次 · 8 个模型
+
+> 取论文 v1 表 1。成功包括在可解世界上被接受的合成，以及在不可解世界上正确判定不可行，因此不是合成成功率。Pass@1 是每个模型–难度格子 60 次运行（20 个世界 × 3 次）的平均成功率；Pass@3 是三次中至少一次成功的世界数 ÷ 20；Pass³ 是三次全部成功的世界数 ÷ 20。难度分开排名，不跨难度平均。 Claude 5 Opus 只评了 Hard，不在本视图。
+
+| Rank | Configuration | Pass@1 (%) | Pass@3 (%) | Pass³ (%) |
+| --- | --- | --- | --- | --- |
+| 1 | GPT-6 sol | 95.0% | 95.0% (19/20) | 95.0% (19/20) |
+| 2 | GPT-5.5 | 70.0% | 95.0% (19/20) | 40.0% (8/20) |
+| 3 | Qwen3.8 Max | 43.3% | 70.0% (14/20) | 20.0% (4/20) |
+| 4 | Claude 4.6 Sonnet | 20.0% | 30.0% (6/20) | 10.0% (2/20) |
+| 4 | DeepSeek V4 Pro | 20.0% | 35.0% (7/20) | 10.0% (2/20) |
+| 6 | GLM-5.2 | 15.0% | 25.0% (5/20) | 10.0% (2/20) |
+| 6 | Doubao Seed 2.0 | 15.0% | 30.0% (6/20) | 5.0% (1/20) |
+| 8 | Qwen3.7 Plus | 6.7% | 10.0% (2/20) | 5.0% (1/20) |
+
+### ChemVerse · Medium
+
+[Source](https://arxiv.org/html/2612.19752v1#S4) · 论文 v1 · 表 1 · 论文 v1 · Medium · 20 个世界 × 3 次 · 8 个模型
+
+> 取论文 v1 表 1。成功包括在可解世界上被接受的合成，以及在不可解世界上正确判定不可行，因此不是合成成功率。Pass@1 是每个模型–难度格子 60 次运行（20 个世界 × 3 次）的平均成功率；Pass@3 是三次中至少一次成功的世界数 ÷ 20；Pass³ 是三次全部成功的世界数 ÷ 20。难度分开排名，不跨难度平均。 Claude 5 Opus 只评了 Hard，不在本视图。真实的 0.0 保留为 0。
+
+| Rank | Configuration | Pass@1 (%) | Pass@3 (%) | Pass³ (%) |
+| --- | --- | --- | --- | --- |
+| 1 | GPT-6 sol | 96.7% | 100.0% (20/20) | 95.0% (19/20) |
+| 2 | GPT-5.5 | 51.7% | 75.0% (15/20) | 20.0% (4/20) |
+| 3 | Qwen3.8 Max | 31.7% | 65.0% (13/20) | 5.0% (1/20) |
+| 4 | Qwen3.7 Plus | 3.3% | 10.0% (2/20) | 0.0% (0/20) |
+| 5 | Claude 4.6 Sonnet | 1.7% | 5.0% (1/20) | 0.0% (0/20) |
+| 5 | GLM-5.2 | 1.7% | 5.0% (1/20) | 0.0% (0/20) |
+| 7 | DeepSeek V4 Pro | 0.0% | 0.0% (0/20) | 0.0% (0/20) |
+| 7 | Doubao Seed 2.0 | 0.0% | 0.0% (0/20) | 0.0% (0/20) |
+
+### ChemVerse · Hard
+
+[Source](https://arxiv.org/html/2612.19752v1#S4) · 论文 v1 · 表 1 · 论文 v1 · Hard · 20 个世界 × 3 次 · 4 个模型
+
+> 取论文 v1 表 1。成功包括在可解世界上被接受的合成，以及在不可解世界上正确判定不可行，因此不是合成成功率。Pass@1 是每个模型–难度格子 60 次运行（20 个世界 × 3 次）的平均成功率；Pass@3 是三次中至少一次成功的世界数 ÷ 20；Pass³ 是三次全部成功的世界数 ÷ 20。难度分开排名，不跨难度平均。 本视图按 Pass@3 排名。GPT-5.5 的 Hard Pass@1 未收录：表 1 写 53.3%（相当于 32/60），而表 2 给出 27 次被接受的合成加 3 次正确的不可行判定，按论文定义是 30/60（50.0%），两处对不上，待作者澄清。Claude 4.6 Sonnet、DeepSeek V4 Pro、GLM-5.2、Doubao Seed 2.0、Qwen3.7 Plus 没有做完整 Hard 评测，属于未报告而不是 0。 其余三个模型的 Hard Pass@1 见表 1：GPT-6 sol 83.3、Qwen3.8 Max 18.3、Claude 5 Opus 8.3。
+
+| Rank | Configuration | Pass@3 (%) | Pass³ (%) |
+| --- | --- | --- | --- |
+| 1 | GPT-5.5 | 90.0% (18/20) | 20.0% (4/20) |
+| 2 | GPT-6 sol | 85.0% (17/20) | 80.0% (16/20) |
+| 3 | Qwen3.8 Max | 45.0% (9/20) | 0.0% (0/20) |
+| 4 | Claude 5 Opus | 20.0% (4/20) | 0.0% (0/20) |
 
 <!-- AUTO-LEADERBOARDS:END -->
 
