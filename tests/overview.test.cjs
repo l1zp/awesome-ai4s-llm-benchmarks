@@ -887,3 +887,47 @@ test('EarthArena preserves eighteen model–harness results and uses case-averag
     assert.match(flat(el('rows').children[0]),/GPT-6-Luna.*DeepSeek harness.*43\.92/);
   }
 });
+
+test('MatQuant marks every metric and defaults each group to best-first after a switch',()=>{
+  const expectedDirections=['descending','descending','descending','ascending','ascending','ascending'];
+  const expectedLeaders=[94.12,66.41,42.06,4.83,9.09,52.76];
+  const board=scores.find(b=>b.id==='matquant');
+  for(const lang of ['','?lang=en']){
+    const {el}=page('#matquant',lang);
+    const heads=()=>el('head').children[0].children.slice(2);
+    const click=i=>heads()[i].children[0].onclick();
+    const first=()=>el('rows').children[1];
+    const toNum=(row,i)=>Number.parseFloat(row.children[i+2].textContent);
+    heads().forEach((h,i)=>{
+      const low=i>=3;
+      const preference=lang?(low?'Lower is better':'Higher is better'):(low?'越小越好':'越大越好');
+      assert.match(flat(h),new RegExp((low?'↑':'↓')+' '+preference));
+      assert.ok(h.children[0].attrs['aria-label'].includes(preference));
+      assert.match(el('metric').children[i].textContent,low?/↑$/:/↓$/);
+    });
+    for(const i of [3,4,5,0,1,2]){
+      click(i);
+      assert.equal(heads()[i].attrs['aria-sort'],expectedDirections[i]);
+      assert.equal(heads().filter(h=>h.attrs['aria-sort']).length,1);
+      assert.equal(first().children[0].textContent,'1');
+      assert.equal(toNum(first(),i),expectedLeaders[i]);
+      const groups=[];
+      for(const row of el('rows').children){
+        if(row.className==='group-row')groups.push([]);
+        else groups.at(-1).push(toNum(row,i));
+      }
+      assert.deepEqual(groups.map(g=>g.length),[14,8,4]);
+      for(const g of groups)assert.deepEqual(g,[...g].sort((a,b)=>i>=3?a-b:b-a));
+      click(i);
+      assert.equal(heads()[i].attrs['aria-sort'],i>=3?'descending':'ascending');
+      assert.notEqual(first().children[0].textContent,'1');
+    }
+    el('metric').on.change({currentTarget:{value:5}});
+    assert.equal(heads()[5].attrs['aria-sort'],'ascending');
+    assert.equal(toNum(first(),5),52.76);
+    assert.match(flat(el('chart')),/52\.76%/);
+    el('query').value='ReFocus-FT';el('query').on.input();
+    assert.match(flat(el('chart')),/0–5400%/);
+  }
+  assert.deepEqual(Array.from(board.lower),[false,false,false,true,true,true]);
+});

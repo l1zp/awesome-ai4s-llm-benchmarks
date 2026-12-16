@@ -13,13 +13,15 @@ const target=()=>{
   const suite=BENCH_SUITES.find(s=>s.id===id);
   return boardById.get(id)||(suite&&(availableBoard(suite)||suiteChildIds(suite).map(k=>boardById.get(k)).find(Boolean)));
 };
-let view=target()||SCORES[4], metric=view.metric, asc=false;
+let view=target()||SCORES[4], metric=view.metric, reverseOrder=false;
 const zh={Biology:'生物学',Chemistry:'化学',Physics:'物理学',Astronomy:'天文学','Earth science':'地球科学',Engineering:'工程'};
+const lowerIsBetter=(d,i)=>d.lower?.[i]===true;
+const metricPreference=(d,i)=>lowerIsBetter(d,i)?T('越小越好','Lower is better'):T('越大越好','Higher is better');
 const isApprox=(d,m)=>Array.isArray(d.approx)?!!d.approx[m]:!!d.approx;
 const fmt=(d,v,m)=>(isApprox(d,m)?'≈':'')+v.toFixed(d.dec?d.dec[m]:d.id==='stem'?3:d.id==='rxn'?2:1)+(d.units[m]==='%'?'%':'');
 const scaleEnd=(d,m,max)=>d.scale&&d.scale[m]?d.scale[m]:/^\/ \d+$/.test(d.units[m])&&+d.units[m].slice(2)<=10?+d.units[m].slice(2):d.id==='stem'?4:d.id==='rxn'?Math.ceil(max/5)*5||5:Math.ceil(max/20)*20||20;
 function choose(d,updateHash=true,restoreFocus){
-  view=d;metric=d.metric;asc=false;el('query').value='';
+  view=d;metric=d.metric;reverseOrder=false;el('query').value='';
   const member=suiteMember(d.id);
   if(member) rememberedBoards.set(member.suite.id,d.id);
   if(updateHash)history.replaceState(null,'','#'+d.id);
@@ -38,7 +40,7 @@ function renderBenchProfile(){
   el('bench-data').textContent=info.scope||translated(d,'scope');
   el('bench-access').textContent=info.access||T('本页未单独核实数据获取条件，请参考官方来源。','Data access conditions were not separately verified. See the official source.');
   el('note').textContent=translated(d,'note');
-  el('metric').replaceChildren(...translated(d,'metrics').map((label,i)=>{const n=make('option',label);n.value=i;return n;}));
+  el('metric').replaceChildren(...translated(d,'metrics').map((label,i)=>{const n=make('option',label+(lowerIsBetter(d,i)?' ↑':' ↓'));n.value=i;return n;}));
 }
 function inputLabel(input){
   const zhInputs={
@@ -56,23 +58,36 @@ function inputLabel(input){
 function draw(){
   const d=view,q=el('query').value.trim().toLowerCase();
   const unit=d.units[metric], metrics=translated(d,'metrics');
-  el('bench-metric').textContent=T('所选指标：','Selected metric: ')+metrics[metric]+(unit?' · '+unit:'');
-  const low=!!(d.lower&&d.lower[metric]);
-  const ascending=asc!==low;
+  el('bench-metric').textContent=T('所选指标：','Selected metric: ')+metrics[metric]+(unit?' · '+unit:'')+' · '+metricPreference(d,metric);
+  const ascending=reverseOrder!==lowerIsBetter(d,metric);
+  const compareMetric=(a,b,i)=>(lowerIsBetter(d,i)?1:-1)*(a[1][i]-b[1][i]);
   const tie=d.tie?d.tie[metric]:null;
   const groups=d.groups||[{key:undefined}];
   const gIdx=r=>Math.max(0,groups.findIndex(g=>g.key===r[4]));
-  const cmp=(a,b)=>(gIdx(a)-gIdx(b))||(low?a[1][metric]-b[1][metric]:b[1][metric]-a[1][metric])||(tie!=null?b[1][tie]-a[1][tie]:0);
+  const cmp=(a,b)=>(gIdx(a)-gIdx(b))||compareMetric(a,b,metric)||(tie!=null?compareMetric(a,b,tie):0);
   const same=(a,b)=>gIdx(a)===gIdx(b)&&a[1][metric]===b[1][metric]&&(tie==null||a[1][tie]===b[1][tie]);
   const sorted=[...d.rows].sort(cmp);
   const ranks=new Map(sorted.map(r=>{const g=groups[gIdx(r)];if(g.ranked===false)return [r,'—'];const inG=sorted.filter(o=>gIdx(o)===gIdx(r));return [r,1+inG.findIndex(o=>same(o,r))];}));
   let filtered=sorted.filter(r=>!q||[r[0],rowLabel(r[0]),zh[r[0]],...r[2]].filter(Boolean).some(s=>s.toLowerCase().includes(q)));
-  if(asc)filtered=[...filtered].sort((a,b)=>(gIdx(a)-gIdx(b))||-cmp(a,b));
+  if(reverseOrder)filtered=[...filtered].sort((a,b)=>(gIdx(a)-gIdx(b))||-cmp(a,b));
   el('metric').value=metric;el('direction').textContent=ascending?T('分数从低到高','Score: low to high'):T('分数从高到低','Score: high to low');el('count').textContent=T('显示 ','Showing ')+filtered.length+' / '+d.rows.length+T(' 项',' entries');
   const head=make('tr');const th=(x,c)=>{let n=make('th',x,c);n.scope='col';head.append(n);return n;};
   th(T('名次','Rank'));
   th(T('模型','Model')+(d.id==='delta'?T(' + 框架',' + harness'):''));
-  metrics.forEach((name,i)=>{const h=th(undefined,'num');if(i===metric)h.setAttribute('aria-sort',ascending?'ascending':'descending');const b=make('button',name+(i===metric?(ascending?' ↑':' ↓'):''));b.type='button';b.onclick=()=>{asc=i===metric?!asc:false;metric=i;draw();el('head').querySelectorAll('button')[i].focus();};h.append(b);});
+  metrics.forEach((name,i)=>{
+    const h=th(undefined,'num');
+    const active=i===metric, arrowUp=active?ascending:lowerIsBetter(d,i);
+    if(active)h.setAttribute('aria-sort',ascending?'ascending':'descending');
+    const b=make('button',name,'metric-sort');
+    const preference=metricPreference(d,i);
+    const badge=make('span',(arrowUp?'↑ ':'↓ ')+preference,'metric-order');
+    badge.setAttribute('aria-hidden','true');
+    b.setAttribute('aria-label',name+', '+preference+'. '+(active?T('反转排序','Reverse sort'):T('按此指标从好到坏排序','Sort best to worst by this metric')));
+    b.append(badge);
+    b.type='button';
+    b.onclick=()=>{reverseOrder=active?!reverseOrder:false;metric=i;draw();el('head').querySelectorAll('button')[i].focus();};
+    h.append(b);
+  });
   if(d.inputColumn)th(T('输入配置','Input configuration'));
   if(d.id==='delta')th(T('95% 置信区间','95% confidence interval'),'num');
   el('head').replaceChildren(head);
@@ -251,8 +266,8 @@ function renderSuiteNav(restoreFocus){
   }
 }
 el('query').addEventListener('input',draw);
-el('metric').addEventListener('change',e=>{metric=+e.currentTarget.value;asc=false;draw();});
-el('direction').onclick=()=>{asc=!asc;draw();};
+el('metric').addEventListener('change',e=>{metric=+e.currentTarget.value;reverseOrder=false;draw();});
+el('direction').onclick=()=>{reverseOrder=!reverseOrder;draw();};
 function jumpWithinPage(control, section, keepBoard=false){
   el(control).addEventListener('click',event=>{
     if(event.button>0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
