@@ -1,6 +1,6 @@
 # AI4S LLM Leaderboard
 
-Snapshot checked **2026-12-16** · [Benchmark index](README.md)
+Snapshot checked **2026-12-21** · [Benchmark index](README.md)
 
 A reader-friendly index of **author-reported results**, not an independent rerun. Scores are ranked **within a benchmark and setting only**. No cross-benchmark composite, estimated scores, or assumption that a missing score is zero. Model version, tools, harness, budget, and repeat policy matter.
 
@@ -20,7 +20,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | PhysClosureBench · 50 tasks | Claude Opus 5, **6.29** | Mean Atomic Score / 10 |
 | ResearchClawBench · 40 tasks | Claude Code (Claude-Opus-4.6), **21.5** | Overall score / 100 |
 | SGI-Bench · 4 task families | Gemini-3-Pro, **33.83** | SGI-Score / 100 |
-| AI4Sci-Bench · 100 tasks, 3 attempts each | GPT-6.2 Astra High and Max, **24.3%** (tie) | Single-attempt pass rate |
+| AI4Sci-Bench · 100 tasks, 3 attempts each | GPT-6.3 Astra · Codex Max, **34.0%** | Single-attempt pass rate |
 | PhiLiveBench · 261 tasks, 12 configurations | DeepSeek-V4-Flash-Vision-Exp-multi, **0.856** | Mean outcome score / 2 |
 | AutoResearch Arena · 4 ranked topics | No common winner across protocols | Task-specific scores, 35 reviewed observations |
 | HER-Bench · 66 held-out tasks | GPT-6.1-sol / Codex, **2.77** | Self-selected macro-average / 4 |
@@ -228,6 +228,12 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | ChemVerse · Easy · 论文 v1 表 1 · 20 个世界 × 3 次 · 8 个模型 | GPT-6 sol, **95.0%** | Pass@1 (%) |
 | ChemVerse · Medium · 论文 v1 表 1 · 20 个世界 × 3 次 · 8 个模型 | GPT-6 sol, **96.7%** | Pass@1 (%) |
 | ChemVerse · Hard · 论文 v1 表 1 · 20 个世界 × 3 次 · 4 个模型 · 按 Pass@3 | GPT-5.5, **90.0%** (18/20) | Pass@3 (%) |
+| EarthDataBench | GPT-6-Astra · Codex / DeepSeek-V4.1-Flash · Codex / Kimi K3.1 Pro · Codex, **35.5** | Score (/ 100) |
+| AutoCV-Bench · Independent Agent | Claude Fable 5.2, **72.1** | Mean task score (/ 100) |
+| AutoCV-Bench · CV Expert | Gemini 4 Neon, **72.8** | Mean task score (/ 100) |
+| StructReveal-Bench | GPT-5.4 · PlotPilot, **0.711** | Verification accuracy (/ 1) |
+| PL-Bench | GPT-6.2 Astra · Codex, **99** | Solved within five hours (/ 100) |
+| Physical Reasoning for Robotics | GPT-5.1 · A9 Hybrid, **0.676** | Composite (/ 1) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -500,10 +506,12 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 
 ## AI4Sci-Bench
 
-[Author Overall table](https://labs.scale.com/ai4science#results) · [Paper](https://arxiv.org/abs/2612.13502v1). The 100-task evaluation is not a rerun of the public-input subset. Preserve the three metrics and each model–harness–effort configuration separately. The provider’s pages describe refusal handling differently, so this table retains the author’s published values.
+[Author Overall table](https://labs.scale.com/ai4science#results) · [Paper](https://arxiv.org/abs/2612.13502v1). The 100-task evaluation is not a rerun of the public-input subset. [Updated results](https://huggingface.co/datasets/ScaleAI/AI4SCI-bench#results) are cross-checked against Scale’s configuration chart; rows without verified harness labels are not included. Preserve the three metrics and each model–harness–effort configuration separately. The provider’s pages describe refusal handling differently, so this table retains the author’s published values.
 
 | Model · harness · effort | Passed attempts / 300 | Pass@1 | At least one of 3 | All 3 passed |
 | :--- | ---: | ---: | ---: | ---: |
+| GPT-6.3 Astra · Codex CLI · Max | 102 | 34.0% | 47% | 22% |
+| GPT-6.3 Astra · Codex CLI · High | 90 | 30.0% | 42% | 19% |
 | GPT-6.2 Astra · Codex CLI · Max | 73 | 24.3% | 33% | 16% |
 | GPT-6.2 Astra · Codex CLI · High | 73 | 24.3% | 35% | 14% |
 | Claude Fable 5.2 · Claude Code · Max | 61 | 20.3% | 39% | 5% |
@@ -5821,6 +5829,109 @@ Each table below is copied from the official paper table, leaderboard or page li
 | 2 | GPT-6 sol | 85.0% (17/20) | 80.0% (16/20) |
 | 3 | Qwen3.8 Max | 45.0% (9/20) | 0.0% (0/20) |
 | 4 | Claude 5 Opus | 20.0% (4/20) | 0.0% (0/20) |
+
+### EarthDataBench
+
+[论文 v1 · 表 3](https://arxiv.org/html/2612.29183v1#S4.T3) · 40 tasks · 17 model–harness configurations
+
+> Table 3 Base setting. Four configurations have three runs and the others one. Score is not a pass rate; pooled 150/1,000 and references are not ranked.
+
+| Configuration | Score (/ 100) | Delivery (%) | Scientific consistency (%) | Expert (%) | Beyond expert (%) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| GPT-6-Astra · Codex | 35.5 | 94.2 | 69.2 | 15.8 | 0.8 |
+| DeepSeek-V4.1-Flash · Codex | 35.5 | 90.0 | 65.0 | 25.0 | 0.0 |
+| Kimi K3.1 Pro · Codex | 35.5 | 95.0 | 70.0 | 15.8 | 0.8 |
+| GLM-5.3 · Codex | 34.2 | 91.7 | 61.7 | 19.2 | 0.0 |
+| Kimi K3.1 Pro · Claude Code | 33.5 | 95.0 | 65.0 | 12.5 | 0.0 |
+| DeepSeek-V4.1-Flash · Claude Code | 33.0 | 82.5 | 67.5 | 17.5 | 0.0 |
+| GLM-5.3 · Claude Code | 32.8 | 85.0 | 65.0 | 15.8 | 2.5 |
+| DeepSeek-V4-Flash · Codex | 31.5 | 85.0 | 57.5 | 15.0 | 0.0 |
+| GLM-5.3-Flash · Claude Code | 30.5 | 80.0 | 55.0 | 17.5 | 2.5 |
+| GLM-5.3 · EvoScientist | 29.5 | 80.0 | 55.0 | 15.0 | 2.5 |
+| GLM-5.3-Flash · Codex | 29.0 | 85.0 | 52.5 | 12.5 | 0.0 |
+| GPT-5.6-Sol · Codex | 28.5 | 85.0 | 45.0 | 12.5 | 0.0 |
+| GLM-5-Turbo · Codex | 28.0 | 82.5 | 50.0 | 15.0 | 0.0 |
+| GPT-6-Luna · Codex | 27.0 | 80.0 | 47.5 | 10.0 | 0.0 |
+| Qwen3.8-27B · Codex | 24.5 | 72.5 | 45.0 | 10.0 | 0.0 |
+| Kimi K2.6 · Codex | 24.5 | 72.5 | 45.0 | 10.0 | 0.0 |
+| GLM-5.3 · Open-Science | 15.0 | 62.5 | 32.5 | 2.5 | 0.0 |
+
+### AutoCV-Bench · Independent Agent
+
+[论文 v1 · 表 2](https://arxiv.org/html/2612.29408v1#S6) · 46 tasks · Independent Agent
+
+> The model implements alone.
+
+| Configuration | Mean task score (/ 100) | Estimated development spend (USD / run) |
+| :--- | ---: | ---: |
+| Claude Fable 5.2 | 72.1 | 22.78 |
+| Gemini 4 Neon | 71.2 | 11.22 |
+| GPT-6 Astra | 68.5 | 22.61 |
+| Muse Wonder Full | 64.0 | 8.16 |
+
+### AutoCV-Bench · CV Expert
+
+[论文 v1 · 表 2](https://arxiv.org/html/2612.29408v1#S6) · 46 tasks · CV Expert
+
+> A model advises a fixed implementer; spend includes both roles. Results cover all six domains, not a scientific subset. Estimated development spend is not all-in cost.
+
+| Configuration | Mean task score (/ 100) | Estimated development spend (USD / run) |
+| :--- | ---: | ---: |
+| Gemini 4 Neon | 72.8 | 8.57 |
+| Claude Fable 5.2 | 70.2 | 6.33 |
+| GPT-6 Astra | 68.5 | 7.65 |
+| Muse Wonder Full | 66.5 | 3.81 |
+
+### StructReveal-Bench
+
+[论文 v1 · 表 3](https://arxiv.org/html/2612.22335v1) · Paper v1 · 300 tasks · 12 configurations
+
+> Mean verification accuracy over three runs. The overall accuracy annotation is the sample SD, not a confidence interval. Explanation metrics are excluded.
+
+| Configuration | Verification accuracy (/ 1) | Easy (/ 1) | Medium (/ 1) | Hard (/ 1) |
+| :--- | ---: | ---: | ---: | ---: |
+| GPT-5.4 · PlotPilot | 0.711 ± 0.012 | 0.874 | 0.748 | 0.602 |
+| Qwen3.7-plus · PlotPilot | 0.689 ± 0.015 | 0.836 | 0.739 | 0.576 |
+| Qwen3.7-plus · TaskWeaver | 0.669 ± 0.023 | 0.831 | 0.703 | 0.563 |
+| DeepSeek V3.2 · PlotPilot | 0.654 ± 0.017 | 0.765 | 0.673 | 0.587 |
+| GPT-5.4 · PandasAI | 0.644 ± 0.016 | 0.749 | 0.691 | 0.556 |
+| GPT-5.4 · SheetAgent | 0.640 ± 0.009 | 0.847 | 0.682 | 0.506 |
+| Qwen3.7-plus · PandasAI | 0.632 ± 0.017 | 0.792 | 0.630 | 0.558 |
+| Qwen3.7-plus · SheetAgent | 0.629 ± 0.032 | 0.776 | 0.627 | 0.561 |
+| GPT-5.4 · TaskWeaver | 0.622 ± 0.017 | 0.787 | 0.706 | 0.473 |
+| DeepSeek V3.2 · TaskWeaver | 0.460 ± 0.022 | 0.689 | 0.445 | 0.364 |
+| DeepSeek V3.2 · SheetAgent | 0.436 ± 0.011 | 0.694 | 0.470 | 0.284 |
+| DeepSeek V3.2 · PandasAI | 0.414 ± 0.019 | 0.617 | 0.448 | 0.289 |
+
+### PL-Bench
+
+[论文 v1 · 表 1](https://arxiv.org/html/2612.24169v1) · 100 Rocq tasks · 5 high-reasoning configurations
+
+> Counts of Rocq-checked tasks, not the 145 target theorems. All configurations use high reasoning.
+
+| Configuration | Solved within five hours (/ 100) | Solved on first turn (/ 100) |
+| :--- | ---: | ---: |
+| GPT-6.2 Astra · Codex | 99 | 93 |
+| GPT-6.2 Sol · Codex | 97 | 88 |
+| Claude Opus 5.5 · Claude Code | 97 | 88 |
+| Claude Sonnet 5.5 · Claude Code | 90 | 77 |
+| DeepSeek Flash · Claude Code | 56 | 37 |
+
+### Physical Reasoning for Robotics
+
+[论文 v1 · 表 III](https://arxiv.org/html/2612.25837v1) · 200 text cases · one run
+
+> Compares model, tool and architecture configurations on text cases, not embodied trials. The tool-ablated score is separate; PyBullet is an unranked reference.
+
+| Configuration | Composite (/ 1) | Without tool term (/ 1) | Numeric (/ 1) | Motion (/ 1) | Reasoning (/ 1) | Tool use (/ 1) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-5.1 · A9 Hybrid | 0.676 | 0.685 | 0.802 | 0.635 | 0.645 | 0.650 |
+| GPT-5 · A7 Python | 0.658 | 0.682 | 0.807 | 0.650 | 0.631 | 0.587 |
+| GPT-5.1 · A6 RAG | 0.548 | 0.638 | 0.811 | 0.648 | 0.548 | 0.277 |
+| GPT-4o · A3 CoT | 0.386 | 0.487 | 0.284 | 0.401 | 0.620 | 0.101 |
+| PyBullet · A8 Simulation (unranked) | 0.378 | 0.482 | 0.652 | 0.566 | 0.366 | 0.065 |
+| GPT-5.1 · A2 Reasoning | 0.278 | 0.361 | 0.685 | 0.570 | 0.120 | 0.034 |
+| GPT-4o · A1 Vanilla | 0.157 | 0.205 | 0.264 | 0.376 | 0.112 | 0.014 |
 
 <!-- AUTO-LEADERBOARDS:END -->
 

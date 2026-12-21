@@ -2042,12 +2042,12 @@ const BENCH_DETAILS = {
   },
   "ai4scibench": {
     "focus": "从原始数据或模拟器出发完成端到端计算科研分析；在封存参考下对提交产物和可复算结果评分。",
-    "scope": "100 项 · 10 个配置 · 每任务 3 次尝试",
-    "access": "论文与汇总成绩公开。作者发布了 33 个任务包，其中 15 个具备公开输入；完整官方复评仍依赖受限参考资料。此处成绩覆盖 100 项，不是公开子集成绩。",
+    "scope": "100 项 · 本站 12 个已核实配置 · 每任务 3 次尝试",
+    "access": "论文与汇总公开。已发布 72 个任务包：28 个可用公开输入构建，44 个需要受限输入，全部官方验证器需授权。发布方标注自有代码和内容为 CC BY-NC-ND 4.0，第三方材料沿用原许可。本站成绩为 100 项全量评测。",
     "en": {
-      "focus": "End-to-end computational research analysis from raw data or simulators (Scale Labs)",
-      "scope": "100 tasks in six domain groups; 7 models in 10 configurations, with 3 attempts per task. 33 released task packages, 15 with public inputs; official reference materials are restricted.",
-      "access": "The paper and aggregate results are public. The authors list 33 released task packages, 15 with public inputs; full official re-evaluation still depends on restricted reference materials. Scores cover 100 tasks, not the public-input subset."
+      "focus": "End-to-end computational research analysis (Scale Labs)",
+      "scope": "Full evaluation: 100 tasks × 3 attempts; this site shows 12 verified model–harness settings. Of 72 released packages, 28 build with public inputs and 44 need gated inputs; all official verifiers are gated. Scale-authored code and content: CC BY-NC-ND 4.0; third-party terms remain separate.",
+      "access": "Paper and aggregates are public. Of 72 released packages, 28 build with public inputs and 44 need gated inputs; all official verifiers are gated. Scale-authored code and content are CC BY-NC-ND 4.0 per the release, with original terms for third-party assets. This board uses the full 100 tasks."
     }
   },
   "philivebench": {
@@ -2308,6 +2308,66 @@ const BENCH_DETAILS = {
       "focus": "Earth observation · long-horizon scientific workflows",
       "scope": "36 paper-grounded cases containing 129 linked tasks. Table 2 compares 18 model–harness configurations by case-averaged Rubric score (0–100), not task pass rate. Answer and artifact scores are separate. The paper is public; a separate task or harness release and its terms have not been verified.",
       "access": "The paper and aggregate results are public; a separate task or harness release and its license were not verified."
+    }
+  },
+  "earthdatabench": {
+    "focus": "地球科学数据生产",
+    "scope": "40 项任务 · 17 个模型–框架配置",
+    "access": "论文与汇总公开。参考结果、验证数据和评分器未公开。",
+    "en": {
+      "focus": "Earth science · production of scientific data products",
+      "scope": "40 paper-derived tasks; Table 3 Base reports 17 configurations. Four run three times; the others once. Reference outputs, validation data and evaluators remain private.",
+      "access": "Paper and aggregate results are public; references, validation data and evaluators are private."
+    }
+  },
+  "autocvindependent": {
+    "focus": "应用视觉工程 · 独立开发",
+    "scope": "46 项 · 独立开发",
+    "access": "论文公开；作者仓库仍标注代码与基准待发布。",
+    "en": {
+      "focus": "Applied computer vision engineering · includes remote sensing and ecology",
+      "scope": "46 tasks across six domains. Separate Independent Agent and CV Expert tracks. Mean task scores and estimated development spend remain separate. Full task release not yet verified.",
+      "access": "Paper is public; the author repository still lists code and benchmark release as forthcoming."
+    }
+  },
+  "autocvexpert": {
+    "focus": "应用视觉工程 · 专家指导",
+    "scope": "46 项 · 专家指导",
+    "access": "论文公开；作者仓库仍标注代码与基准待发布。",
+    "en": {
+      "focus": "Applied computer vision engineering · includes remote sensing and ecology",
+      "scope": "46 tasks across six domains. Separate Independent Agent and CV Expert tracks. Mean task scores and estimated development spend remain separate. Full task release not yet verified.",
+      "access": "Paper is public; the author repository still lists code and benchmark release as forthcoming."
+    }
+  },
+  "structreveal": {
+    "focus": "原始表格证据核验",
+    "scope": "论文 v1 · 300 项 · 12 个配置",
+    "access": "论文与表 3 汇总公开；完整可复跑的数据状态未核实。",
+    "en": {
+      "focus": "Scientific data literacy · verify statistical claims from raw tables",
+      "scope": "300 tasks. Site board uses Table 3 verification accuracy across 12 configurations, three runs per configuration. Explanation metrics are not mixed into ranking.",
+      "access": "Paper and Table 3 aggregates are public; full runnable data access was not verified."
+    }
+  },
+  "plbench": {
+    "focus": "程序语言形式化证明",
+    "scope": "100 个 Rocq 题 · 5 个高推理配置",
+    "access": "论文与汇总公开；未核实全部评测素材的开放许可。",
+    "en": {
+      "focus": "Programming-language formalization · Rocq-checked proof tasks",
+      "scope": "100 tasks covering 145 target theorems. First-turn and five-hour solved counts are separate.",
+      "access": "Paper and aggregates are public; full benchmark asset terms not verified."
+    }
+  },
+  "robotphysics": {
+    "focus": "机器人学物理推理",
+    "scope": "200 道文本题 · 单次运行",
+    "access": "论文与表 III 汇总公开；未核实完整可复跑题集。",
+    "en": {
+      "focus": "Physics and engineering · model–tool architectures on text cases",
+      "scope": "200 text cases, single run. Table III comparison, not an embodied robotics trial.",
+      "access": "Paper and Table III aggregates are public; full runnable set not verified."
     }
   }
 };

@@ -18,6 +18,12 @@ const SUBJECTS = {
 };
 const SUBJECT_TAGS = {
   eartharena:"earth",
+  earthdatabench:"earth",
+  autocvindependent:"general computing",
+  autocvexpert:"general computing",
+  structreveal:"general computing",
+  plbench:"computing math",
+  robotphysics:"physics engineering",
   dogmabench:"biology",
   pfe:"physics",
   matquant:"materials",

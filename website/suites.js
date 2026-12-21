@@ -60,6 +60,7 @@ const BENCH_SUITES = [
       ]},
     ],
   },
+  {"id":"autocvbench","name":"AutoCV-Bench","subtitle":["应用视觉工程 · 两套协议","Applied computer vision · two protocols"],"groups":[{"id":"protocol","label":["评测协议","Evaluation protocol"],"children":[["autocvindependent","独立开发","Independent Agent"],["autocvexpert","专家指导","CV Expert"]]}]},
   {"id":"chemverse","name":"ChemVerse","subtitle":["模拟化学世界中的科学发现","Scientific discovery in simulated chemistry worlds"],"groups":[{"id":"difficulty","label":["难度","Difficulty"],"children":[["chemverseasy","Easy","Easy"],["chemversemedium","Medium","Medium"],["chemversehard","Hard · 按 Pass@3","Hard · ranked by Pass@3"]]}]},
   {"id":"matscout","name":"MatScout","subtitle":["材料属性与证据检索","Materials properties and retrieval"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["matscoutextraction","属性抽取","Property extraction"],["matscoutretrieval","文献检索","Evidence retrieval"]]}]},
   {"id":"kcp","name":"KCP","subtitle":["化学本体问答","Chemical ontology QA"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["kcpacid","酸碱","Acid–base"],["kcp1hop","一跳","1 hop"],["kcp2hop","二跳","2 hops"],["kcp3hop","三跳","3 hops"]]}]},

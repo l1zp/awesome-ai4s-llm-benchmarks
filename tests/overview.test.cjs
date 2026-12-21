@@ -452,8 +452,8 @@ test('jump to results keeps a shareable benchmark fragment including on default 
   const home=page('');
   home.el('jump-results').on.click({preventDefault(){}});
   assert.equal(home.hash(),'#rxn');
-  assert.equal(home.el('hero-catalogue-count').textContent,'212');
-  assert.match(home.el('hero-score-count').textContent,/231/);
+  assert.equal(home.el('hero-catalogue-count').textContent,'217');
+  assert.match(home.el('hero-score-count').textContent,/237/);
 });
 
 
@@ -541,27 +541,28 @@ test('issue #12: shorthand Hy/ds labels resolve per board and MiMo maps to Xiaom
   }
 });
 
-test('AI4Sci-Bench separates all ten published configurations and their denominators',()=>{
+test('AI4Sci-Bench separates twelve verified configurations and their denominators',()=>{
   const b=scores.find(x=>x.id==='ai4scibench');
-  assert.equal(b.rows.length,10);
+  assert.equal(b.rows.length,12);
   const cleaned=JSON.parse(JSON.stringify(b.rows.map(r=>[Number(r[2][0].split(' / ')[0]),...r[1]])));
-  assert.deepEqual(cleaned,[[73,24.3,33,16],[73,24.3,35,14],[61,20.3,39,5],[50,16.7,33,5],[43,14.3,23,6],[35,11.7,22,3],[35,11.7,25,1],[22,7.3,20,0],[17,5.7,16,0],[11,3.7,11,0]]);
-  assert.equal(cleaned.reduce((n,r)=>n+r[0],0),420);
+  assert.deepEqual(cleaned,[[102,34,47,22],[90,30,42,19],[73,24.3,33,16],[73,24.3,35,14],[61,20.3,39,5],[50,16.7,33,5],[43,14.3,23,6],[35,11.7,22,3],[35,11.7,25,1],[22,7.3,20,0],[17,5.7,16,0],[11,3.7,11,0]]);
+  assert.equal(cleaned.reduce((n,r)=>n+r[0],0),612);
   const m=buildOverview([b]).models;
-  assert.equal(m.length,10);
+  assert.equal(m.length,12);
   assert.equal(m.filter(x=>releaseFilter(x,'recent','2026-06-08','2026-12-08')).length,10);
+  assert.equal(m.filter(x=>releaseFilter(x,'recent','2026-06-21','2026-12-21')).length,12);
   for(const lang of ['zh','en']){
     const {el}=page('#ai4scibench','?lang='+lang);
     assert.equal(el('track-title').textContent,'AI4Sci-Bench');
-    assert.equal(el('rows').children.length,10);
-    assert.deepEqual(el('rows').children.slice(0,2).map(r=>r.children[0].textContent),['1','1']);
+    assert.equal(el('rows').children.length,12);
+    assert.deepEqual(el('rows').children.slice(0,2).map(r=>r.children[0].textContent),['1','2']);
     assert.match(flat(el('rows')),/73 \/ 300/);
-    assert.match(flat(el('bench-access')),lang==='zh'?/33 个任务包.*15 个具备公开输入/:/33 released task packages, 15 with public inputs/);
+    assert.match(flat(el('bench-access')),lang==='zh'?/72 个任务包.*28 个可用公开输入.*44 个需要受限输入/:/72 released packages, 28 build with public inputs and 44 need gated inputs/);
     assert.match(flat(el('bench-metric')),lang==='zh'?/单次通过率/:/Single-attempt pass rate/);
     el('metric').on.change({currentTarget:{value:1}});
-    assert.match(el('rows').children[0].children[1].textContent,/Claude Fable 5.2.*Max/);
+    assert.match(el('rows').children[0].children[1].textContent,/GPT-6.3 Astra.*Max/);
     el('metric').on.change({currentTarget:{value:2}});
-    assert.match(el('rows').children[0].children[1].textContent,/GPT-6.2 Astra.*Max/);
+    assert.match(el('rows').children[0].children[1].textContent,/GPT-6.3 Astra.*Max/);
     assert.match(flat(el('bench-metric')),lang==='zh'?/三次全通过/:/All three passed/);
   }
 });
@@ -795,8 +796,8 @@ test('SeeChem ranks whole-suite strict accuracy over 5,421 items for 13 configur
 });
 
 test('December intake adds seven searchable entries with independent score views',()=>{
-  assert.equal(scores.length,231);
-  assert.equal(new Set(scores.map(b=>b.id)).size,231);
+  assert.equal(scores.length,237);
+  assert.equal(new Set(scores.map(b=>b.id)).size,237);
   for(const [suite,ids] of Object.entries({
     matscout:['matscoutextraction','matscoutretrieval'],
     kcp:['kcpacid','kcp1hop','kcp2hop','kcp3hop'],
@@ -930,4 +931,35 @@ test('MatQuant marks every metric and defaults each group to best-first after a 
     assert.match(flat(el('chart')),/0–5400%/);
   }
   assert.deepEqual(Array.from(board.lower),[false,false,false,true,true,true]);
+});
+
+test('EarthArena matrix retains all source model/harness labels',()=>{
+  const b=scores.find(x=>x.id==='eartharena');
+  const all=buildOverview([b]).models;
+  assert.equal(all.length,18);
+  for(const [name,provider] of [['GPT-6-Luna','OpenAI'],['GLM-5.3-Flash','Zhipu'],['Qwen3.6-35B-A3B','Alibaba'],['Qwen3.8-27B','Alibaba']]){
+    const entry=all.find(x=>x.name===name+' · DeepSeek harness');
+    assert.equal(entry.provider,provider);
+    assert.equal(entry.cells.get(b.id)[0].row,b.rows.find(r=>r[0]===entry.name));
+  }
+});
+
+test('December 21 intake preserves separate tracks and sortable metric directions',()=>{
+  assert.equal(suiteCardId('autocvindependent'),'autocvbench');
+  assert.equal(suiteCardId('autocvexpert'),'autocvbench');
+  const earth=scores.find(b=>b.id==='earthdatabench');
+  assert.equal(earth.rows.length,17);
+  assert.equal(earth.rows.filter(r=>r[2][0]==='3 × 40').length,4);
+  assert.equal(earth.rows.filter(r=>r[1][0]===35.5).length,3);
+  for(const lang of ['zh','en']){
+    const {el}=page('#autocvexpert','?lang='+lang);
+    assert.match(flat(el('rows').children[0]),/Gemini 4 Neon.*72\.8/);
+    el('metric').on.change({currentTarget:{value:1}});
+    assert.match(flat(el('rows').children[0]),/Muse Wonder Full.*3\.81/);
+    assert.match(flat(el('note')),lang==='en'?/fixed implementer/:/固定实现者/);
+  }
+  assert.equal(scores.find(b=>b.id==='structreveal').rows.length,12);
+  assert.equal(scores.find(b=>b.id==='plbench').rows[0][1][0],99);
+  assert.equal(scores.find(b=>b.id==='robotphysics').groups.find(g=>g.key==='ref').ranked,false);
+  assert.ok(!scores.some(b=>/texagent|codar|scialign/.test(b.id)));
 });
