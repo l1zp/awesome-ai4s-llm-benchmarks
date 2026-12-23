@@ -17,7 +17,20 @@ const SUBJECTS = {
   safety:['安全与风险评估','Safety & risk evaluation'],
 };
 const SUBJECT_TAGS = {
+  sciprogramwith:"general computing",
+  sciprogramwithout:"general computing",
+  matmicrofixed:"materials",
+  matmicroharness:"materials",
+  photomechbench:"chemistry",
+  halbench:"general",
+
   eartharena:"earth",
+  earthdatabench:"earth",
+  autocvindependent:"general computing",
+  autocvexpert:"general computing",
+  structreveal:"general computing",
+  plbench:"computing math",
+  robotphysics:"physics engineering",
   dogmabench:"biology",
   pfe:"physics",
   matquant:"materials",
