@@ -65,6 +65,8 @@ const BENCH_SUITES = [
   {"id":"matscout","name":"MatScout","subtitle":["材料属性与证据检索","Materials properties and retrieval"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["matscoutextraction","属性抽取","Property extraction"],["matscoutretrieval","文献检索","Evidence retrieval"]]}]},
   {"id":"kcp","name":"KCP","subtitle":["化学本体问答","Chemical ontology QA"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["kcpacid","酸碱","Acid–base"],["kcp1hop","一跳","1 hop"],["kcp2hop","二跳","2 hops"],["kcp3hop","三跳","3 hops"]]}]},
   {"id":"stormdesk","name":"StormDesk","subtitle":["热带气旋预报","Tropical-cyclone forecasting"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["stormdesktrack","路径误差","Track error"],["stormdeskintensity","强度误差","Intensity MAE"]]}]},
+  {"id":"sciprogrambench","name":"SciProgramBench","subtitle":["科研软件重建 · 两套协议","Scientific software reconstruction · two protocols"],"groups":[{"id":"protocol","label":["评测协议","Evaluation protocol"],"children":[["sciprogramwith","可运行原软件","Original executable available"],["sciprogramwithout","仅文档","Documentation only"]]}]},
+  {"id":"matmicrobench","name":"MatMicroBench","subtitle":["材料显微图像分析","Materials microscopy"],"groups":[{"id":"protocol","label":["评测协议","Evaluation protocol"],"children":[["matmicrofixed","固定框架","Terminus-2"],["matmicroharness","框架比较","Harness comparison"]]}]},
 ];
 const SUITE_MEMBERS = new Map(BENCH_SUITES.flatMap(suite=>suite.groups.flatMap(group=>
   group.children.map(([id,zh,en])=>[id,{suite,group,label:[zh,en]}])

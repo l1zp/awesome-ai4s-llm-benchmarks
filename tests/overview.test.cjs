@@ -452,8 +452,8 @@ test('jump to results keeps a shareable benchmark fragment including on default 
   const home=page('');
   home.el('jump-results').on.click({preventDefault(){}});
   assert.equal(home.hash(),'#rxn');
-  assert.equal(home.el('hero-catalogue-count').textContent,'217');
-  assert.match(home.el('hero-score-count').textContent,/237/);
+  assert.equal(home.el('hero-catalogue-count').textContent,'221');
+  assert.match(home.el('hero-score-count').textContent,/243/);
 });
 
 
@@ -709,12 +709,12 @@ test('by-model view groups suite coverage separately from actual child scores in
 
 test('CryoAnalysisBench carries Ligo’s public Cryo-EM boards as a companion suite, with unranked reference rows',()=>{
   const spa=scores.find(b=>b.id==='cryoanalysisbenchspa'), mdl=scores.find(b=>b.id==='cryoanalysisbenchmodel');
-  assert.equal(spa.rows.length,14); assert.equal(mdl.rows.length,8);
+  assert.equal(spa.rows.length,15); assert.equal(mdl.rows.length,9);
   assert.equal(suiteCardId('cryoanalysisbenchspa'),'cryoanalysisbench');
   assert.equal(suiteCardId('cryoanalysisbenchmodel'),'cryoanalysisbench');
   for(const b of [spa,mdl]){
     assert.ok(b.rows.every(r=>r[1].length===b.metrics.length&&r[1].every(v=>Number.isFinite(v))));
-    assert.match(b.note,/27 个任务/); assert.match(b.note,/不是论文 100 个任务的成绩/); assert.match(b.note,/2026-12-09/);
+    assert.match(b.note,/27 个任务/); assert.match(b.note,/不是论文 100 个任务的成绩/); assert.match(b.note,/2026-12-12/);
   }
   const ref=spa.groups.find(g=>g.ranked===false).key;
   assert.deepEqual(Array.from(spa.rows.filter(r=>r[4]===ref),r=>r[0].replace(/^GPT 6\.2 Astra \(Codex\) · /,'')),
@@ -722,19 +722,19 @@ test('CryoAnalysisBench carries Ligo’s public Cryo-EM boards as a companion su
   const partial=spa.rows.filter(r=>/11\/12/.test(r[2][0]));
   assert.deepEqual(Array.from(partial,r=>r[0]),['GPT 6.2 Astra (Codex) · effort high','GPT 6.2 Astra (Codex) · effort max · laptop board']);
   const val=(b,name)=>Array.from(b.rows.find(r=>r[0]===name)[1]);
-  assert.deepEqual(val(spa,'GPT 6.2 Astra (Codex) · effort max').slice(0,2),[0.52,0.354]);
+  assert.deepEqual(val(spa,'GPT 6.2 Astra (Codex) · effort max').slice(0,2),[0.451,0.354]);
   assert.deepEqual(val(mdl,'GPT 6.2 Astra (Codex) · effort max').slice(0,2),[0.77,0.627]);
   assert.equal(val(mdl,'Grok 4.7 (Grok Build) · effort xhigh')[0],0.008);
   // Every model name resolves to one provider and a verified release date; reference rows stay out of the matrix.
   const ov=buildOverview([spa,mdl]);
-  assert.equal(ov.models.length,8);
+  assert.equal(ov.models.length,9);
   assert.deepEqual(Array.from(new Set(ov.models.map(m=>m.provider))).sort(),['Anthropic','Google','Moonshot','OpenAI','xAI']);
   assert.ok(ov.models.every(m=>m.release?.date&&m.cells.size===2));
   for(const r of spa.rows.concat(mdl.rows)) assert.ok(modelProvider(r[0]),r[0]);
   const {el,tab}=page('#cryoanalysisbenchspa','?lang=en');
   assert.match(el('track-scope').textContent,/companion public board/);
   assert.match(el('bench-access').textContent,/No public entry/);
-  assert.match(flat(el('rows')),/GPT 6\.2 Astra \(Codex\) · effort max.*0\.520/);
+  assert.match(flat(el('rows')),/GPT 6\.2 Astra \(Codex\) · effort max.*0\.451/);
   assert.match(flat(el('rows')),/11\/12 tasks graded/);
   tab('cryoanalysisbenchmodel');
   assert.match(flat(el('rows')),/GPT 6\.2 Astra \(Codex\) · effort max.*0\.770/);
@@ -796,8 +796,8 @@ test('SeeChem ranks whole-suite strict accuracy over 5,421 items for 13 configur
 });
 
 test('December intake adds seven searchable entries with independent score views',()=>{
-  assert.equal(scores.length,237);
-  assert.equal(new Set(scores.map(b=>b.id)).size,237);
+  assert.equal(scores.length,243);
+  assert.equal(new Set(scores.map(b=>b.id)).size,243);
   for(const [suite,ids] of Object.entries({
     matscout:['matscoutextraction','matscoutretrieval'],
     kcp:['kcpacid','kcp1hop','kcp2hop','kcp3hop'],
@@ -849,7 +849,7 @@ test('MatScout, KCP and StormDesk keep unlike evaluation settings separate',()=>
 test('December 15 intake adds issues #33-#37 with separate metrics and settings',()=>{
   const get=id=>scores.find(b=>b.id===id);
   const dogma=get('dogmabench');
-  assert.equal(dogma.rows.length,15);
+  assert.equal(dogma.rows.length,16);
   assert.deepEqual(JSON.parse(JSON.stringify(dogma.rows[0].slice(0,2))),['GPT-6.2 Astra · Codex · max',[67.39,31,85.81,80,72.73,75,46.15]]);
   assert.equal(dogma.metric,0,'ranked by Pass@1, not Scientific Completion');
   assert.ok(!dogma.rows.some(r=>/128K|256K|500K|1M/.test(r[0])),'context ablations stay off the main board');
@@ -962,4 +962,24 @@ test('December 21 intake preserves separate tracks and sortable metric direction
   assert.equal(scores.find(b=>b.id==='plbench').rows[0][1][0],99);
   assert.equal(scores.find(b=>b.id==='robotphysics').groups.find(g=>g.key==='ref').ranked,false);
   assert.ok(!scores.some(b=>/texagent|codar|scialign/.test(b.id)));
+});
+
+test('December 23 updates preserve source snapshots and independent benchmark protocols',()=>{
+  const get=id=>scores.find(b=>b.id===id);
+  const val=(id,name)=>Array.from(get(id).rows.find(r=>r[0]===name)[1]);
+  assert.deepEqual(val('cryoanalysisbenchspa','GPT 6.3 Astra (Codex) · effort max'),[.636,.562,.700,.853,.696,.887,527]);
+  assert.deepEqual(val('cryoanalysisbenchmodel','GPT 6.3 Astra (Codex) · effort max'),[.921,1,.940,.939,.757,213]);
+  assert.deepEqual(val('dogmabench','Muse Wonder 1.0 · Muse Code · max'),[32.61,15,78.21,40,27.27,41.67,23.08]);
+  for(const [id,n,metric,suite] of [['sciprogramwith',15,0,'sciprogrambench'],['sciprogramwithout',15,0,'sciprogrambench'],['matmicrofixed',15,0,'matmicrobench'],['matmicroharness',18,0,'matmicrobench'],['photomechbench',16,2,'photomechbench'],['halbench',5,0,'halbench']]){
+    const b=get(id);
+    assert.equal(b.rows.length,n);
+    assert.equal(b.metric,metric);
+    assert.equal(suiteCardId(id),suite);
+    assert.equal(b.lower.length,b.metrics.length);
+    assert.ok(b.rows.every(r=>r[1].length===b.metrics.length&&r[1].every(Number.isFinite)));
+  }
+  assert.deepEqual(val('sciprogramwith','Claude Opus 5.5 · Claude Code'),[62.8,62.8,62.8,17.6,17.3,18.2,16.7]);
+  assert.equal(get('sciprogramwithout').lower[6],true);
+  assert.deepEqual(Array.from(get('matmicroharness').lower),[false,true,true,true,true,false]);
+  assert.deepEqual(Array.from(get('halbench').lower),[false,false,true,true]);
 });

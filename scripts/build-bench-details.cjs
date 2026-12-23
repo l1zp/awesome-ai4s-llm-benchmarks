@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const source = p => fs.readFileSync(path.join(root,p),'utf8');
 const scores = JSON.parse(source('website/data.js').trim().replace(/^const SCORES\s*=\s*/, '').replace(/;$/, ''));
-const aliases = {autocvindependent:"AutoCV-Bench",autocvexpert:"AutoCV-Bench",chemverseasy:"ChemVerse",chemversemedium:"ChemVerse",chemversehard:"ChemVerse",matscoutextraction:"MatScout",matscoutretrieval:"MatScout",kcpacid:"KCP",kcp1hop:"KCP",kcp2hop:"KCP",kcp3hop:"KCP",stormdesktrack:"StormDesk",stormdeskintensity:"StormDesk",cryoanalysisbenchspa:'CryoAnalysisBench',cryoanalysisbenchmodel:'CryoAnalysisBench',"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
+const aliases = {sciprogramwith:"SciProgramBench",sciprogramwithout:"SciProgramBench",matmicrofixed:"MatMicroBench",matmicroharness:"MatMicroBench",autocvindependent:"AutoCV-Bench",autocvexpert:"AutoCV-Bench",chemverseasy:"ChemVerse",chemversemedium:"ChemVerse",chemversehard:"ChemVerse",matscoutextraction:"MatScout",matscoutretrieval:"MatScout",kcpacid:"KCP",kcp1hop:"KCP",kcp2hop:"KCP",kcp3hop:"KCP",stormdesktrack:"StormDesk",stormdeskintensity:"StormDesk",cryoanalysisbenchspa:'CryoAnalysisBench',cryoanalysisbenchmodel:'CryoAnalysisBench',"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
 const catalogue = new Map(source('README.md').split(/\r?\n/).flatMap(line => {
   const m = /^\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/.exec(line);
   if (!m) return [];
@@ -31,6 +31,13 @@ const zh = {
   scienceqa:['根据题干、图像及背景材料回答多选科学题。','约 2.1 万题；包括只含文本和含图像的题。本页采用原论文的成绩快照。','作者项目页与数据卡的许可标注冲突，不能把数据卡作为商用授权。'],
 };
 const zhOther = {
+  "sciprogramwith":["科研软件重建 · 可运行原软件","25 个软件 · 6 领域 · 15 个配置"],
+  "sciprogramwithout":["科研软件重建 · 仅文档","25 个软件 · 6 领域 · 15 个配置"],
+  "matmicrofixed":["材料显微图像分析 · 固定框架","64 项 · 36 样品 · 15 个配置"],
+  "matmicroharness":["材料显微图像分析 · 框架比较","64 项 · 36 样品 · 18 个配置"],
+  "photomechbench":["光化学机理推理","120 项 · 16 个模型–方法配置"],
+  "halbench":["文献计量与科研检索","263 项 · 主表 254 个有匹配项 · 5 个配置"],
+
   "earthdatabench":["地球科学数据生产","40 项任务 · 17 个模型–框架配置"],
   "autocvindependent":["应用视觉工程 · 独立开发","46 项 · 独立开发"],
   "autocvexpert":["应用视觉工程 · 专家指导","46 项 · 专家指导"],
@@ -38,7 +45,7 @@ const zhOther = {
   "plbench":["程序语言形式化证明","100 个 Rocq 题 · 5 个高推理配置"],
   "robotphysics":["机器人学物理推理","200 道文本题 · 单次运行"],
   eartharena:["评估智能体完成依赖中间产物的地球观测科研流程。","36 个案例 · 129 项关联任务 · 18 个模型–框架组合"],
-  "dogmabench":["评估智能体能不能端到端完成跨 DNA、RNA、蛋白质和跨模态复合物的生物分子科研任务。", "v0.1.0 · 46 项任务 · 15 个模型–框架配置"],
+  "dogmabench":["评估智能体能不能端到端完成跨 DNA、RNA、蛋白质和跨模态复合物的生物分子科研任务。", "v0.1.0 · 46 项任务 · 16 个模型–框架配置"],
   "pfe":["评估智能体能否只靠视觉交互完成交互式本科物理实验。", "110 项实验 · 5 个学科 · 9 个模型–框架组合"],
   "matquant":["评估模型从材料科学论文图表中定量读数的能力。", "800 组图表–问题 · 383 篇论文 · 26 个配置"],
   "chemverseasy":["评估智能体在虚构化学世界里通过实验交互完成发现任务。", "Easy · 20 个世界 × 3 次 · 8 个模型"],
@@ -53,8 +60,8 @@ const zhOther = {
   kcp3hop:["评估同一组模型在闭卷、BM25 与图检索下的化学问答。","80 个题目实例 · 6 个开放权重模型 · 每设置 3 次"],
   stormdesktrack:["同一冻结测试清单上的热带气旋预报策略。","24 / 48 / 72 小时 · 1,282 / 1,102 / 907 个评估周期"],
   stormdeskintensity:["同一冻结测试清单上的热带气旋预报策略。","24 / 48 / 72 小时 · 1,282 / 1,102 / 907 个评估周期"],
-  cryoanalysisbenchspa:["评估智能体能否把冷冻电镜原始显微影像重构为三维密度图。","Ligo 公开 Cryo-EM 榜 · 12 个密度图重构任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。"],
-  cryoanalysisbenchmodel:["评估智能体能否根据密度图和蛋白序列构建原子模型。","Ligo 公开 Cryo-EM 榜 · 15 个原子模型构建任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。"],
+  cryoanalysisbenchspa:["评估智能体能否把冷冻电镜原始显微影像重构为三维密度图。","Ligo 公开 Cryo-EM 榜 · 12 个密度图重构任务 · 9 个模型；配套公开榜，不是论文 100 个任务的成绩。"],
+  cryoanalysisbenchmodel:["评估智能体能否根据密度图和蛋白序列构建原子模型。","Ligo 公开 Cryo-EM 榜 · 15 个原子模型构建任务 · 9 个模型；配套公开榜，不是论文 100 个任务的成绩。"],
   autoscientistbench:["评估长程科研智能体能否以 2026 年发表论文的方法为基线自主改进，并在留出数据上独立复核。","104 项论文任务、9 个学科；本页为作者榜固定快照的 17 个模型–框架配置，提升分与通过任务数分列。"],
   seechem:["考察视觉语言模型能否从分子渲染图完成三维化学推理：识别空间关系、应用化学规则并综合判断。","5,421 题、320 个母体分子、5 类任务 × 3 个阶段；本页为论文 v1 表 2 的 13 个 VLM 整套严格准确率。"],
   "arena-arc":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","12 条已审核成绩 · 4 个分组"],
@@ -268,9 +275,16 @@ for (const score of scores) {
   const translated = custom || zhOther[score.id];
   if (!translated) throw new Error('Missing Chinese profile: ' + score.id);
   const explicitAccess = {
+    "sciprogramwith":["论文公开；完整任务集与评分器未核实。","Public paper; task set and scorer not verified."],
+    "sciprogramwithout":["论文公开；完整任务集与评分器未核实。","Public paper; task set and scorer not verified."],
+    "matmicrofixed":["作者代码与 HF 数据卡标注 MIT；第三方素材遵循原有条款。","Author code and HF dataset card state MIT; third-party assets retain their terms."],
+    "matmicroharness":["作者代码与 HF 数据卡标注 MIT；第三方素材遵循原有条款。","Author code and HF dataset card state MIT; third-party assets retain their terms."],
+    "photomechbench":["论文公开，独立的完整数据及代码发布未核实。","Public paper; separate full data and code release not verified."],
+    "halbench":["论文 CC BY-NC-SA 4.0；作者链接在核验时不可用，未确认可运行资产。","Paper CC BY-NC-SA 4.0; claimed repository unavailable at verification, runnable assets not confirmed."],
+
     "earthdatabench":["论文与汇总公开。参考结果、验证数据和评分器未公开。","Paper and aggregate results are public; references, validation data and evaluators are private."],
-    "autocvindependent":["论文公开；作者仓库仍标注代码与基准待发布。","Paper is public; the author repository still lists code and benchmark release as forthcoming."],
-    "autocvexpert":["论文公开；作者仓库仍标注代码与基准待发布。","Paper is public; the author repository still lists code and benchmark release as forthcoming."],
+    "autocvindependent":["论文公开；作者仓库 Dec 21 提交含 45 个编号任务目录，论文评分基于 46 项。","Public paper and author repository; Dec 21 snapshot contains 45 numbered task directories, while the paper scores cover 46 tasks."],
+    "autocvexpert":["论文公开；作者仓库 Dec 21 提交含 45 个编号任务目录，论文评分基于 46 项。","Public paper and author repository; Dec 21 snapshot contains 45 numbered task directories, while the paper scores cover 46 tasks."],
     "structreveal":["论文与表 3 汇总公开；完整可复跑的数据状态未核实。","Paper and Table 3 aggregates are public; full runnable data access was not verified."],
     "plbench":["论文与汇总公开；未核实全部评测素材的开放许可。","Paper and aggregates are public; full benchmark asset terms not verified."],
     "robotphysics":["论文与表 III 汇总公开；未核实完整可复跑题集。","Paper and Table III aggregates are public; full runnable set not verified."],

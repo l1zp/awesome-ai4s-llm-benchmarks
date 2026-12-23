@@ -2112,21 +2112,21 @@ const BENCH_DETAILS = {
   },
   "cryoanalysisbenchspa": {
     "focus": "评估智能体能否把冷冻电镜原始显微影像重构为三维密度图。",
-    "scope": "Ligo 公开 Cryo-EM 榜 · 12 个密度图重构任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。",
+    "scope": "Ligo 公开 Cryo-EM 榜 · 12 个密度图重构任务 · 9 个模型；配套公开榜，不是论文 100 个任务的成绩。",
     "access": "未发现任务数据或评测代码的公开入口：论文、论文页和 OpenAI 文章都没有链接。Ligo 公开榜的 data/boards.json 可读取，含每个模型的总分、分项、耗时和逐任务成绩，但不是任务输入数据。本站只展示该公开榜的汇总分数。",
     "en": {
       "focus": "AI agents analysing cryo-EM data: map reconstruction, atomic model building and local resolution improvement (Ligo Biosciences and OpenAI)",
-      "scope": "100 tasks in the paper: 50 map reconstruction, 30 atomic model building from a density map, 10 end-to-end from raw movies to an atomic model, and 10 local resolution improvement. Agents run autonomously in isolated containers without internet access and are graded against the expert-deposited structure; several metrics combine into a reward between 0 and 1. The paper reports only GPT-6.2 Astra and GPT-6.2 Sol, mainly in figures (no results table). The site boards come from Ligo's separate public Cryo-EM leaderboard (27 tasks: 12 map reconstruction and 15 atomic model building, 8 models, stamped updated 2026-12-09), a companion public board whose official pages do not state how it relates to the paper's 100 tasks; it is not the paper's 100-task result. No public task data or evaluation code was found.",
+      "scope": "100 tasks in the paper: 50 map reconstruction, 30 atomic model building from a density map, 10 end-to-end from raw movies to an atomic model, and 10 local resolution improvement. Agents run autonomously in isolated containers without internet access and are graded against the expert-deposited structure; several metrics combine into a reward between 0 and 1. The paper reports only GPT-6.2 Astra and GPT-6.2 Sol, mainly in figures (no results table). The site boards come from Ligo's separate public Cryo-EM leaderboard (27 tasks: 12 map reconstruction and 15 atomic model building, 9 models, stamped updated 2026-12-12; map reward revised), a companion public board whose official pages do not state how it relates to the paper's 100 tasks; it is not the paper's 100-task result. No public task data or evaluation code was found.",
       "access": "No public entry for task data or evaluation code was found: the paper, the paper page and the OpenAI article link none. Ligo’s public data/boards.json is readable and holds each model’s score, components, time and per-task results, but it is not task input data. This site only displays that public board’s aggregate scores."
     }
   },
   "cryoanalysisbenchmodel": {
     "focus": "评估智能体能否根据密度图和蛋白序列构建原子模型。",
-    "scope": "Ligo 公开 Cryo-EM 榜 · 15 个原子模型构建任务 · 8 个模型；配套公开榜，不是论文 100 个任务的成绩。",
+    "scope": "Ligo 公开 Cryo-EM 榜 · 15 个原子模型构建任务 · 9 个模型；配套公开榜，不是论文 100 个任务的成绩。",
     "access": "未发现任务数据或评测代码的公开入口：论文、论文页和 OpenAI 文章都没有链接。Ligo 公开榜的 data/boards.json 可读取，含每个模型的总分、分项、耗时和逐任务成绩，但不是任务输入数据。本站只展示该公开榜的汇总分数。",
     "en": {
       "focus": "AI agents analysing cryo-EM data: map reconstruction, atomic model building and local resolution improvement (Ligo Biosciences and OpenAI)",
-      "scope": "100 tasks in the paper: 50 map reconstruction, 30 atomic model building from a density map, 10 end-to-end from raw movies to an atomic model, and 10 local resolution improvement. Agents run autonomously in isolated containers without internet access and are graded against the expert-deposited structure; several metrics combine into a reward between 0 and 1. The paper reports only GPT-6.2 Astra and GPT-6.2 Sol, mainly in figures (no results table). The site boards come from Ligo's separate public Cryo-EM leaderboard (27 tasks: 12 map reconstruction and 15 atomic model building, 8 models, stamped updated 2026-12-09), a companion public board whose official pages do not state how it relates to the paper's 100 tasks; it is not the paper's 100-task result. No public task data or evaluation code was found.",
+      "scope": "100 tasks in the paper: 50 map reconstruction, 30 atomic model building from a density map, 10 end-to-end from raw movies to an atomic model, and 10 local resolution improvement. Agents run autonomously in isolated containers without internet access and are graded against the expert-deposited structure; several metrics combine into a reward between 0 and 1. The paper reports only GPT-6.2 Astra and GPT-6.2 Sol, mainly in figures (no results table). The site boards come from Ligo's separate public Cryo-EM leaderboard (27 tasks: 12 map reconstruction and 15 atomic model building, 9 models, stamped updated 2026-12-12; map reward revised), a companion public board whose official pages do not state how it relates to the paper's 100 tasks; it is not the paper's 100-task result. No public task data or evaluation code was found.",
       "access": "No public entry for task data or evaluation code was found: the paper, the paper page and the OpenAI article link none. Ligo’s public data/boards.json is readable and holds each model’s score, components, time and per-task results, but it is not task input data. This site only displays that public board’s aggregate scores."
     }
   },
@@ -2242,11 +2242,11 @@ const BENCH_DETAILS = {
   },
   "dogmabench": {
     "focus": "评估智能体能不能端到端完成跨 DNA、RNA、蛋白质和跨模态复合物的生物分子科研任务。",
-    "scope": "v0.1.0 · 46 项任务 · 15 个模型–框架配置",
+    "scope": "v0.1.0 · 46 项任务 · 16 个模型–框架配置",
     "access": "作者公开官方榜、Apache-2.0 代码与任务规范；上游科学数据集沿用各自条款。本站只展示汇总成绩，不镜像任务包、解答或轨迹。",
     "en": {
       "focus": "Biology · biomolecular research agents across the central dogma (SeekBio)",
-      "scope": "Release v0.1.0 has 46 execution-grounded tasks: DNA 10, RNA 11, protein 12, cross-modal 13, packaged in the Harbor / Terminal-Bench-Science container format. Each task is checked by an offline verifier for scientific accuracy and standalone reproducibility. Site board: 15 model–harness configurations from the official leaderboard data (updated 2026-12-13), ranked by aggregate Pass@1 (tasks passed / 46); Scientific Completion is shown separately and not averaged in. GPT-6.2 Astra + Codex (max) leads with 31/46 (67.39%). The authors' context-window ablations are not on the main board. Code and task specifications are Apache-2.0; upstream scientific datasets keep their own terms. Only aggregate results are indexed.",
+      "scope": "Release v0.1.0 has 46 execution-grounded tasks: DNA 10, RNA 11, protein 12, cross-modal 13, packaged in the Harbor / Terminal-Bench-Science container format. Each task is checked by an offline verifier for scientific accuracy and standalone reproducibility. Site board: 16 model–harness configurations from the official leaderboard data (updated 2026-12-21), ranked by aggregate Pass@1 (tasks passed / 46); Scientific Completion is shown separately and not averaged in. GPT-6.2 Astra + Codex (max) leads with 31/46 (67.39%). The authors' context-window ablations are not on the main board. Code and task specifications are Apache-2.0; upstream scientific datasets keep their own terms. Only aggregate results are indexed.",
       "access": "The official leaderboard and Apache-2.0 code and task specifications are public; upstream scientific datasets keep their own terms. Aggregates only; no task bundles, solutions or trajectories are mirrored."
     }
   },
@@ -2323,21 +2323,21 @@ const BENCH_DETAILS = {
   "autocvindependent": {
     "focus": "应用视觉工程 · 独立开发",
     "scope": "46 项 · 独立开发",
-    "access": "论文公开；作者仓库仍标注代码与基准待发布。",
+    "access": "论文公开；作者仓库 Dec 21 提交含 45 个编号任务目录，论文评分基于 46 项。",
     "en": {
       "focus": "Applied computer vision engineering · includes remote sensing and ecology",
-      "scope": "46 tasks across six domains. Separate Independent Agent and CV Expert tracks. Mean task scores and estimated development spend remain separate. Full task release not yet verified.",
-      "access": "Paper is public; the author repository still lists code and benchmark release as forthcoming."
+      "scope": "46 tasks across six domains. Separate Independent Agent and CV Expert tracks. Mean task scores and estimated development spend remain separate. Dec 21 repository snapshot contains 45 numbered directories (missing #40); paper scores still cover 46.",
+      "access": "Public paper and author repository; Dec 21 snapshot contains 45 numbered task directories, while the paper scores cover 46 tasks."
     }
   },
   "autocvexpert": {
     "focus": "应用视觉工程 · 专家指导",
     "scope": "46 项 · 专家指导",
-    "access": "论文公开；作者仓库仍标注代码与基准待发布。",
+    "access": "论文公开；作者仓库 Dec 21 提交含 45 个编号任务目录，论文评分基于 46 项。",
     "en": {
       "focus": "Applied computer vision engineering · includes remote sensing and ecology",
-      "scope": "46 tasks across six domains. Separate Independent Agent and CV Expert tracks. Mean task scores and estimated development spend remain separate. Full task release not yet verified.",
-      "access": "Paper is public; the author repository still lists code and benchmark release as forthcoming."
+      "scope": "46 tasks across six domains. Separate Independent Agent and CV Expert tracks. Mean task scores and estimated development spend remain separate. Dec 21 repository snapshot contains 45 numbered directories (missing #40); paper scores still cover 46.",
+      "access": "Public paper and author repository; Dec 21 snapshot contains 45 numbered task directories, while the paper scores cover 46 tasks."
     }
   },
   "structreveal": {
@@ -2368,6 +2368,66 @@ const BENCH_DETAILS = {
       "focus": "Physics and engineering · model–tool architectures on text cases",
       "scope": "200 text cases, single run. Table III comparison, not an embodied robotics trial.",
       "access": "Paper and Table III aggregates are public; full runnable set not verified."
+    }
+  },
+  "sciprogramwith": {
+    "focus": "科研软件重建 · 可运行原软件",
+    "scope": "25 个软件 · 6 领域 · 15 个配置",
+    "access": "论文公开；完整任务集与评分器未核实。",
+    "en": {
+      "focus": "Scientific software reconstruction",
+      "scope": "25 products, six domains, 32,708 hidden cases (4,825 independently verified). Table 2 separates original executable access and documentation-only. Product-average case pass, LRR and conditional wrong-answer rate are not full-product reconstruction rates.",
+      "access": "Public paper; task set and scorer not verified."
+    }
+  },
+  "sciprogramwithout": {
+    "focus": "科研软件重建 · 仅文档",
+    "scope": "25 个软件 · 6 领域 · 15 个配置",
+    "access": "论文公开；完整任务集与评分器未核实。",
+    "en": {
+      "focus": "Scientific software reconstruction",
+      "scope": "25 products, six domains, 32,708 hidden cases (4,825 independently verified). Table 2 separates original executable access and documentation-only. Product-average case pass, LRR and conditional wrong-answer rate are not full-product reconstruction rates.",
+      "access": "Public paper; task set and scorer not verified."
+    }
+  },
+  "matmicrofixed": {
+    "focus": "材料显微图像分析 · 固定框架",
+    "scope": "64 项 · 36 样品 · 15 个配置",
+    "access": "作者代码与 HF 数据卡标注 MIT；第三方素材遵循原有条款。",
+    "en": {
+      "focus": "Materials microscopy",
+      "scope": "64 instances from 36 specimens; equal-weight macro average over four groups. Table 2 fixed harness; Table 3 harness comparison.",
+      "access": "Author code and HF dataset card state MIT; third-party assets retain their terms."
+    }
+  },
+  "matmicroharness": {
+    "focus": "材料显微图像分析 · 框架比较",
+    "scope": "64 项 · 36 样品 · 18 个配置",
+    "access": "作者代码与 HF 数据卡标注 MIT；第三方素材遵循原有条款。",
+    "en": {
+      "focus": "Materials microscopy",
+      "scope": "64 instances from 36 specimens; equal-weight macro average over four groups. Table 2 fixed harness; Table 3 harness comparison.",
+      "access": "Author code and HF dataset card state MIT; third-party assets retain their terms."
+    }
+  },
+  "photomechbench": {
+    "focus": "光化学机理推理",
+    "scope": "120 项 · 16 个模型–方法配置",
+    "access": "论文公开，独立的完整数据及代码发布未核实。",
+    "en": {
+      "focus": "Photochemical mechanism reasoning",
+      "scope": "120 human-verified tasks, 16 model–method configurations. Evidence ranking does not establish experimental correctness; unequal budgets.",
+      "access": "Public paper; separate full data and code release not verified."
+    }
+  },
+  "halbench": {
+    "focus": "文献计量与科研检索",
+    "scope": "263 项 · 主表 254 个有匹配项 · 5 个配置",
+    "access": "论文 CC BY-NC-SA 4.0；作者链接在核验时不可用，未确认可运行资产。",
+    "en": {
+      "focus": "Scholarly retrieval and bibliometrics",
+      "scope": "263 questions, 254 match-bearing cases in Table 3; nine no-match cases separate. Claimed code link unavailable at verification.",
+      "access": "Paper CC BY-NC-SA 4.0; claimed repository unavailable at verification, runnable assets not confirmed."
     }
   }
 };
