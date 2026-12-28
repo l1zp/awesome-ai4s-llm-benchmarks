@@ -42,7 +42,7 @@ const SOURCE_MODEL_IDENTITIES = {
   "digitaltycho":{"ChatGPT-6.3-astra + FD-LIJF · max": "GPT-6.3-astra", "fable-5.2 + FD-LIJF · max": "Claude fable-5.2", "ChatGPT-6.2-astra + FD-LIJF · max": "GPT-6.2-astra"},
   "openphysicsfull":{"Fable 5.2 · Claude Code · max": "Claude Fable 5.2", "Opus 5.5 · Claude Code · max": "Claude Opus 5.5", "Sonnet 5.5 · Claude Code · max": "Claude Sonnet 5.5", "Haiku 5.5 · Claude Code · max": "Claude Haiku 5.5", "Hy4 · Claude Code · high": "Hunyuan-4"},
   "openphysicslite":{"Fable 5.2 · Claude Code · max": "Claude Fable 5.2", "Opus 5.5 · Claude Code · max": "Claude Opus 5.5", "Sonnet 5.5 · Claude Code · max": "Claude Sonnet 5.5", "Haiku 5.5 · Claude Code · max": "Claude Haiku 5.5", "Hy4 · Claude Code · high": "Hunyuan-4"},
-  "deltav11":{"HY4 + DSH": "Hunyuan-4"},
+  "delta":{"HY4 + DSH": "Hunyuan-4"},
   "deltat1":{"Nano-Banana-2.1": "Gemini Nano-Banana-2.1", "Nano-Banana-2": "Gemini Nano-Banana-2"},
 
   // Table 2 names the second component as a harness, not the model provider.

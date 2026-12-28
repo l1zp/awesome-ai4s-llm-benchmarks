@@ -2,11 +2,11 @@
 
 // Navigation only. Child boards keep their own scores, metrics and URL fragments.
 const BENCH_SUITES = [
-  {"id": "deltascience", "name": "DeltaScience", "subtitle": ["独立版本与多模态轨道", "Versioned and multimodal tracks"], "groups": [{"id": "v11", "label": ["现行版本", "Current version"], "children": [["deltav11", "v1.1 · 120 项", "v1.1 · 120 tasks"]]}, {"id": "v10", "label": ["历史版本", "Historical version"], "children": [["delta", "v1.0 · 65 项", "v1.0 · 65 tasks"]]}, {"id": "multi", "label": ["多模态", "Multimodal"], "children": [["deltat1", "T1 电镜分割", "T1 SEM segmentation"]]}]},
+  {"id": "deltascience", "name": "DeltaScience", "subtitle": ["科研工作流与独立多模态轨道", "Scientific workflows and distinct multimodal track"], "groups": [{"id": "main", "label": ["科研工作流", "Scientific workflows"], "children": [["delta", "120 项 · v1.1", "120 tasks · v1.1"]]}, {"id": "multi", "label": ["多模态", "Multimodal"], "children": [["deltat1", "T1 电镜分割", "T1 SEM segmentation"]]}]},
   {"id": "statvalidbench", "name": "StatValidBench", "subtitle": ["答案键匹配 · 独立协议", "Categorical key-match · separate protocols"], "groups": [{"id": "comparisons", "label": ["框架比较", "Scaffold comparison"], "children": [["statvalidsim", "模拟题", "Simulation"], ["statvalidpublic", "公开数据", "Public data"]]}, {"id": "paired", "label": ["六模型配对", "Six-model paired study"], "children": [["statvalidpaired", "72 模拟题", "72 simulation tasks"]]}]},
   {"id": "airbench", "name": "AIRBench", "subtitle": ["科研评审偏差", "Scientific peer-review bias"], "groups": [{"id": "rewrite", "label": ["改写类型", "Rewrite condition"], "children": [["airneutral", "中性改写", "Neutral rewrite"], ["airaccept", "接收导向", "Acceptance-oriented"]]}]},
   {"id": "openphysicsbench", "name": "OpenPhysics-Bench", "subtitle": ["物理研究进展", "Physics research progress"], "groups": [{"id": "split", "label": ["测试集", "Test split"], "children": [["openphysicsfull", "Full · 50 项", "Full · 50 tasks"], ["openphysicslite", "Lite · 20 项", "Lite · 20 tasks"]]}]},
-  {"id": "frontierphysics-suite", "name": "FrontierPhysics", "subtitle": ["论文与作者审核榜", "Paper and audited leaderboard"], "groups": [{"id": "audit", "label": ["作者审核榜", "Audited board"], "children": [["frontierphysicsaudit", "34 配置", "34 configurations"]]}, {"id": "paper", "label": ["论文历史", "Paper history"], "children": [["frontierphysics", "26 配置", "26 configurations"]]}]},
+
 
   {
     id:'mutabench', name:'MutaBench',

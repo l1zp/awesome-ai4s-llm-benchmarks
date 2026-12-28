@@ -11,13 +11,13 @@ const BENCH_DETAILS = {
     }
   },
   "delta": {
-    "focus": "给科研智能体一项实际工作和交付要求，检查最终结果，不只看问答正确率。",
-    "scope": "平台 v1.0 的报告使用 65 项私有任务，覆盖 7 类学科；每项任务运行 5 次。",
-    "access": "报告与平台代码公开，完整 65 项评测任务不公开。",
+    "focus": "科研工作流 · v1.1",
+    "scope": "120 私有题（65+55）×5 · 13 配置",
+    "access": "120 道主任务仍私有；少数退役示例公开。本站只展示官方汇总成绩。",
     "en": {
       "focus": "Scientific agent workflows and deliverables",
-      "scope": "v1.0: 65 private tasks. v1.1: 120 private tasks (65 original + 55 new), 13 configurations, five trials per task; 88 task families, eight disciplines. Separate T1 SEM segmentation track: 400 images, 145,000+ particle annotations. Historical v1.0 stays separate.",
-      "access": ""
+      "scope": "v1.0: 65 private tasks. v1.1: 120 private tasks (65 original + 55 new), 13 configurations, five trials per task; 88 task families, eight disciplines. Separate T1 SEM segmentation track: 400 images, 145,000+ particle annotations. Interactive board shows only v1.1; historical references remain documented.",
+      "access": "All 120 main tasks remain private; a small number of retired examples are public. Aggregate scores only."
     }
   },
   "sciexam": {
@@ -871,13 +871,13 @@ const BENCH_DETAILS = {
     }
   },
   "frontierphysics": {
-    "focus": "评估智能体端到端完成真实物理科研任务的能力。",
-    "scope": "42 位物理学者依据自己的研究编写的 56 项任务，覆盖理论、计算与实验物理 9 个领域；本页为 26 种模型配置。",
-    "access": "",
+    "focus": "端到端物理科研 · 审核榜",
+    "scope": "56 项 · 34 配置 · 2026-12-02",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
     "en": {
       "focus": "Evaluating Agents for End-to-End Physics Research",
-      "scope": "56 tasks by 42 physicists; paper 26 configurations, audited 2026-12-02 board 34, independent 54-task AA protocol distinct. Infrastructure-invalid trials excluded; candidate failures scored.",
-      "access": ""
+      "scope": "56 tasks by 42 physicists; paper 26 configurations, latest audited 2026-12-02 board 34 (displayed instead of the older version), independent 54-task AA protocol distinct. Infrastructure-invalid trials excluded; candidate failures scored.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
     }
   },
   "prlbench": {
@@ -2540,23 +2540,13 @@ const BENCH_DETAILS = {
       "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
     }
   },
-  "deltav11": {
-    "focus": "科研工作流 · v1.1",
-    "scope": "120 私有题（65+55）×5 · 13 配置",
-    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
-    "en": {
-      "focus": "Scientific agent workflows and deliverables",
-      "scope": "v1.0: 65 private tasks. v1.1: 120 private tasks (65 original + 55 new), 13 configurations, five trials per task; 88 task families, eight disciplines. Separate T1 SEM segmentation track: 400 images, 145,000+ particle annotations. Historical v1.0 stays separate.",
-      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
-    }
-  },
   "deltat1": {
     "focus": "科学图像 · 电镜颗粒实例分割",
     "scope": "400 SEM 图 · 145,000+ 颗粒 · 7 图像模型",
     "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
     "en": {
       "focus": "Scientific agent workflows and deliverables",
-      "scope": "v1.0: 65 private tasks. v1.1: 120 private tasks (65 original + 55 new), 13 configurations, five trials per task; 88 task families, eight disciplines. Separate T1 SEM segmentation track: 400 images, 145,000+ particle annotations. Historical v1.0 stays separate.",
+      "scope": "v1.0: 65 private tasks. v1.1: 120 private tasks (65 original + 55 new), 13 configurations, five trials per task; 88 task families, eight disciplines. Separate T1 SEM segmentation track: 400 images, 145,000+ particle annotations. Interactive board shows only v1.1; historical references remain documented.",
       "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
     }
   },
@@ -2587,16 +2577,6 @@ const BENCH_DETAILS = {
     "en": {
       "focus": "Agentic scientific capabilities plus end-to-end research",
       "scope": "Full v1 and independently versioned public release are distinct. Public-v0.16.0 has 26 tasks/solver environments, 12 local graders, six model baselines with unequal coverage; public-v0.13.0 had 36 tasks. Do not mix with full v1.",
-      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
-    }
-  },
-  "frontierphysicsaudit": {
-    "focus": "端到端物理科研 · 审核榜",
-    "scope": "56 项 · 34 配置 · 2026-12-02",
-    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
-    "en": {
-      "focus": "Evaluating Agents for End-to-End Physics Research",
-      "scope": "56 tasks by 42 physicists; paper 26 configurations, audited 2026-12-02 board 34, independent 54-task AA protocol distinct. Infrastructure-invalid trials excluded; candidate failures scored.",
       "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
     }
   }

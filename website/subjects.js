@@ -28,12 +28,10 @@ const SUBJECT_TAGS = {
 "statvalidsim":"general math computing",
 "statvalidpublic":"general math computing",
 "statvalidpaired":"general math computing",
-"deltav11":"general",
 "deltat1":"materials",
 "openphysicsfull":"physics",
 "openphysicslite":"physics",
 "slepublic":"general",
-"frontierphysicsaudit":"physics",
 
   sciprogramwith:"general computing",
   sciprogramwithout:"general computing",

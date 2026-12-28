@@ -9,7 +9,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | Benchmark and track | Leading reported entry in this view | Metric |
 | --- | --- | --- |
 | FantasticML · AI for Science, 6 tasks | Claude Fable 5.2, **15.8** | Mean task score / 100 |
-| DeltaScience v1.0 · 65 tasks | GPT-6.2 Astra + Codex, **61.3** | Five-run continuous mean / 100 |
+| DeltaScience v1.1 · 120 tasks | GPT-6.3 Astra + Codex, **57.8** | Five-run continuous mean / 100 |
 | SCI-AGENT-EXAM · 120 tasks | GPT-6 Astra (Claude Code), **80.9** | Combined task score / 100 |
 | STEMBench120 · 120 tasks, 11 configurations | GPT-6 Astra xhigh (Codex), **2.809**; API leader: Muse Wonder, **2.683** | Full-run mean progress / 4 |
 | RxnExBench · 266 figures, strict C3 | Gemini 3.1 Pro, **8.86%** | Standard-inference F1, not accuracy |
@@ -100,7 +100,7 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | ABench-Physics · 论文 v1 主表 · 15 个 LLM · Phy_A 400 题 + Phy_B 100 题动态集 | Gemini2.5-pro-reasoning, **43.0%** | Phy_A 准确率 (%) |
 | MicroVQA · 论文 v1 主表 · 19 个 MLLM · 1,042 道显微图像选择题 | o1, **52.8%** | 总体 (%) |
 | PhysElite · 论文 v5 主表 · 18 个模型 · 中英评测平均 | Grok-4.2, **33.7%** | 答案准确率 (%) |
-| FrontierPhysics · 论文 v1 · 56 项任务 × 3 次试验 · 26 种模型配置 | Claude Opus 5.5, **27.4%** | Pass@1 (%) |
+| FrontierPhysics · Author audited board | Claude Fable 5.2 · Claude Code, **33.3%** | Overall Pass@1 (%) |
 | PRL-Bench · 论文 v1 · 6 个前沿 LLM · 5 个物理方向 | Gemini-3.1-Pro, **44.27** | 总体（Global） (/ 100) |
 | SciCUEval · 论文 v1 · 18 个 LLM · 10 个子数据集（材料、核数据、分子、蛋白、知识图谱、文本） | DeepSeek-R1, **69.72%** | 总体 (%) |
 | AtmosSci-Bench · 论文 v3 · MCQ10 选择题集 · 26 个 LLM（指令 / 推理 / 数学 / 领域模型） | GPT-o3-mini, **89.10%** | 总体准确率 (%) |
@@ -251,12 +251,10 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | StatValidBench · Simulation | GPT-5 mini · StatValidAgent, **97.22** | 答案键匹配率 (%) |
 | StatValidBench · Public data | Claude Opus 4.7 · StatValidAgent, **95.00** | 答案键匹配率 (%) |
 | StatValidBench · Paired six-model study | GPT-5 mini · StatValidAgent, **97.22** | 答案键匹配率 (%) |
-| DeltaScience · v1.1 | GPT-6.3 Astra + Codex, **57.8** | 120 题均分 (/ 100) |
 | DeltaScience · T1 SEM segmentation | Nano-Banana-2.1, **28.16** | Instance 100×AP50:95 (/ 100) |
 | OpenPhysics-Bench · Full | GPT-6.3 Astra · Codex CLI 0.177.3 · persistent, **54.51** | 平均分 (/ 100) |
 | OpenPhysics-Bench · Lite | GPT-6.3 Astra · Codex CLI 0.177.3 · persistent, **64.76** | 平均分 (/ 100) |
 | Science's Last Exam · Public v0.16.0 | Claude Opus 5.6, **29.79** | 平均得分 (%) |
-| FrontierPhysics · Audited leaderboard | Claude Fable 5.2 · Claude Code, **33.3** | Overall Pass@1 (%) |
 <!-- AUTO-GLANCE:END -->
 
 ## FantasticML · AI for Science
@@ -273,23 +271,27 @@ A reader-friendly index of **author-reported results**, not an independent rerun
 | 6 | Kimi K3.1 Pro | 12.9 |
 | 7 | Qwen4-Max | 11.0 |
 
-## DeltaScience v1.0
+## DeltaScience · v1.1
 
-[Technical report v2, Table 5](https://arxiv.org/html/2611.35868v2) · 65 private tasks, five independent trials per task and configuration. Ordered by mean continuous score. The last two columns distinguish passing a task **at least once** from passing it **every time** across the five trials.
+[官方固定 README · 2026-12-24](https://github.com/deepmodeling/DeltaScience/blob/4975fc25384ce4c4ca32a5714f651d7a7a431007/README.md) · 120 私有题（65+55）×5 · 13 配置 · sorted by **120 题均分** (higher is better).
 
-| Rank | Model + harness | Mean / 100 | 95% task-bootstrap CI | Pass ≥1/5 | Pass 5/5 |
-| ---: | --- | ---: | --- | ---: | ---: |
-| 1 | GPT-6.2 Astra + Codex | 61.3 | 51.3–70.6 | 60.0% | 49.2% |
-| 2 | GPT-6.2 Sol + Codex | 56.0 | 46.8–65.1 | 53.8% | 36.9% |
-| 3 | Qwen4-Max + Qoder | 44.0 | 35.1–52.8 | 49.2% | 20.0% |
-| 4 | Kimi K3.1 Pro + Kimi Code | 40.5 | 32.1–48.8 | 50.8% | 15.4% |
-| 5 | HY4 + DSH | 38.3 | 30.0–46.9 | 44.6% | 10.8% |
-| 6 | DeepSeek V4.1 Flash 1017 + DSH | 32.3 | 25.1–39.9 | 40.0% | 4.6% |
-| 7 | HY4 + CodeBuddy | 27.3 | 20.5–34.8 | 29.2% | 4.6% |
-| 8 | GLM 5.3 + ZCode | 23.9 | 17.5–30.5 | 36.9% | 3.1% |
-| 9 | HY4 Flash + CodeBuddy | 22.2 | 16.5–28.4 | 21.5% | 1.5% |
-| 10 | MiMo V2.6 Pro + MiMo Code | 20.5 | 14.2–27.1 | 26.2% | 4.6% |
-| 11 | Doubao Seed 2.1 Pro + TRAE | 19.8 | 14.1–26.1 | 24.6% | 1.5% |
+> 题级五次均分再宏平均；95% CI 为 task bootstrap，原65/新55子集分单列。超时、拒绝、框架错误为零。作者称 7,700+ 计分运行。缓存成本为每题中位美元，低值优。当前只展示 v1.1；旧版本留在来源记录。
+
+| Rank | Model / system | 120 题均分 (/ 100) | 原65题均分 (/ 100) | 新55题均分 (/ 100) | Pass@1 (%) | Pass@5 (%) | 5 次全通过 (%) | 缓存成本中位数 (USD) |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | GPT-6.3 Astra + Codex | 57.8 ([50.2, 65.5]) | 64.6 | 49.8 | 57.0 | 65.0 | 50.0 | 10.94 |
+| 2 | GPT-6.2 Astra + Codex | 52.9 ([45.6, 60.3]) | 61.3 | 43.0 | 49.8 | 59.2 | 40.0 | 7.19 |
+| 3 | GPT-6.2 Sol + Codex | 47.0 ([39.8, 54.1]) | 56.0 | 36.4 | 41.9 | 51.7 | 32.5 | 1.99 |
+| 4 | Kimi K3.2 Flash + Kimi Code | 38.4 ([31.6, 45.3]) | 50.4 | 24.3 | 35.8 | 51.7 | 22.5 | 1.75 |
+| 5 | DeepSeek V4.1 Flash 1214 + DSH | 32.5 ([26.1, 39.2]) | 45.2 | 17.5 | 27.8 | 43.3 | 15.0 | 0.60 |
+| 6 | Qwen4-Max + Qoder | 30.3 ([24.1, 36.9]) | 44.0 | 14.2 | 24.0 | 39.2 | 12.5 | 3.96 |
+| 7 | Kimi K3.1 Pro + Kimi Code | 30.2 ([24.2, 36.4]) | 40.5 | 17.9 | 23.8 | 40.0 | 11.7 | 9.42 |
+| 8 | HY4 + DSH | 27.9 ([21.9, 34.0]) | 38.3 | 15.6 | 20.2 | 38.3 | 9.2 | 1.42 |
+| 9 | GLM 5.4 + ZCode | 27.8 ([22.0, 33.8]) | 40.3 | 13.0 | 24.2 | 40.8 | 10.0 | 10.66 |
+| 10 | Coze 2.2 Turbo + TRAE | 27.4 ([22.0, 33.0]) | 36.7 | 16.4 | 23.3 | 39.2 | 7.5 | 1.76 |
+| 11 | Doubao Seed 2.2 Turbo + TRAE | 18.7 ([14.2, 23.8]) | 27.4 | 8.5 | 14.8 | 30.0 | 4.2 | 1.31 |
+| 12 | MiMo V2.6 Pro + MiMo Code | 12.9 ([9.2, 17.1]) | 20.5 | 4.0 | 6.5 | 14.2 | 2.5 | 1.09 |
+| 13 | Doubao Seed 2.1 Pro + TRAE | 12.4 ([8.8, 16.2]) | 19.8 | 3.6 | 6.8 | 18.3 | 0.8 | 4.65 |
 
 ## SCI-AGENT-EXAM
 
@@ -2415,38 +2417,46 @@ Each table below is copied from the official paper table, leaderboard or page li
 
 ### FrontierPhysics
 
-[论文 v1 · 表 tab:ci-main-results（LaTeX 源码）](https://arxiv.org/abs/2611.06910v1) · 论文 v1 · 56 项任务 × 3 次试验 · 26 种模型配置 · sorted by **Pass@1** (higher is better).
+[官方作者审核榜](https://www.benchflow.ai/frontierphysics#leaderboard) · 56 项 · 34 配置 · 2026-12-02 · sorted by **Overall Pass@1** (higher is better).
 
-> 数值由脚本从 arXiv v1 LaTeX 源码表 tab:ci-main-results 解析。任务由 42 位物理学者依据自己的研究编写，覆盖理论、计算与实验物理 9 个领域；每个模型在智能体框架中对每项任务运行 3 次，无有效结果计为失败。Pass@1 为 3 次试验的平均通过率，Pass@3 为至少一次通过的任务占比；数值下方为论文按任务自助抽样（10,000 次）得到的 95% 置信区间。后两列为 56 项任务中 3/3 通过与至少 1 次通过的任务数。默认使用最高推理强度，GPT 模型另报 xhigh 档；论文注明 GPT-6 Astra (max/xhigh) 与 GPT-6.1 Sol 与第一名 Claude Opus 5.5 在统计上不可区分。另有 Score 与确定性通过率仅以图表形式给出，未收录。
+> 34 配置，原 26 个 Overall 与论文一致，新榜覆盖旧版本；运行按同一审核规则，因模型资源不足失败计失败，基础设施错误排除。仅此榜已核实 Overall 与近似 95% 区间；不补猜未核实分项，不与 54 题 AA 评分混合。
 
-| Rank | Model / system | Pass@1 % | Pass@3 % | 3/3 通过任务数 (tasks) | ≥1/3 通过任务数 (tasks) |
-| ---: | --- | ---: | ---: | ---: | ---: |
-| 1 | Claude Opus 5.5 | 27.4 | 44.6 | 8 | 25 |
-| 2 | GPT-6 Astra (max) | 23.2 | 30.4 | 9 | 17 |
-| 3 | GPT-6.1 Sol | 19.6 | 30.4 | 6 | 17 |
-| 4 | GPT-6 Astra (xhigh) | 19.6 | 30.4 | 4 | 17 |
-| 5 | GPT-6.1 Terra | 14.3 | 21.4 | 4 | 12 |
-| 6 | GPT-6 Sol | 14.3 | 28.6 | 2 | 16 |
-| 7 | Claude Fable 5.1 | 11.3 | 21.4 | 3 | 12 |
-| 8 | Claude Opus 5 | 9.5 | 17.9 | 1 | 10 |
-| 9 | Gemini 4 Argon | 8.3 | 17.9 | 1 | 10 |
-| 10 | GPT-5.6 Sol (max) | 7.1 | 12.5 | 2 | 7 |
-| 11 | Kimi K3.1 Pro | 6.5 | 12.5 | 1 | 7 |
-| 12 | Grok 4.7 | 4.2 | 10.7 | 0 | 6 |
-| 12 | Claude Haiku 5.5 | 4.2 | 10.7 | 0 | 6 |
-| 12 | GPT-5.6 Sol (xhigh) | 4.2 | 8.9 | 0 | 5 |
-| 12 | GLM-5.3 | 4.2 | 8.9 | 0 | 5 |
-| 16 | GPT-5.6 Luna (max) | 3.6 | 3.6 | 2 | 2 |
-| 17 | GPT-5.6 Terra (max) | 3.6 | 7.1 | 1 | 4 |
-| 17 | DeepSeek V4.1 Flash | 3.6 | 5.4 | 1 | 3 |
-| 19 | Grok 4.6 | 2.4 | 3.6 | 1 | 2 |
-| 20 | Kimi K3 | 2.4 | 5.4 | 0 | 3 |
-| 21 | GPT-5.6 Luna (xhigh) | 1.8 | 3.6 | 0 | 2 |
-| 22 | MiMo V2.6 Pro | 1.2 | 3.6 | 0 | 2 |
-| 22 | GPT-5.6 Terra (xhigh) | 1.2 | 1.8 | 0 | 1 |
-| 24 | DeepSeek V4 Pro | 0.6 | 1.8 | 0 | 1 |
-| 25 | Gemini 3.8 Flash | 0.0 | 0.0 | 0 | 0 |
-| 25 | Mistral Large 4 | 0.0 | 0.0 | 0 | 0 |
+| Rank | Model / system | Overall Pass@1 (%) |
+| ---: | --- | ---: |
+| 1 | Claude Fable 5.2 · Claude Code | 33.3 (±7.1 (95% CI)) |
+| 2 | Claude Opus 5.5 · Claude Code | 27.4 (±6.7 (95% CI)) |
+| 2 | Claude Sonnet 5.5 · Claude Code | 27.4 (±6.7 (95% CI)) |
+| 4 | GPT-6.2 Astra · Codex | 26.8 (±6.7 (95% CI)) |
+| 5 | Gemini 4 Neon · Antigravity | 23.2 (±6.4 (95% CI)) |
+| 5 | GPT-6 Astra (max) · Codex | 23.2 (±6.4 (95% CI)) |
+| 7 | GPT-6.2 Sol · Codex | 21.4 (±6.2 (95% CI)) |
+| 8 | GPT-6 Astra (xhigh) · Codex | 19.6 (±6.0 (95% CI)) |
+| 8 | GPT-6.1 Sol · Codex | 19.6 (±6.0 (95% CI)) |
+| 10 | Gemini 4 Carbon · Antigravity | 19.0 (±5.9 (95% CI)) |
+| 11 | GPT-6.1 Terra · Codex | 14.3 (±5.3 (95% CI)) |
+| 11 | GPT-6 Sol · Codex | 14.3 (±5.3 (95% CI)) |
+| 13 | Claude Fable 5.1 · Claude Code | 11.3 (±4.8 (95% CI)) |
+| 14 | Muse Wonder Full · Muse Code | 10.1 (±4.6 (95% CI)) |
+| 15 | Claude Opus 5 · Claude Code | 9.5 (±4.4 (95% CI)) |
+| 16 | Gemini 4 Argon · Antigravity | 8.3 (±4.2 (95% CI)) |
+| 17 | GPT-5.6 Sol (max) · Codex | 7.1 (±3.9 (95% CI)) |
+| 18 | Kimi K3.1 Pro · Claude Code | 6.5 (±3.7 (95% CI)) |
+| 19 | Grok 4.7 · Grok Build | 4.2 (±3.0 (95% CI)) |
+| 19 | Claude Haiku 5.5 · Claude Code | 4.2 (±3.0 (95% CI)) |
+| 19 | GPT-5.6 Sol (xhigh) · Codex | 4.2 (±3.0 (95% CI)) |
+| 19 | GLM-5.3 · Claude Code | 4.2 (±3.0 (95% CI)) |
+| 23 | GPT-5.6 Terra (max) · Codex | 3.6 (±2.8 (95% CI)) |
+| 23 | GPT-5.6 Luna (max) · Codex | 3.6 (±2.8 (95% CI)) |
+| 23 | DeepSeek V4.1 Flash · Claude Code | 3.6 (±2.8 (95% CI)) |
+| 26 | Inkling 2 Small · Claude Code | 3.0 (±2.6 (95% CI)) |
+| 27 | Kimi K3 · Claude Code | 2.4 (±2.3 (95% CI)) |
+| 27 | Grok 4.6 · Grok Build | 2.4 (±2.3 (95% CI)) |
+| 29 | GPT-5.6 Luna (xhigh) · Codex | 1.8 (±2.0 (95% CI)) |
+| 30 | MiMo V2.6 Pro · Claude Code | 1.2 (±1.6 (95% CI)) |
+| 30 | GPT-5.6 Terra (xhigh) · Codex | 1.2 (±1.6 (95% CI)) |
+| 32 | DeepSeek V4 Pro · Claude Code | 0.6 (±1.2 (95% CI)) |
+| 33 | Gemini 3.8 Flash · Antigravity | 0.0 (±0.0 (95% CI)) |
+| 33 | Mistral Large 4 · Claude Code | 0.0 (±0.0 (95% CI)) |
 
 ### PRL-Bench
 
@@ -6331,28 +6341,6 @@ Each table below is copied from the official paper table, leaderboard or page li
 | 11 | GPT-4o mini · StatValidAgent | 47.22 (34/72) | 34 |
 | 12 | GPT-4o mini · Generic Agent | 41.67 (30/72) | 30 |
 
-### DeltaScience · v1.1
-
-[官方固定 README · 2026-12-24](https://github.com/deepmodeling/DeltaScience/blob/4975fc25384ce4c4ca32a5714f651d7a7a431007/README.md) · 120 私有题（65+55）×5 · 13 配置 · sorted by **120 题均分** (higher is better).
-
-> 题级五次均分再宏平均；95% CI 为 task bootstrap，原65/新55子集分单列。超时、拒绝、框架错误为零。作者称 7,700+ 计分运行。缓存成本为每题中位美元，低值优。v1.0 历史保留。
-
-| Rank | Model / system | 120 题均分 (/ 100) | 原65题均分 (/ 100) | 新55题均分 (/ 100) | Pass@1 (%) | Pass@5 (%) | 5 次全通过 (%) | 缓存成本中位数 (USD) |
-| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | GPT-6.3 Astra + Codex | 57.8 ([50.2, 65.5]) | 64.6 | 49.8 | 57.0 | 65.0 | 50.0 | 10.94 |
-| 2 | GPT-6.2 Astra + Codex | 52.9 ([45.6, 60.3]) | 61.3 | 43.0 | 49.8 | 59.2 | 40.0 | 7.19 |
-| 3 | GPT-6.2 Sol + Codex | 47.0 ([39.8, 54.1]) | 56.0 | 36.4 | 41.9 | 51.7 | 32.5 | 1.99 |
-| 4 | Kimi K3.2 Flash + Kimi Code | 38.4 ([31.6, 45.3]) | 50.4 | 24.3 | 35.8 | 51.7 | 22.5 | 1.75 |
-| 5 | DeepSeek V4.1 Flash 1214 + DSH | 32.5 ([26.1, 39.2]) | 45.2 | 17.5 | 27.8 | 43.3 | 15.0 | 0.60 |
-| 6 | Qwen4-Max + Qoder | 30.3 ([24.1, 36.9]) | 44.0 | 14.2 | 24.0 | 39.2 | 12.5 | 3.96 |
-| 7 | Kimi K3.1 Pro + Kimi Code | 30.2 ([24.2, 36.4]) | 40.5 | 17.9 | 23.8 | 40.0 | 11.7 | 9.42 |
-| 8 | HY4 + DSH | 27.9 ([21.9, 34.0]) | 38.3 | 15.6 | 20.2 | 38.3 | 9.2 | 1.42 |
-| 9 | GLM 5.4 + ZCode | 27.8 ([22.0, 33.8]) | 40.3 | 13.0 | 24.2 | 40.8 | 10.0 | 10.66 |
-| 10 | Coze 2.2 Turbo + TRAE | 27.4 ([22.0, 33.0]) | 36.7 | 16.4 | 23.3 | 39.2 | 7.5 | 1.76 |
-| 11 | Doubao Seed 2.2 Turbo + TRAE | 18.7 ([14.2, 23.8]) | 27.4 | 8.5 | 14.8 | 30.0 | 4.2 | 1.31 |
-| 12 | MiMo V2.6 Pro + MiMo Code | 12.9 ([9.2, 17.1]) | 20.5 | 4.0 | 6.5 | 14.2 | 2.5 | 1.09 |
-| 13 | Doubao Seed 2.1 Pro + TRAE | 12.4 ([8.8, 16.2]) | 19.8 | 3.6 | 6.8 | 18.3 | 0.8 | 4.65 |
-
 ### DeltaScience · T1 SEM segmentation
 
 [官方固定 README · 2026-12-24](https://github.com/deepmodeling/DeltaScience/blob/4975fc25384ce4c4ca32a5714f651d7a7a431007/README.md) · 400 SEM 图 · 145,000+ 颗粒 · 7 图像模型 · sorted by **Instance 100×AP50:95** (higher is better).
@@ -6457,49 +6445,6 @@ Each table below is copied from the official paper table, leaderboard or page li
 | — | Kimi K3.2 Flash | 15.69 (15 tasks) | 6.67 (1/15) | 1 | 15 |
 | — | DeepSeek V4.1 Flash 1214 | 7.53 (22 tasks) | 4.55 (1/22) | 1 | 22 |
 | — | GLM-5.4 | 2.78 (21 tasks) | 0.00 (0/21) | 0 | 21 |
-
-### FrontierPhysics · Audited leaderboard
-
-[官方作者审核榜](https://www.benchflow.ai/frontierphysics#leaderboard) · 56 项 · 34 配置 · 2026-12-02 · sorted by **Overall Pass@1** (higher is better).
-
-> 34 配置，原 26 个 Overall 与论文一致；运行按同一审核规则，因模型资源不足失败计失败，基础设施错误排除。仅此榜已核实 Overall 与近似 95% 区间；不补猜未核实分项，不与 54 题 AA 评分混合。
-
-| Rank | Model / system | Overall Pass@1 (%) |
-| ---: | --- | ---: |
-| 1 | Claude Fable 5.2 · Claude Code | 33.3 (±7.1 (95% CI)) |
-| 2 | Claude Opus 5.5 · Claude Code | 27.4 (±6.7 (95% CI)) |
-| 2 | Claude Sonnet 5.5 · Claude Code | 27.4 (±6.7 (95% CI)) |
-| 4 | GPT-6.2 Astra · Codex | 26.8 (±6.7 (95% CI)) |
-| 5 | Gemini 4 Neon · Antigravity | 23.2 (±6.4 (95% CI)) |
-| 5 | GPT-6 Astra (max) · Codex | 23.2 (±6.4 (95% CI)) |
-| 7 | GPT-6.2 Sol · Codex | 21.4 (±6.2 (95% CI)) |
-| 8 | GPT-6 Astra (xhigh) · Codex | 19.6 (±6.0 (95% CI)) |
-| 8 | GPT-6.1 Sol · Codex | 19.6 (±6.0 (95% CI)) |
-| 10 | Gemini 4 Carbon · Antigravity | 19.0 (±5.9 (95% CI)) |
-| 11 | GPT-6.1 Terra · Codex | 14.3 (±5.3 (95% CI)) |
-| 11 | GPT-6 Sol · Codex | 14.3 (±5.3 (95% CI)) |
-| 13 | Claude Fable 5.1 · Claude Code | 11.3 (±4.8 (95% CI)) |
-| 14 | Muse Wonder Full · Muse Code | 10.1 (±4.6 (95% CI)) |
-| 15 | Claude Opus 5 · Claude Code | 9.5 (±4.4 (95% CI)) |
-| 16 | Gemini 4 Argon · Antigravity | 8.3 (±4.2 (95% CI)) |
-| 17 | GPT-5.6 Sol (max) · Codex | 7.1 (±3.9 (95% CI)) |
-| 18 | Kimi K3.1 Pro · Claude Code | 6.5 (±3.7 (95% CI)) |
-| 19 | Grok 4.7 · Grok Build | 4.2 (±3.0 (95% CI)) |
-| 19 | Claude Haiku 5.5 · Claude Code | 4.2 (±3.0 (95% CI)) |
-| 19 | GPT-5.6 Sol (xhigh) · Codex | 4.2 (±3.0 (95% CI)) |
-| 19 | GLM-5.3 · Claude Code | 4.2 (±3.0 (95% CI)) |
-| 23 | GPT-5.6 Terra (max) · Codex | 3.6 (±2.8 (95% CI)) |
-| 23 | GPT-5.6 Luna (max) · Codex | 3.6 (±2.8 (95% CI)) |
-| 23 | DeepSeek V4.1 Flash · Claude Code | 3.6 (±2.8 (95% CI)) |
-| 26 | Inkling 2 Small · Claude Code | 3.0 (±2.6 (95% CI)) |
-| 27 | Kimi K3 · Claude Code | 2.4 (±2.3 (95% CI)) |
-| 27 | Grok 4.6 · Grok Build | 2.4 (±2.3 (95% CI)) |
-| 29 | GPT-5.6 Luna (xhigh) · Codex | 1.8 (±2.0 (95% CI)) |
-| 30 | MiMo V2.6 Pro · Claude Code | 1.2 (±1.6 (95% CI)) |
-| 30 | GPT-5.6 Terra (xhigh) · Codex | 1.2 (±1.6 (95% CI)) |
-| 32 | DeepSeek V4 Pro · Claude Code | 0.6 (±1.2 (95% CI)) |
-| 33 | Gemini 3.8 Flash · Antigravity | 0.0 (±0.0 (95% CI)) |
-| 33 | Mistral Large 4 · Claude Code | 0.0 (±0.0 (95% CI)) |
 
 <!-- AUTO-LEADERBOARDS:END -->
 

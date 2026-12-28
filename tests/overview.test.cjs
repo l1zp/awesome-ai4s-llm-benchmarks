@@ -453,7 +453,7 @@ test('jump to results keeps a shareable benchmark fragment including on default 
   home.el('jump-results').on.click({preventDefault(){}});
   assert.equal(home.hash(),'#rxn');
   assert.equal(home.el('hero-catalogue-count').textContent,'231');
-  assert.match(home.el('hero-score-count').textContent,/260/);
+  assert.match(home.el('hero-score-count').textContent,/258/);
 });
 
 
@@ -791,8 +791,8 @@ test('SeeChem ranks whole-suite strict accuracy over 5,421 items for 13 configur
 });
 
 test('December intake adds seven searchable entries with independent score views',()=>{
-  assert.equal(scores.length,260);
-  assert.equal(new Set(scores.map(b=>b.id)).size,260);
+  assert.equal(scores.length,258);
+  assert.equal(new Set(scores.map(b=>b.id)).size,258);
   for(const [suite,ids] of Object.entries({
     matscout:['matscoutextraction','matscoutretrieval'],
     kcp:['kcpacid','kcp1hop','kcp2hop','kcp3hop'],
@@ -994,19 +994,19 @@ test('December 28 intake preserves source cohorts, denominators and distinct ver
   assert.equal(get('statvalidsim').rows.length,16);
   assert.equal(get('statvalidpublic').rows.length,16);
   assert.equal(get('statvalidpaired').rows.length,12);
-  assert.equal(get('delta').rows.length,11);
-  assert.equal(get('deltav11').rows.length,13);
-  assert.equal(get('deltav11').lower[6],true);
-  assert.equal(suiteCardId('delta'),suiteCardId('deltav11'));
-  assert.equal(suiteCardId('deltat1'),suiteCardId('deltav11'));
+  assert.equal(get('delta').rows.length,13);
+  assert.equal(get('delta').lower[6],true);
+  assert.ok(!get('deltav11'));
+  assert.equal(suiteCardId('deltat1'),suiteCardId('delta'));
+  assert.equal(BENCH_SUITES.find(s=>s.id===suiteCardId('delta')).groups.length,2);
   assert.equal(get('openphysicsfull').rows.length,27);
   assert.equal(get('openphysicslite').rows.length,27);
   assert.ok(get('slepublic').groups.some(g=>g.key==='partial'&&!g.ranked));
-  assert.equal(get('frontierphysicsaudit').rows.length,34);
-  assert.equal(get('frontierphysics').rows.length,26);
+  assert.ok(!get('frontierphysicsaudit'));
+  assert.equal(get('frontierphysics').rows.length,34);
   assert.ok(!scores.some(b=>/omniparse|tabulus|egsciqa|botbench/.test(b.id)));
   for(const lang of ['zh','en']){
-    for(const [id,pattern] of [['deltav11',/57\.8/],['openphysicsfull',/54\.51/],['statvalidpublic',/95\.00/],['digitaltycho',/87\.4539/],['airneutral',/GLM-5.2/],['slepublic',/Claude Opus 5.6/]]){
+    for(const [id,pattern] of [['delta',/57\.8/],['openphysicsfull',/54\.51/],['statvalidpublic',/95\.00/],['digitaltycho',/87\.4539/],['airneutral',/GLM-5.2/],['slepublic',/Claude Opus 5.6/]]){
       const {el}=page('#'+id,'?lang='+lang);
       assert.match(flat(el('rows')),pattern);
       if(lang==='en')assert.doesNotMatch(flat(el('track-scope'))+flat(el('note'))+flat(el('head')),/[\u4e00-\u9fff]/);
