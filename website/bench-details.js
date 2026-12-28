@@ -16,7 +16,7 @@ const BENCH_DETAILS = {
     "access": "报告与平台代码公开，完整 65 项评测任务不公开。",
     "en": {
       "focus": "Scientific agent workflows and deliverables",
-      "scope": "Platform v1.0 evaluates 65 private tasks across seven discipline groups. The report and platform are public; the evaluation tasks are not.",
+      "scope": "v1.0: 65 private tasks. v1.1: 120 private tasks (65 original + 55 new), 13 configurations, five trials per task; 88 task families, eight disciplines. Separate T1 SEM segmentation track: 400 images, 145,000+ particle annotations. Historical v1.0 stays separate.",
       "access": ""
     }
   },
@@ -76,7 +76,7 @@ const BENCH_DETAILS = {
     "access": "作者开放代码及数据。不要把全题库总数直接当作所有榜单结果的评测分母。",
     "en": {
       "focus": "Research-level scientific coding",
-      "scope": "80 main problems decomposed into 338 subproblems across 16 subfields in physics, math, materials science, biology and chemistry. NeurIPS 2024 Datasets and Benchmarks.",
+      "scope": "80 main problems decomposed into 338 subproblems across 16 subfields in physics, math, materials science, biology and chemistry. NeurIPS 2024 Datasets and Benchmarks. Independent SciCode-Verified v2.4 revises question wording, not original SciCode or a verified rerun.",
       "access": ""
     }
   },
@@ -186,7 +186,7 @@ const BENCH_DETAILS = {
     "access": "",
     "en": {
       "focus": "Community-voted evaluation of literature-grounded scientific tasks (Ai2 and Yale NLP)",
-      "scope": "An open platform for non-verifiable, long-form answers. The paper reports 47 foundation models and 20,000+ researcher votes at the time of writing. SciArena-Eval is a separate meta-evaluation set of models judging answer quality. NeurIPS 2025 Datasets and Benchmarks (Spotlight).",
+      "scope": "Historical community-voted scientific QA Elo; platform retired 2026-07-15. Paper v2 rating snapshot (2026-01-11) preserved; SciArena-Eval is separate.",
       "access": ""
     }
   },
@@ -231,12 +231,12 @@ const BENCH_DETAILS = {
     }
   },
   "chembench": {
-    "focus": "考察化学知识与推理，并和专家基线比较。",
-    "scope": "超过 2,700 组问答。此榜单固定在官方维护者标记的已验证版本。",
+    "focus": "化学知识与推理",
+    "scope": "官方结果快照 v2.0.9 · 57 个已验证排名条目",
     "access": "",
     "en": {
       "focus": "Chemical knowledge and reasoning against human chemists (Jablonka lab)",
-      "scope": "More than 2,700 question-answer pairs, compared with expert chemists in the study. The Nature Chemistry paper is the published version of the arXiv preprint.",
+      "scope": "More than 2,700 QA items. Official results v2.0.9 has 75 records, 60 verified; site ranks 57 after excluding three placeholders. Seven new unverified records are not ranked; not a question-set revision.",
       "access": ""
     }
   },
@@ -876,7 +876,7 @@ const BENCH_DETAILS = {
     "access": "",
     "en": {
       "focus": "Evaluating Agents for End-to-End Physics Research",
-      "scope": "We introduce FrontierPhysics, an end-to-end benchmark with 56 tasks made by 42 physicists based on their own research, covering nine domains across theoretical, computational, and experimental physics.",
+      "scope": "56 tasks by 42 physicists; paper 26 configurations, audited 2026-12-02 board 34, independent 54-task AA protocol distinct. Infrastructure-invalid trials excluded; candidate failures scored.",
       "access": ""
     }
   },
@@ -2041,12 +2041,12 @@ const BENCH_DETAILS = {
     }
   },
   "ai4scibench": {
-    "focus": "从原始数据或模拟器出发完成端到端计算科研分析；在封存参考下对提交产物和可复算结果评分。",
-    "scope": "100 项 · 本站 12 个已核实配置 · 每任务 3 次尝试",
+    "focus": "科研工作流",
+    "scope": "100 项 · 14 个已核实配置 · 每任务 3 次尝试",
     "access": "论文与汇总公开。已发布 72 个任务包：28 个可用公开输入构建，44 个需要受限输入，全部官方验证器需授权。发布方标注自有代码和内容为 CC BY-NC-ND 4.0，第三方材料沿用原许可。本站成绩为 100 项全量评测。",
     "en": {
       "focus": "End-to-end computational research analysis (Scale Labs)",
-      "scope": "Full evaluation: 100 tasks × 3 attempts; this site shows 12 verified model–harness settings. Of 72 released packages, 28 build with public inputs and 44 need gated inputs; all official verifiers are gated. Scale-authored code and content: CC BY-NC-ND 4.0; third-party terms remain separate.",
+      "scope": "Full 100 tasks × three attempts. 14 model–harness settings verified for this view; Dec 23 timeout rule revised. Released 72 packages (28 public-buildable, 44 gated inputs), verifiers gated.",
       "access": "Paper and aggregates are public. Of 72 released packages, 28 build with public inputs and 44 need gated inputs; all official verifiers are gated. Scale-authored code and content are CC BY-NC-ND 4.0 per the release, with original terms for third-party assets. This board uses the full 100 tasks."
     }
   },
@@ -2131,12 +2131,12 @@ const BENCH_DETAILS = {
     }
   },
   "autoscientistbench": {
-    "focus": "评估长程科研智能体能否以 2026 年发表论文的方法为基线自主改进，并在留出数据上独立复核。",
-    "scope": "104 项论文任务、9 个学科；本页为作者榜固定快照的 17 个模型–框架配置，提升分与通过任务数分列。",
+    "focus": "长程自主科研",
+    "scope": "作者榜快照 2026-12-27 · 104 项 · 21 个模型–框架配置",
     "access": "作者公开项目页、MIT 许可代码仓库和 Hugging Face 数据集入口；本站只展示固定快照的汇总分数，不镜像任务素材或运行环境。数据集条款与完整复跑未核实。",
     "en": {
       "focus": "Long-horizon research agents improving on reproduced baselines from 104 published papers (Visual AI Lab)",
-      "scope": "104 CPU-only computational tasks from 104 papers across nine disciplines. Agents start from a reproduced baseline, submit a code patch, and an independent judge retrains and scores it on held-out test data. Two separate metrics: improvement score (reproduced baseline 0% to calibrated ceiling 100%, negatives clipped, averaged over all 104 tasks) and tasks passed (x/104). Site board: author leaderboard data.json pinned at gh-pages commit 15b6a70 (exported 2026-12-07 UTC), 17 model–harness configurations, aggregates only; the Step Code and Codex runs of Step-5 stay separate. Distinct from AutoResearch Arena and AI4Sci-Bench.",
+      "scope": "104 tasks from 104 papers, nine disciplines. Author snapshot 2026-12-27 contains 21 configurations; human reference anchor 100 is not a cap. Dec 24 recalibration affects 33 anchors; Dec 27 adds three configs. Score and pass count separate.",
       "access": "The project page, an MIT-licensed code repository and a Hugging Face dataset entry are public. This site shows only aggregate scores from a pinned snapshot and mirrors no task assets or runtimes. Dataset terms and full replay were not verified."
     }
   },
@@ -2428,6 +2428,176 @@ const BENCH_DETAILS = {
       "focus": "Scholarly retrieval and bibliometrics",
       "scope": "263 questions, 254 match-bearing cases in Table 3; nine no-match cases separate. Claimed code link unavailable at verification.",
       "access": "Paper CC BY-NC-SA 4.0; claimed repository unavailable at verification, runnable assets not confirmed."
+    }
+  },
+  "catbench": {
+    "focus": "计算催化智能体",
+    "scope": "72 项 · 9 类 · 4 个系统",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Computational catalysis · scientific workflows",
+      "scope": "72 tasks, nine task categories; four agent systems. Overall answer accuracy and workflow completion, not bare-model performance; modeling/parameter metrics have different denominators.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "alienlab": {
+    "focus": "模拟实验室科学发现",
+    "scope": "116 个实验室 · 348 个实例 · 20 个模型",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Scientific discovery · virtual laboratories",
+      "scope": "116 simulated labs, 348 instances, 20 models in a common agent harness; complete discovery requires predictive and experimental support without false claims. Human 80-instance subset is not directly ranked.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "labatlas": {
+    "focus": "模拟自主实验",
+    "scope": "45 项 · 8 学科 · 8 个配置",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Simulated autonomous scientific experimentation",
+      "scope": "45 simulated protocols in eight disciplines; eight agent–harness systems, 360 trials; 353 criteria. Complete protocol, pooled criterion and mean criterion rates separate.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "leanntbench": {
+    "focus": "数论形式化证明",
+    "scope": "474 整题 · 707 证明义务 · 12 来源",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Formal mathematics · number theory",
+      "scope": "474 whole problems / 707 obligations / 12 sources; all obligations verified within 2h under iterative Codex CLI feedback; not first-turn success.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "beyonddrc": {
+    "focus": "模拟电路版图工程",
+    "scope": "30 项 · 9 个配置 · All-30",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Engineering · analog circuit layout",
+      "scope": "30 tasks, nine agent configurations; separate layout validity and stress-win Pareto score. All-30 includes failed layouts as zero; human and common-25 reference are separate.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "digitaltycho": {
+    "focus": "模拟天文学科学发现",
+    "scope": "150 评测世界 · 19 配置 · 每配置三次抽样",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Scientific discovery · simulated astronomy",
+      "scope": "150 evaluation worlds plus two practice worlds. 19 configurations, three different ten-world draws each; score out of 100, not accuracy or matched-world performance.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "airneutral": {
+    "focus": "科研评审偏差 · 中性改写",
+    "scope": "117 论文 · 作者榜 6 reviewer",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Scientific peer-review bias",
+      "scope": "117 source manuscripts, three versions, five reviewers in paper; six reviewer models on author board. Neutral-rewrite preference deviation from 50% and acceptance-oriented preference are separate; not scientific answer correctness.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "airaccept": {
+    "focus": "科研评审偏差 · 接收导向",
+    "scope": "117 论文 · 作者榜 6 reviewer",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Scientific peer-review bias",
+      "scope": "117 source manuscripts, three versions, five reviewers in paper; six reviewer models on author board. Neutral-rewrite preference deviation from 50% and acceptance-oriented preference are separate; not scientific answer correctness.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "statvalidsim": {
+    "focus": "统计结论支持 · 模拟题",
+    "scope": "72 项 · 4 模型 × 4 框架",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Scientific statistical conclusion support",
+      "scope": "72 simulations and 20 expert-keyed public-data tasks; six models in the paired scaffold study; separate four-scaffold comparison. Scores are categorical key matches, not independent validation of evidence or method.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "statvalidpublic": {
+    "focus": "统计结论支持 · 公开数据",
+    "scope": "20 项 · 4 模型 × 4 框架",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Scientific statistical conclusion support",
+      "scope": "72 simulations and 20 expert-keyed public-data tasks; six models in the paired scaffold study; separate four-scaffold comparison. Scores are categorical key matches, not independent validation of evidence or method.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "statvalidpaired": {
+    "focus": "统计结论支持 · 六模型配对",
+    "scope": "72 模拟题 × 6 模型 × 2 框架",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Scientific statistical conclusion support",
+      "scope": "72 simulations and 20 expert-keyed public-data tasks; six models in the paired scaffold study; separate four-scaffold comparison. Scores are categorical key matches, not independent validation of evidence or method.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "deltav11": {
+    "focus": "科研工作流 · v1.1",
+    "scope": "120 私有题（65+55）×5 · 13 配置",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Scientific agent workflows and deliverables",
+      "scope": "v1.0: 65 private tasks. v1.1: 120 private tasks (65 original + 55 new), 13 configurations, five trials per task; 88 task families, eight disciplines. Separate T1 SEM segmentation track: 400 images, 145,000+ particle annotations. Historical v1.0 stays separate.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "deltat1": {
+    "focus": "科学图像 · 电镜颗粒实例分割",
+    "scope": "400 SEM 图 · 145,000+ 颗粒 · 7 图像模型",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Scientific agent workflows and deliverables",
+      "scope": "v1.0: 65 private tasks. v1.1: 120 private tasks (65 original + 55 new), 13 configurations, five trials per task; 88 task families, eight disciplines. Separate T1 SEM segmentation track: 400 images, 145,000+ particle annotations. Historical v1.0 stays separate.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "openphysicsfull": {
+    "focus": "开放物理研究 · 完整集",
+    "scope": "50 项 · 27 配置 · 2026-12-27",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "AI agents attacking open problems in physics (OpenRSI Foundation)",
+      "scope": "50-task full and 20-task Lite subset, 27 configurations in Dec 27 fixed aggregate; 41 of 50 paper tasks open, not all. Repeats differ; research-progress score, not accuracy.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "openphysicslite": {
+    "focus": "开放物理研究 · Lite 子集",
+    "scope": "20 项 · 27 配置 · 2026-12-27",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "AI agents attacking open problems in physics (OpenRSI Foundation)",
+      "scope": "50-task full and 20-task Lite subset, 27 configurations in Dec 27 fixed aggregate; 41 of 50 paper tasks open, not all. Repeats differ; research-progress score, not accuracy.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "slepublic": {
+    "focus": "科研能力 · 公开版",
+    "scope": "26 个公开任务 · 6 个 featured baselines",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Agentic scientific capabilities plus end-to-end research",
+      "scope": "Full v1 and independently versioned public release are distinct. Public-v0.16.0 has 26 tasks/solver environments, 12 local graders, six model baselines with unequal coverage; public-v0.13.0 had 36 tasks. Do not mix with full v1.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "frontierphysicsaudit": {
+    "focus": "端到端物理科研 · 审核榜",
+    "scope": "56 项 · 34 配置 · 2026-12-02",
+    "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
+    "en": {
+      "focus": "Evaluating Agents for End-to-End Physics Research",
+      "scope": "56 tasks by 42 physicists; paper 26 configurations, audited 2026-12-02 board 34, independent 54-task AA protocol distinct. Infrastructure-invalid trials excluded; candidate failures scored.",
+      "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
     }
   }
 };

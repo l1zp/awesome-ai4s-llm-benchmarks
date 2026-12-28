@@ -261,7 +261,6 @@ MMSci,待复核,待复核：开过源码，表中有多模型成绩，但可比�
 MolCap-Arena,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2411.00737v1,开过论文源码
 MSQA,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2505.23982v1,开过论文源码
 OmicsBench,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2610.21074v1,开过论文源码
-OpenPhysics-Bench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://openrsi.foundation/openrsi-physics/,索引描述
 PAPERBENCHX,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2610.39744v1,索引描述
 PETSCAgent-Bench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2603.15976v2,索引描述
 PFArena,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2609.28921v1,开过论文源码
@@ -281,7 +280,6 @@ RetChemQA,待复核,待复核：未取得可解析的 LaTeX 表格（源码中�
 SciCodePile,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2607.19104v1,索引描述
 SciCoQA,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2601.12910v3,索引描述
 SciDesignBench,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2603.12724v1,索引描述
-Science's Last Exam,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://sciences-last-exam.org/,索引描述
 ScienceArena,待复核,待复核：开过源码，表中有多模型成绩，但可比性（口径 / 分组 / 总分）尚未逐表确认,https://arxiv.org/abs/2608.30517v1,开过论文源码
 SciGym,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2507.02083v2,索引描述
 SciR,待复核,待复核：自然科学方向，尚未逐篇打开论文核对成绩表,https://arxiv.org/abs/2606.13020v3,索引描述
@@ -297,3 +295,7 @@ ProteinGym,源突变效应数据集（无通用 LLM 可比总表）,官方榜以
 RNAGym,源突变效应数据集（无通用 LLM 可比总表）,官方榜以 RNA 专项模型为主，无通用 LLM 可比总表；LLM 对照见 MutaBench · RNA,https://rnagym.org/,官方站点 + MutaBench 论文引用
 BindingGYM,源突变效应数据集（无通用 LLM 可比总表）,PPI DMS 资源与专项基准，无通用 LLM 可比总表；LLM 对照见 MutaBench · Protein–Protein,https://www.biorxiv.org/content/10.1101/2024.12.03.626712v1,论文 + MutaBench 论文引用
 AbAgym,源突变效应数据集（无通用 LLM 可比总表）,力场 / ML 结合预测基准，无通用 LLM 可比总表；LLM 对照见 MutaBench 相互作用榜,https://github.com/3BioCompBio/Abagym,论文 / 代码 + MutaBench 论文引用
+BoTBench,暂不排名 · 机器人学,初步模拟八个环境；工具设置分开，缺逐配置可核验汇总。,https://arxiv.org/abs/2612.37604v1,论文 v1
+OmniParseBench,暂不排名 · 跨域解析,科学表格分项与跨域总体不同；未核实匹配科学子集模型成绩。,https://arxiv.org/abs/2612.37952v1,论文 v1
+TabulusBench,暂不排名 · 文献表格重建,610 片段与旧分母不同；未核实匹配新版本的汇总。,https://zenodo.org/records/20741284,作者版本
+EGSciQA-ptPT-V1,暂不排名 · 科学证据问答,仅单模型微调前后比较，不作跨模型排名。,https://arxiv.org/abs/2612.37856v1,论文 v1

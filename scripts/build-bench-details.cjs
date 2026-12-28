@@ -6,7 +6,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname,'..');
 const source = p => fs.readFileSync(path.join(root,p),'utf8');
 const scores = JSON.parse(source('website/data.js').trim().replace(/^const SCORES\s*=\s*/, '').replace(/;$/, ''));
-const aliases = {sciprogramwith:"SciProgramBench",sciprogramwithout:"SciProgramBench",matmicrofixed:"MatMicroBench",matmicroharness:"MatMicroBench",autocvindependent:"AutoCV-Bench",autocvexpert:"AutoCV-Bench",chemverseasy:"ChemVerse",chemversemedium:"ChemVerse",chemversehard:"ChemVerse",matscoutextraction:"MatScout",matscoutretrieval:"MatScout",kcpacid:"KCP",kcp1hop:"KCP",kcp2hop:"KCP",kcp3hop:"KCP",stormdesktrack:"StormDesk",stormdeskintensity:"StormDesk",cryoanalysisbenchspa:'CryoAnalysisBench',cryoanalysisbenchmodel:'CryoAnalysisBench',"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
+const aliases = {"airneutral":"AIRBench","airaccept":"AIRBench","statvalidsim":"StatValidBench","statvalidpublic":"StatValidBench","statvalidpaired":"StatValidBench","deltav11":"DeltaScience","deltat1":"DeltaScience","openphysicsfull":"OpenPhysics-Bench","openphysicslite":"OpenPhysics-Bench","slepublic":"Science's Last Exam","frontierphysicsaudit":"FrontierPhysics",sciprogramwith:"SciProgramBench",sciprogramwithout:"SciProgramBench",matmicrofixed:"MatMicroBench",matmicroharness:"MatMicroBench",autocvindependent:"AutoCV-Bench",autocvexpert:"AutoCV-Bench",chemverseasy:"ChemVerse",chemversemedium:"ChemVerse",chemversehard:"ChemVerse",matscoutextraction:"MatScout",matscoutretrieval:"MatScout",kcpacid:"KCP",kcp1hop:"KCP",kcp2hop:"KCP",kcp3hop:"KCP",stormdesktrack:"StormDesk",stormdeskintensity:"StormDesk",cryoanalysisbenchspa:'CryoAnalysisBench',cryoanalysisbenchmodel:'CryoAnalysisBench',"arena-arc":'AutoResearch Arena',"arena-mountaincar":'AutoResearch Arena',"arena-psy":'AutoResearch Arena',"arena-admet":'AutoResearch Arena',tbscience:'Terminal-Bench-Science (TB-Science)',stem:'STEMBench',see:'Science Edge Evaluation (SEE)',sfe:"Scientists' First Exam (SFE)",spur:'Decoding Scientific Experimental Images',mutabenchprotein:'MutaBench',mutabenchrna:'MutaBench',mutabenchadmetcls:'MutaBench',mutabenchadmetreg:'MutaBench',mutabenchppi:'MutaBench',mutabenchprna:'MutaBench',mutabenchpdna:'MutaBench',mutabenchplig:'MutaBench',hybiobenche2e:'HyBioBench',hybiobenchspecialized:'HyBioBench'};
 const catalogue = new Map(source('README.md').split(/\r?\n/).flatMap(line => {
   const m = /^\|\s*\*\*(.+?)\*\*\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|/.exec(line);
   if (!m) return [];
@@ -31,6 +31,27 @@ const zh = {
   scienceqa:['根据题干、图像及背景材料回答多选科学题。','约 2.1 万题；包括只含文本和含图像的题。本页采用原论文的成绩快照。','作者项目页与数据卡的许可标注冲突，不能把数据卡作为商用授权。'],
 };
 const zhOther = {
+"catbench":["计算催化智能体", "72 项 · 9 类 · 4 个系统"],
+"alienlab":["模拟实验室科学发现", "116 个实验室 · 348 个实例 · 20 个模型"],
+"labatlas":["模拟自主实验", "45 项 · 8 学科 · 8 个配置"],
+"leanntbench":["数论形式化证明", "474 整题 · 707 证明义务 · 12 来源"],
+"beyonddrc":["模拟电路版图工程", "30 项 · 9 个配置 · All-30"],
+"digitaltycho":["模拟天文学科学发现", "150 评测世界 · 19 配置 · 每配置三次抽样"],
+"airneutral":["科研评审偏差 · 中性改写", "117 论文 · 作者榜 6 reviewer"],
+"airaccept":["科研评审偏差 · 接收导向", "117 论文 · 作者榜 6 reviewer"],
+"statvalidsim":["统计结论支持 · 模拟题", "72 项 · 4 模型 × 4 框架"],
+"statvalidpublic":["统计结论支持 · 公开数据", "20 项 · 4 模型 × 4 框架"],
+"statvalidpaired":["统计结论支持 · 六模型配对", "72 模拟题 × 6 模型 × 2 框架"],
+"deltav11":["科研工作流 · v1.1", "120 私有题（65+55）×5 · 13 配置"],
+"deltat1":["科学图像 · 电镜颗粒实例分割", "400 SEM 图 · 145,000+ 颗粒 · 7 图像模型"],
+"openphysicsfull":["开放物理研究 · 完整集", "50 项 · 27 配置 · 2026-12-27"],
+"openphysicslite":["开放物理研究 · Lite 子集", "20 项 · 27 配置 · 2026-12-27"],
+"slepublic":["科研能力 · 公开版", "26 个公开任务 · 6 个 featured baselines"],
+"autoscientistbench":["长程自主科研", "作者榜快照 2026-12-27 · 104 项 · 21 个模型–框架配置"],
+"ai4scibench":["科研工作流", "100 项 · 14 个已核实配置 · 每任务 3 次尝试"],
+"chembench":["化学知识与推理", "官方结果快照 v2.0.9 · 57 个已验证排名条目"],
+"frontierphysicsaudit":["端到端物理科研 · 审核榜", "56 项 · 34 配置 · 2026-12-02"],
+
   "sciprogramwith":["科研软件重建 · 可运行原软件","25 个软件 · 6 领域 · 15 个配置"],
   "sciprogramwithout":["科研软件重建 · 仅文档","25 个软件 · 6 领域 · 15 个配置"],
   "matmicrofixed":["材料显微图像分析 · 固定框架","64 项 · 36 样品 · 15 个配置"],
@@ -62,7 +83,6 @@ const zhOther = {
   stormdeskintensity:["同一冻结测试清单上的热带气旋预报策略。","24 / 48 / 72 小时 · 1,282 / 1,102 / 907 个评估周期"],
   cryoanalysisbenchspa:["评估智能体能否把冷冻电镜原始显微影像重构为三维密度图。","Ligo 公开 Cryo-EM 榜 · 12 个密度图重构任务 · 9 个模型；配套公开榜，不是论文 100 个任务的成绩。"],
   cryoanalysisbenchmodel:["评估智能体能否根据密度图和蛋白序列构建原子模型。","Ligo 公开 Cryo-EM 榜 · 15 个原子模型构建任务 · 9 个模型；配套公开榜，不是论文 100 个任务的成绩。"],
-  autoscientistbench:["评估长程科研智能体能否以 2026 年发表论文的方法为基线自主改进，并在留出数据上独立复核。","104 项论文任务、9 个学科；本页为作者榜固定快照的 17 个模型–框架配置，提升分与通过任务数分列。"],
   seechem:["考察视觉语言模型能否从分子渲染图完成三维化学推理：识别空间关系、应用化学规则并综合判断。","5,421 题、320 个母体分子、5 类任务 × 3 个阶段；本页为论文 v1 表 2 的 13 个 VLM 整套严格准确率。"],
   "arena-arc":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","12 条已审核成绩 · 4 个分组"],
   "arena-mountaincar":["评估科研智能体产出的计算研究成果；本页仅含作者复核后可排名的结果。","9 条已审核成绩 · 5 个分组"],
@@ -71,7 +91,6 @@ const zhOther = {
   "herbench":["让构建者在开发集上迭代科研执行框架，再看自选版本在未见论文上的表现。","164 项任务来自 37 篇 ICLR 2025 论文；表 2 的留出评测为 15 篇论文、66 项。"],
 
   philivebench:["评估智能体能否调用工具、检索并分析地球观测数据，以及提交可核验的科研结果。","261 项人工核验任务，含实时、快照依赖和固定数据；论文表 3 给出 12 个配置。"],
-  ai4scibench:["从原始数据或模拟器出发完成端到端计算科研分析；在封存参考下对提交产物和可复算结果评分。","100 项 · 本站 12 个已核实配置 · 每任务 3 次尝试"],
   tbscience:['评测终端智能体能否完成经过专家设计的科学研究工作。','0.1 版有 70 项任务，涵盖生命、物理、地球、数学和工程科学；按任务对应的测试评分。'],
   critpt:['考察研究级的前沿物理推理，用可机器验证的答案评分。','初始数据含 71 项综合挑战、190 个检查点；现行 v2 榜单使用 70 个测试挑战。'],
   paperbench:['评测模型能否从零复现机器学习论文。','20 篇 ICML 2024 论文，8,316 个可单独评分的项目；另有较轻量的 Code-Dev 变体。'],
@@ -90,7 +109,6 @@ const zhOther = {
   labbench:['评估模型对生物研究信息和工作场景的理解。','2,400 多道选择题；约 80% 公开，其余测试题保留用于检查污染。'],
   bixbench:['评估智能体完成计算生物学数据分析并给出答案的能力。','原论文介绍 50 多个场景、近 300 道开放题；当前数据卡列出 60 个分析环境中的 205 题，不能混用分母。'],
   scienceagent:['评估智能体能否用程序完成数据驱动的科研任务。','102 项任务取自 44 篇同行评审论文，覆盖 4 类学科；公开标注表与受限评测数据分开。'],
-  chembench:['考察化学知识与推理，并和专家基线比较。','超过 2,700 组问答。此榜单固定在官方维护者标记的已验证版本。'],
   sgi:['评估模型在科学研究工作流上的通用能力。','超过 1,000 项专家编制样本，覆盖 10 学科和 4 类任务。'],
   physclosure:['评估模型能否用证据支撑对真实物理研究问题的完整解答。','50 项经专家核验的任务，包含局部进展和完整闭环两套指标。'],
   scibench:['大学教材级的数学、化学和物理计算题。','以多步推理与数值计算为主，含图文子集；论文另有一个封闭考试集。'],
@@ -275,6 +293,24 @@ for (const score of scores) {
   const translated = custom || zhOther[score.id];
   if (!translated) throw new Error('Missing Chinese profile: ' + score.id);
   const explicitAccess = {
+"catbench":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"alienlab":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"labatlas":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"leanntbench":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"beyonddrc":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"digitaltycho":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"airneutral":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"airaccept":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"statvalidsim":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"statvalidpublic":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"statvalidpaired":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"deltav11":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"deltat1":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"openphysicsfull":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"openphysicslite":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"slepublic":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+"frontierphysicsaudit":["仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。", "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."],
+
     "sciprogramwith":["论文公开；完整任务集与评分器未核实。","Public paper; task set and scorer not verified."],
     "sciprogramwithout":["论文公开；完整任务集与评分器未核实。","Public paper; task set and scorer not verified."],
     "matmicrofixed":["作者代码与 HF 数据卡标注 MIT；第三方素材遵循原有条款。","Author code and HF dataset card state MIT; third-party assets retain their terms."],
