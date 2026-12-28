@@ -2,6 +2,12 @@
 
 // Navigation only. Child boards keep their own scores, metrics and URL fragments.
 const BENCH_SUITES = [
+  {"id": "deltascience", "name": "DeltaScience", "subtitle": ["科研工作流与独立多模态轨道", "Scientific workflows and distinct multimodal track"], "groups": [{"id": "main", "label": ["科研工作流", "Scientific workflows"], "children": [["delta", "120 项 · v1.1", "120 tasks · v1.1"]]}, {"id": "multi", "label": ["多模态", "Multimodal"], "children": [["deltat1", "T1 电镜分割", "T1 SEM segmentation"]]}]},
+  {"id": "statvalidbench", "name": "StatValidBench", "subtitle": ["答案键匹配 · 独立协议", "Categorical key-match · separate protocols"], "groups": [{"id": "comparisons", "label": ["框架比较", "Scaffold comparison"], "children": [["statvalidsim", "模拟题", "Simulation"], ["statvalidpublic", "公开数据", "Public data"]]}, {"id": "paired", "label": ["六模型配对", "Six-model paired study"], "children": [["statvalidpaired", "72 模拟题", "72 simulation tasks"]]}]},
+  {"id": "airbench", "name": "AIRBench", "subtitle": ["科研评审偏差", "Scientific peer-review bias"], "groups": [{"id": "rewrite", "label": ["改写类型", "Rewrite condition"], "children": [["airneutral", "中性改写", "Neutral rewrite"], ["airaccept", "接收导向", "Acceptance-oriented"]]}]},
+  {"id": "openphysicsbench", "name": "OpenPhysics-Bench", "subtitle": ["物理研究进展", "Physics research progress"], "groups": [{"id": "split", "label": ["测试集", "Test split"], "children": [["openphysicsfull", "Full · 50 项", "Full · 50 tasks"], ["openphysicslite", "Lite · 20 项", "Lite · 20 tasks"]]}]},
+
+
   {
     id:'mutabench', name:'MutaBench',
     subtitle:['分子变体与性质预测','Molecular variants and properties'],
@@ -60,10 +66,13 @@ const BENCH_SUITES = [
       ]},
     ],
   },
+  {"id":"autocvbench","name":"AutoCV-Bench","subtitle":["应用视觉工程 · 两套协议","Applied computer vision · two protocols"],"groups":[{"id":"protocol","label":["评测协议","Evaluation protocol"],"children":[["autocvindependent","独立开发","Independent Agent"],["autocvexpert","专家指导","CV Expert"]]}]},
   {"id":"chemverse","name":"ChemVerse","subtitle":["模拟化学世界中的科学发现","Scientific discovery in simulated chemistry worlds"],"groups":[{"id":"difficulty","label":["难度","Difficulty"],"children":[["chemverseasy","Easy","Easy"],["chemversemedium","Medium","Medium"],["chemversehard","Hard · 按 Pass@3","Hard · ranked by Pass@3"]]}]},
   {"id":"matscout","name":"MatScout","subtitle":["材料属性与证据检索","Materials properties and retrieval"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["matscoutextraction","属性抽取","Property extraction"],["matscoutretrieval","文献检索","Evidence retrieval"]]}]},
   {"id":"kcp","name":"KCP","subtitle":["化学本体问答","Chemical ontology QA"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["kcpacid","酸碱","Acid–base"],["kcp1hop","一跳","1 hop"],["kcp2hop","二跳","2 hops"],["kcp3hop","三跳","3 hops"]]}]},
   {"id":"stormdesk","name":"StormDesk","subtitle":["热带气旋预报","Tropical-cyclone forecasting"],"groups":[{"id":"tracks","label":["子榜","Tracks"],"children":[["stormdesktrack","路径误差","Track error"],["stormdeskintensity","强度误差","Intensity MAE"]]}]},
+  {"id":"sciprogrambench","name":"SciProgramBench","subtitle":["科研软件重建 · 两套协议","Scientific software reconstruction · two protocols"],"groups":[{"id":"protocol","label":["评测协议","Evaluation protocol"],"children":[["sciprogramwith","可运行原软件","Original executable available"],["sciprogramwithout","仅文档","Documentation only"]]}]},
+  {"id":"matmicrobench","name":"MatMicroBench","subtitle":["材料显微图像分析","Materials microscopy"],"groups":[{"id":"protocol","label":["评测协议","Evaluation protocol"],"children":[["matmicrofixed","固定框架","Terminus-2"],["matmicroharness","框架比较","Harness comparison"]]}]},
 ];
 const SUITE_MEMBERS = new Map(BENCH_SUITES.flatMap(suite=>suite.groups.flatMap(group=>
   group.children.map(([id,zh,en])=>[id,{suite,group,label:[zh,en]}])

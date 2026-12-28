@@ -4,9 +4,20 @@
 // benchmark date or a later rollout. Date is UTC ISO calendar day. Aliases are
 // normalized names, not broad model families: a renamed model needs evidence.
 const MODEL_RELEASES = [
+  ['2026-12-21','https://www.kimi.com/code/docs/en/kimi-code/whats-new.html','kimi k3.2 flash'],
+  ['2026-12-18','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/','gemini helium'],
+  ['2026-12-14','https://api-docs.deepseek.com/news/news261214/','deepseek v4.1 flash 1214'],
+  ['2026-12-01','https://aws.amazon.com/cn/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/','amazon ergo 1.0'],
+  ['2026-11-23','https://z.ai/blog/glm-5.4?lang=en','glm 5.4'],
+  ['2026-09-27','https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD','mimo v2.6 flash mopd'],
+
+  ['2026-12-21','https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6','claude opus 5.6','claude sonnet 5.6'],
+  ['2026-12-17','https://mistral.ai/news/mistral-5/','mistral 5 flash'],
+
   ['2026-12-03','https://platform.minimax.io/docs/release-notes/models','minimax m4'],
   ['2026-12-01','https://www.stepfun.com/news/step-5','step 5'],
   ['2026-11-18','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/','gemini 4 neon'],
+  ['2026-12-11','https://help.openai.com/en/articles/9624314-model-release-notes','gpt 6.3 astra'],
   ['2026-11-17','https://openai.com/index/introducing-gpt-6-2-astra-sol/','gpt 6.2 astra','gpt 6.2 sol'],
   ['2026-11-16','https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/','hy4 flash','hunyuan 4 flash'],
   ['2026-11-16','https://docs.qwencloud.com/developer-guides/getting-started/latest-model?date=2026-11-16','qwen4 max','qwen 4 max'],

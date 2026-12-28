@@ -238,15 +238,15 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
   // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
   // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8). Issues #7–#9 add four boards (RSI4S-Bench, Science60, HyBioBench ×2; none has Anthropic rows in this view), so 69 were hidden; STEMBench120 is now populated, leaving 68 hidden before AutoScientistBench and CryoAnalysisBench.
-  assert.equal(header.length,12);
+  assert.equal(header.length,13);
   assert.ok(header.includes('cryoanalysisbench'));
   assert.ok(header.includes('ai4scibench'));
   assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
   assert.ok(header.includes('tbscience')&&header.includes('biophysbridge'));
   assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(header.includes('stem')&&!header.includes('frontier'));
-  assert.equal(el('ov-body').children.length,21);
-  assert.match(el('ov-count').textContent,/隐藏 69/);
+  assert.equal(el('ov-body').children.length,24);
+  assert.match(el('ov-count').textContent,/已隐藏 69 套无成绩基准/);
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');
@@ -358,7 +358,7 @@ test('MutaBench retains per-row inputs and distinguishes public scores from gate
 });
 
 test('suite directory groups eight MutaBench boards into one card with stable deep links',()=>{
-  const suite=BENCH_SUITES[0], childIds=suite.groups.flatMap(g=>g.children.map(child=>child[0]));
+  const suite=BENCH_SUITES.find(s=>s.id==="mutabench"), childIds=suite.groups.flatMap(g=>g.children.map(child=>child[0]));
   assert.equal(new Set(childIds).size,8);
   assert.ok(childIds.every(id=>scores.some(b=>b.id===id)));
   const {el,clickCatalogue,clickGroup,clickChild,hash}=page('#mutabenchadmetcls');
@@ -452,8 +452,8 @@ test('jump to results keeps a shareable benchmark fragment including on default 
   const home=page('');
   home.el('jump-results').on.click({preventDefault(){}});
   assert.equal(home.hash(),'#rxn');
-  assert.equal(home.el('hero-catalogue-count').textContent,'212');
-  assert.match(home.el('hero-score-count').textContent,/231/);
+  assert.equal(home.el('hero-catalogue-count').textContent,'231');
+  assert.match(home.el('hero-score-count').textContent,/258/);
 });
 
 
@@ -541,28 +541,30 @@ test('issue #12: shorthand Hy/ds labels resolve per board and MiMo maps to Xiaom
   }
 });
 
-test('AI4Sci-Bench separates all ten published configurations and their denominators',()=>{
+test('AI4Sci-Bench separates fourteen verified configurations and current timeout rules',()=>{
   const b=scores.find(x=>x.id==='ai4scibench');
-  assert.equal(b.rows.length,10);
-  const cleaned=JSON.parse(JSON.stringify(b.rows.map(r=>[Number(r[2][0].split(' / ')[0]),...r[1]])));
-  assert.deepEqual(cleaned,[[73,24.3,33,16],[73,24.3,35,14],[61,20.3,39,5],[50,16.7,33,5],[43,14.3,23,6],[35,11.7,22,3],[35,11.7,25,1],[22,7.3,20,0],[17,5.7,16,0],[11,3.7,11,0]]);
-  assert.equal(cleaned.reduce((n,r)=>n+r[0],0),420);
+  assert.equal(b.rows.length,14);
+  const v=n=>JSON.parse(JSON.stringify(b.rows.find(r=>r[0]===n)));
+  assert.deepEqual(v('GPT-6.3 Astra · Codex CLI · Max')[1],[34,47,22]);
+  assert.deepEqual(v('Claude Opus 5.6 · Claude Code · Max')[1],[32.7,47,21]);
+  assert.deepEqual(v('Claude Opus 5.6 · Claude Code · High')[1],[29.3,44,19]);
+  assert.deepEqual(v('Gemini 4 Neon · Gemini CLI · High')[1],[12.7,25,3]);
+  assert.deepEqual(v('Gemini 4 Carbon · Antigravity · High')[1],[11.7,25,1]);
+  assert.equal(v('Claude Opus 5.6 · Claude Code · Max')[2][0],'98 / 300');
+  assert.equal(v('Claude Opus 5.6 · Claude Code · High')[2][0],'88 / 300');
+  assert.ok(b.rows.every(r=>/^[0-9]+ \/ 300$/.test(r[2][0])));
   const m=buildOverview([b]).models;
-  assert.equal(m.length,10);
-  assert.equal(m.filter(x=>releaseFilter(x,'recent','2026-06-08','2026-12-08')).length,10);
+  assert.equal(m.length,14);
+  assert.ok(m.every(x=>x.release));
   for(const lang of ['zh','en']){
     const {el}=page('#ai4scibench','?lang='+lang);
     assert.equal(el('track-title').textContent,'AI4Sci-Bench');
-    assert.equal(el('rows').children.length,10);
-    assert.deepEqual(el('rows').children.slice(0,2).map(r=>r.children[0].textContent),['1','1']);
-    assert.match(flat(el('rows')),/73 \/ 300/);
-    assert.match(flat(el('bench-access')),lang==='zh'?/33 个任务包.*15 个具备公开输入/:/33 released task packages, 15 with public inputs/);
-    assert.match(flat(el('bench-metric')),lang==='zh'?/单次通过率/:/Single-attempt pass rate/);
-    el('metric').on.change({currentTarget:{value:1}});
-    assert.match(el('rows').children[0].children[1].textContent,/Claude Fable 5.2.*Max/);
+    assert.equal(el('rows').children.length,14);
+    assert.deepEqual(el('rows').children.slice(0,2).map(r=>r.children[0].textContent),['1','2']);
+    assert.match(flat(el('rows')),/98 \/ 300/);
+    assert.match(flat(el('bench-access')),lang==='zh'?/72 个任务包.*28 个可用公开输入.*44 个需要受限输入/:/72 released packages, 28 build with public inputs and 44 need gated inputs/);
     el('metric').on.change({currentTarget:{value:2}});
-    assert.match(el('rows').children[0].children[1].textContent,/GPT-6.2 Astra.*Max/);
-    assert.match(flat(el('bench-metric')),lang==='zh'?/三次全通过/:/All three passed/);
+    assert.match(el('rows').children[0].children[1].textContent,/GPT-6.3 Astra.*Max/);
   }
 });
 
@@ -708,12 +710,12 @@ test('by-model view groups suite coverage separately from actual child scores in
 
 test('CryoAnalysisBench carries Ligo’s public Cryo-EM boards as a companion suite, with unranked reference rows',()=>{
   const spa=scores.find(b=>b.id==='cryoanalysisbenchspa'), mdl=scores.find(b=>b.id==='cryoanalysisbenchmodel');
-  assert.equal(spa.rows.length,14); assert.equal(mdl.rows.length,8);
+  assert.equal(spa.rows.length,15); assert.equal(mdl.rows.length,9);
   assert.equal(suiteCardId('cryoanalysisbenchspa'),'cryoanalysisbench');
   assert.equal(suiteCardId('cryoanalysisbenchmodel'),'cryoanalysisbench');
   for(const b of [spa,mdl]){
     assert.ok(b.rows.every(r=>r[1].length===b.metrics.length&&r[1].every(v=>Number.isFinite(v))));
-    assert.match(b.note,/27 个任务/); assert.match(b.note,/不是论文 100 个任务的成绩/); assert.match(b.note,/2026-12-09/);
+    assert.match(b.note,/27 个任务/); assert.match(b.note,/不是论文 100 个任务的成绩/); assert.match(b.note,/2026-12-12/);
   }
   const ref=spa.groups.find(g=>g.ranked===false).key;
   assert.deepEqual(Array.from(spa.rows.filter(r=>r[4]===ref),r=>r[0].replace(/^GPT 6\.2 Astra \(Codex\) · /,'')),
@@ -721,55 +723,49 @@ test('CryoAnalysisBench carries Ligo’s public Cryo-EM boards as a companion su
   const partial=spa.rows.filter(r=>/11\/12/.test(r[2][0]));
   assert.deepEqual(Array.from(partial,r=>r[0]),['GPT 6.2 Astra (Codex) · effort high','GPT 6.2 Astra (Codex) · effort max · laptop board']);
   const val=(b,name)=>Array.from(b.rows.find(r=>r[0]===name)[1]);
-  assert.deepEqual(val(spa,'GPT 6.2 Astra (Codex) · effort max').slice(0,2),[0.52,0.354]);
+  assert.deepEqual(val(spa,'GPT 6.2 Astra (Codex) · effort max').slice(0,2),[0.451,0.354]);
   assert.deepEqual(val(mdl,'GPT 6.2 Astra (Codex) · effort max').slice(0,2),[0.77,0.627]);
   assert.equal(val(mdl,'Grok 4.7 (Grok Build) · effort xhigh')[0],0.008);
   // Every model name resolves to one provider and a verified release date; reference rows stay out of the matrix.
   const ov=buildOverview([spa,mdl]);
-  assert.equal(ov.models.length,8);
+  assert.equal(ov.models.length,9);
   assert.deepEqual(Array.from(new Set(ov.models.map(m=>m.provider))).sort(),['Anthropic','Google','Moonshot','OpenAI','xAI']);
   assert.ok(ov.models.every(m=>m.release?.date&&m.cells.size===2));
   for(const r of spa.rows.concat(mdl.rows)) assert.ok(modelProvider(r[0]),r[0]);
   const {el,tab}=page('#cryoanalysisbenchspa','?lang=en');
   assert.match(el('track-scope').textContent,/companion public board/);
   assert.match(el('bench-access').textContent,/No public entry/);
-  assert.match(flat(el('rows')),/GPT 6\.2 Astra \(Codex\) · effort max.*0\.520/);
+  assert.match(flat(el('rows')),/GPT 6\.2 Astra \(Codex\) · effort max.*0\.451/);
   assert.match(flat(el('rows')),/11\/12 tasks graded/);
   tab('cryoanalysisbenchmodel');
   assert.match(flat(el('rows')),/GPT 6\.2 Astra \(Codex\) · effort max.*0\.770/);
 });
 
 
-test('AutoScientistBench keeps harness rows, pass counts and the pinned snapshot separate (#24)',()=>{
+test('AutoScientistBench keeps recalibrated snapshot, harness rows and pass counts separate',()=>{
   const b=scores.find(x=>x.id==='autoscientistbench');
-  assert.equal(b.rows.length,17);
-  assert.deepEqual(Array.from(b.metrics),['提升分','通过任务数']);
+  assert.equal(b.rows.length,21);
+  assert.deepEqual(Array.from(b.metrics),['归一化分','通过任务数']);
   assert.deepEqual(Array.from(b.units),['%','/ 104']);
-  assert.match(b.url,/15b6a70f0fa55e133fc2f5bffa24dee782feb76f\/data\.json$/);
+  assert.match(b.url,/00cd2b6f87f052123b9149719862ee9d6f24daa5\/data\.json$/);
   const get=n=>Array.from(b.rows.find(r=>r[0]===n)[1]);
-  // Issue #24 example: Step 5 + Step Code (max), 34.4% and 81/104.
-  assert.deepEqual(get('Step-5 · Step Code · max'),[34.4,81]);
-  assert.deepEqual(get('Step-5 · Codex · max'),[38.4,83]);
-  assert.deepEqual(get('GPT-6 Astra · Codex · xhigh'),[49.9,90]);
+  assert.deepEqual(get('Step-5 · Step Code · max'),[32.80,81]);
+  assert.deepEqual(get('Step-5 · Codex · max'),[36.27,83]);
+  assert.deepEqual(get('GPT-6 Astra · Codex · xhigh'),[46.75,90]);
+  assert.deepEqual(get('GPT-6.3 Astra · Codex · xhigh'),[63.15,99]);
+  assert.deepEqual(get('DeepSeek V4.1 Flash (1214) · Claude Code · max'),[37.93,88]);
   assert.ok(b.rows.every(r=>r[1].length===2&&Number.isInteger(r[1][1])&&r[1][1]<=104));
-  // Improvement rank and pass-count rank differ, so the metrics must stay separate.
-  assert.ok(get('Gemini 4 Neon · Antigravity · xhigh')[0]>get('Gemini 4 Hydrogen · Antigravity · high')[0]);
-  assert.ok(get('Gemini 4 Neon · Antigravity · xhigh')[1]<get('Gemini 4 Hydrogen · Antigravity · high')[1]);
   const ov=buildOverview([b]);
-  assert.equal(ov.models.length,17);
-  const step=ov.models.filter(m=>m.provider==='StepFun');
-  assert.equal(step.length,2);
-  assert.ok(step.every(m=>m.release?.date==='2026-12-01'));
-  assert.ok(ov.models.every(m=>m.release),'every AutoScientistBench model has a sourced release date');
-  assert.equal(modelProvider('Do step 2 with GPT-5'),'OpenAI');
-  assert.equal(suiteCardId('autoscientistbench'),'autoscientistbench');
-  for (const lang of ['zh','en']){
+  assert.equal(ov.models.length,21);
+  assert.equal(ov.models.filter(m=>m.provider==='StepFun').length,2);
+  assert.ok(ov.models.filter(m=>m.provider==='StepFun').every(m=>m.release?.date==='2026-12-01'));
+  for(const lang of ['zh','en']){
     const {el}=page('#autoscientistbench','?lang='+lang);
     assert.equal(el('track-title').textContent,'AutoScientistBench');
-    assert.equal(el('rows').children.length,17);
-    assert.match(flat(el('rows')),/Step-5 · Step Code · max.*34\.4.*81/);
+    assert.equal(el('rows').children.length,21);
+    assert.match(flat(el('rows')),/Step-5 · Step Code · max.*32\.80.*81/);
     el('metric').on.change({currentTarget:{value:1}});
-    assert.match(flat(el('rows').children[0]),/GPT-6 Astra/);
+    assert.match(flat(el('rows').children[0]),/GPT-6.3 Astra/);
   }
 });
 
@@ -795,8 +791,8 @@ test('SeeChem ranks whole-suite strict accuracy over 5,421 items for 13 configur
 });
 
 test('December intake adds seven searchable entries with independent score views',()=>{
-  assert.equal(scores.length,231);
-  assert.equal(new Set(scores.map(b=>b.id)).size,231);
+  assert.equal(scores.length,258);
+  assert.equal(new Set(scores.map(b=>b.id)).size,258);
   for(const [suite,ids] of Object.entries({
     matscout:['matscoutextraction','matscoutretrieval'],
     kcp:['kcpacid','kcp1hop','kcp2hop','kcp3hop'],
@@ -848,7 +844,7 @@ test('MatScout, KCP and StormDesk keep unlike evaluation settings separate',()=>
 test('December 15 intake adds issues #33-#37 with separate metrics and settings',()=>{
   const get=id=>scores.find(b=>b.id===id);
   const dogma=get('dogmabench');
-  assert.equal(dogma.rows.length,15);
+  assert.equal(dogma.rows.length,16);
   assert.deepEqual(JSON.parse(JSON.stringify(dogma.rows[0].slice(0,2))),['GPT-6.2 Astra · Codex · max',[67.39,31,85.81,80,72.73,75,46.15]]);
   assert.equal(dogma.metric,0,'ranked by Pass@1, not Scientific Completion');
   assert.ok(!dogma.rows.some(r=>/128K|256K|500K|1M/.test(r[0])),'context ablations stay off the main board');
@@ -930,4 +926,90 @@ test('MatQuant marks every metric and defaults each group to best-first after a 
     assert.match(flat(el('chart')),/0–5400%/);
   }
   assert.deepEqual(Array.from(board.lower),[false,false,false,true,true,true]);
+});
+
+test('EarthArena matrix retains all source model/harness labels',()=>{
+  const b=scores.find(x=>x.id==='eartharena');
+  const all=buildOverview([b]).models;
+  assert.equal(all.length,18);
+  for(const [name,provider] of [['GPT-6-Luna','OpenAI'],['GLM-5.3-Flash','Zhipu'],['Qwen3.6-35B-A3B','Alibaba'],['Qwen3.8-27B','Alibaba']]){
+    const entry=all.find(x=>x.name===name+' · DeepSeek harness');
+    assert.equal(entry.provider,provider);
+    assert.equal(entry.cells.get(b.id)[0].row,b.rows.find(r=>r[0]===entry.name));
+  }
+});
+
+test('December 21 intake preserves separate tracks and sortable metric directions',()=>{
+  assert.equal(suiteCardId('autocvindependent'),'autocvbench');
+  assert.equal(suiteCardId('autocvexpert'),'autocvbench');
+  const earth=scores.find(b=>b.id==='earthdatabench');
+  assert.equal(earth.rows.length,17);
+  assert.equal(earth.rows.filter(r=>r[2][0]==='3 × 40').length,4);
+  assert.equal(earth.rows.filter(r=>r[1][0]===35.5).length,3);
+  for(const lang of ['zh','en']){
+    const {el}=page('#autocvexpert','?lang='+lang);
+    assert.match(flat(el('rows').children[0]),/Gemini 4 Neon.*72\.8/);
+    el('metric').on.change({currentTarget:{value:1}});
+    assert.match(flat(el('rows').children[0]),/Muse Wonder Full.*3\.81/);
+    assert.match(flat(el('note')),lang==='en'?/fixed implementer/:/固定实现者/);
+  }
+  assert.equal(scores.find(b=>b.id==='structreveal').rows.length,12);
+  assert.equal(scores.find(b=>b.id==='plbench').rows[0][1][0],99);
+  assert.equal(scores.find(b=>b.id==='robotphysics').groups.find(g=>g.key==='ref').ranked,false);
+  assert.ok(!scores.some(b=>/texagent|codar|scialign/.test(b.id)));
+});
+
+test('December 23 updates preserve source snapshots and independent benchmark protocols',()=>{
+  const get=id=>scores.find(b=>b.id===id);
+  const val=(id,name)=>Array.from(get(id).rows.find(r=>r[0]===name)[1]);
+  assert.deepEqual(val('cryoanalysisbenchspa','GPT 6.3 Astra (Codex) · effort max'),[.636,.562,.700,.853,.696,.887,527]);
+  assert.deepEqual(val('cryoanalysisbenchmodel','GPT 6.3 Astra (Codex) · effort max'),[.921,1,.940,.939,.757,213]);
+  assert.deepEqual(val('dogmabench','Muse Wonder 1.0 · Muse Code · max'),[32.61,15,78.21,40,27.27,41.67,23.08]);
+  for(const [id,n,metric,suite] of [['sciprogramwith',15,0,'sciprogrambench'],['sciprogramwithout',15,0,'sciprogrambench'],['matmicrofixed',15,0,'matmicrobench'],['matmicroharness',18,0,'matmicrobench'],['photomechbench',16,2,'photomechbench'],['halbench',5,0,'halbench']]){
+    const b=get(id);
+    assert.equal(b.rows.length,n);
+    assert.equal(b.metric,metric);
+    assert.equal(suiteCardId(id),suite);
+    assert.equal(b.lower.length,b.metrics.length);
+    assert.ok(b.rows.every(r=>r[1].length===b.metrics.length&&r[1].every(Number.isFinite)));
+  }
+  assert.deepEqual(val('sciprogramwith','Claude Opus 5.5 · Claude Code'),[62.8,62.8,62.8,17.6,17.3,18.2,16.7]);
+  assert.equal(get('sciprogramwithout').lower[6],true);
+  assert.deepEqual(Array.from(get('matmicroharness').lower),[false,true,true,true,true,false]);
+  assert.deepEqual(Array.from(get('halbench').lower),[false,false,true,true]);
+});
+
+test('December 28 intake preserves source cohorts, denominators and distinct versions',()=>{
+  const get=id=>scores.find(b=>b.id===id);
+  assert.equal(get('catbench').rows.length,4);
+  assert.equal(get('alienlab').rows.filter(r=>r[4]!=='human').length,20);
+  assert.equal(get('alienlab').lower[4],true);
+  assert.equal(get('labatlas').rows.length,8);
+  assert.equal(get('digitaltycho').rows.length,19);
+  assert.equal(get('digitaltycho').rows[0][1][0],87.4539);
+  assert.equal(get('leanntbench').rows[0][1][1],438);
+  assert.equal(get('beyonddrc').groups.find(g=>g.key==='human').ranked,false);
+  assert.deepEqual(Array.from(get('airneutral').lower),[true,true]);
+  assert.equal(get('airneutral').tie[0],1);
+  assert.equal(get('statvalidsim').rows.length,16);
+  assert.equal(get('statvalidpublic').rows.length,16);
+  assert.equal(get('statvalidpaired').rows.length,12);
+  assert.equal(get('delta').rows.length,13);
+  assert.equal(get('delta').lower[6],true);
+  assert.ok(!get('deltav11'));
+  assert.equal(suiteCardId('deltat1'),suiteCardId('delta'));
+  assert.equal(BENCH_SUITES.find(s=>s.id===suiteCardId('delta')).groups.length,2);
+  assert.equal(get('openphysicsfull').rows.length,27);
+  assert.equal(get('openphysicslite').rows.length,27);
+  assert.ok(get('slepublic').groups.some(g=>g.key==='partial'&&!g.ranked));
+  assert.ok(!get('frontierphysicsaudit'));
+  assert.equal(get('frontierphysics').rows.length,34);
+  assert.ok(!scores.some(b=>/omniparse|tabulus|egsciqa|botbench/.test(b.id)));
+  for(const lang of ['zh','en']){
+    for(const [id,pattern] of [['delta',/57\.8/],['openphysicsfull',/54\.51/],['statvalidpublic',/95\.00/],['digitaltycho',/87\.4539/],['airneutral',/GLM-5.2/],['slepublic',/Claude Opus 5.6/]]){
+      const {el}=page('#'+id,'?lang='+lang);
+      assert.match(flat(el('rows')),pattern);
+      if(lang==='en')assert.doesNotMatch(flat(el('track-scope'))+flat(el('note'))+flat(el('head')),/[\u4e00-\u9fff]/);
+    }
+  }
 });

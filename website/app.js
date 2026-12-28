@@ -89,7 +89,6 @@ function draw(){
     h.append(b);
   });
   if(d.inputColumn)th(T('输入配置','Input configuration'));
-  if(d.id==='delta')th(T('95% 置信区间','95% confidence interval'),'num');
   el('head').replaceChildren(head);
   let lastG=null;
   let rows=filtered.flatMap(r=>{const out=[];if(d.groups&&gIdx(r)!==lastG){lastG=gIdx(r);const gt=make('tr','', 'group-row'),gd=make('td',groupLabel(groups[lastG]),'group-cell');gd.colSpan=head.children.length;gt.append(gd);out.push(gt);}
@@ -97,7 +96,7 @@ function draw(){
     const name=make('th',rowLabel(r[0]),'model');name.scope='row';tr.append(name);
     r[1].forEach((v,i)=>{const td=make('td',fmt(d,v,i),'num'+(i===metric&&ranks.get(r)===1?' winner':''));if(r[2][i])td.append(make('span',r[2][i],'subval'));if((d.id==='sciexam'||d.pm)&&i===0&&r[3])td.append(make('span','± '+r[3]+(d.pmLabel===undefined?' SE':d.pmLabel),'subval'));tr.append(td);});
     if(d.inputColumn)tr.append(make('td',inputLabel(r[5])));
-    if(d.id==='delta')tr.append(make('td',r[3],'num'));out.push(tr);return out;});
+    out.push(tr);return out;});
   if(!rows.length){const tr=make('tr'),td=make('td',T('没有匹配项，换个关键词试试。','No matching results. Try a different search.'),'empty');td.colSpan=head.children.length;tr.append(td);rows=[tr];}
   el('rows').replaceChildren(...rows);
   const c=el('chart');c.replaceChildren();const top=make('div',undefined,'chart-top'), chartRows=make('div',undefined,'bars');

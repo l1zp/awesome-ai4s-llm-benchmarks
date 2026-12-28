@@ -22,7 +22,7 @@ const MODEL_PROVIDERS = [
   ['Tencent', /\bhunyuan(?=[ ._-]|\d|$)/i],
   // Match versioned model names, not the MiMo Code harness.
   ['Xiaomi', /\bmimo[ ._-]*(?:v[ ._-]*\d|(?:(?:vl|audio)[ ._-]+)?\d+(?:\.\d+)?b\b)/i],
-  ['Amazon', /\bnova[- ](?:pro|lite|micro|premier|act|\d)/i],
+  ['Amazon', /\b(?:nova[- ](?:pro|lite|micro|premier|act|\d)|amazon ergo(?=[ ._-]|\d|$))/i],
   ['Cohere', /\bcommand[ ._-]*r(?=[ ._+\-]|$)/i],
   // StepFun names start with Step-N / Step-R1; anchor at the start so a
   // phrase such as "step 2" inside another label is never attributed.
@@ -37,6 +37,16 @@ function modelProvider(label) {
 // Use source-specific identities for shorthand. Never infer the developer
 // from the harness or replace the display label with a canonical model name.
 const SOURCE_MODEL_IDENTITIES = {
+  beyonddrc:{"StepFun-5 [max]":"Step-5","Qwen-4-Max [xhigh]":"Qwen4-Max"},
+  "alienlab":{"Fable 5.2": "Claude Fable 5.2", "Opus 5.5": "Claude Opus 5.5", "Sonnet 5.5": "Claude Sonnet 5.5"},
+  "digitaltycho":{"ChatGPT-6.3-astra + FD-LIJF · max": "GPT-6.3-astra", "fable-5.2 + FD-LIJF · max": "Claude fable-5.2", "ChatGPT-6.2-astra + FD-LIJF · max": "GPT-6.2-astra"},
+  "openphysicsfull":{"Fable 5.2 · Claude Code · max": "Claude Fable 5.2", "Opus 5.5 · Claude Code · max": "Claude Opus 5.5", "Sonnet 5.5 · Claude Code · max": "Claude Sonnet 5.5", "Haiku 5.5 · Claude Code · max": "Claude Haiku 5.5", "Hy4 · Claude Code · high": "Hunyuan-4"},
+  "openphysicslite":{"Fable 5.2 · Claude Code · max": "Claude Fable 5.2", "Opus 5.5 · Claude Code · max": "Claude Opus 5.5", "Sonnet 5.5 · Claude Code · max": "Claude Sonnet 5.5", "Haiku 5.5 · Claude Code · max": "Claude Haiku 5.5", "Hy4 · Claude Code · high": "Hunyuan-4"},
+  "delta":{"HY4 + DSH": "Hunyuan-4"},
+  "deltat1":{"Nano-Banana-2.1": "Gemini Nano-Banana-2.1", "Nano-Banana-2": "Gemini Nano-Banana-2"},
+
+  // Table 2 names the second component as a harness, not the model provider.
+  eartharena: {"GPT-6-Luna · DeepSeek harness":"GPT-6-Luna","GLM-5.3-Flash · DeepSeek harness":"GLM-5.3-Flash","Qwen3.6-35B-A3B · DeepSeek harness":"Qwen3.6-35B-A3B","Qwen3.8-27B · DeepSeek harness":"Qwen3.8-27B"},
   matquant: {"Claude Code (Opus-5.5 xhigh)":"Claude Opus 5.5","MatQuant (Haiku 5.5)":"Claude Haiku 5.5","MatQuant (Sonnet 5.5)":"Claude Sonnet 5.5"},
   opticslab: {"Hy4-Flash":"Hunyuan-4-Flash"},
   stormdesktrack: {"StormDesk 14B":"Qwen2.5-14B-Instruct","StormDesk 14B · 4-bit AWQ":"Qwen2.5-14B-Instruct","StormDesk 72B":"Qwen2.5-72B-Instruct","StormDesk 72B · 4-bit AWQ":"Qwen2.5-72B-Instruct"},
