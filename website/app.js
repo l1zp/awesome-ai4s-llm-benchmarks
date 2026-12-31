@@ -61,11 +61,12 @@ function draw(){
   el('bench-metric').textContent=T('所选指标：','Selected metric: ')+metrics[metric]+(unit?' · '+unit:'')+' · '+metricPreference(d,metric);
   const ascending=reverseOrder!==lowerIsBetter(d,metric);
   const compareMetric=(a,b,i)=>(lowerIsBetter(d,i)?1:-1)*(a[1][i]-b[1][i]);
-  const tie=d.tie?d.tie[metric]:null;
+  const tie=d.tie?.[metric];
+  const tieChain=Array.isArray(tie)?tie:tie==null?[]:[tie];
   const groups=d.groups||[{key:undefined}];
   const gIdx=r=>Math.max(0,groups.findIndex(g=>g.key===r[4]));
-  const cmp=(a,b)=>(gIdx(a)-gIdx(b))||compareMetric(a,b,metric)||(tie!=null?compareMetric(a,b,tie):0);
-  const same=(a,b)=>gIdx(a)===gIdx(b)&&a[1][metric]===b[1][metric]&&(tie==null||a[1][tie]===b[1][tie]);
+  const cmp=(a,b)=>(gIdx(a)-gIdx(b))||compareMetric(a,b,metric)||(tieChain.map(i=>compareMetric(a,b,i)).find(v=>v!==0)||0);
+  const same=(a,b)=>gIdx(a)===gIdx(b)&&a[1][metric]===b[1][metric]&&tieChain.every(i=>a[1][i]===b[1][i]);
   const sorted=[...d.rows].sort(cmp);
   const ranks=new Map(sorted.map(r=>{const g=groups[gIdx(r)];if(g.ranked===false)return [r,'—'];const inG=sorted.filter(o=>gIdx(o)===gIdx(r));return [r,1+inG.findIndex(o=>same(o,r))];}));
   let filtered=sorted.filter(r=>!q||[r[0],rowLabel(r[0]),zh[r[0]],...r[2]].filter(Boolean).some(s=>s.toLowerCase().includes(q)));

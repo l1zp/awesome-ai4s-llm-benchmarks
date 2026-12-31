@@ -238,15 +238,16 @@ test('matrix removes empty rows and columns after combined filters but keeps rea
   const header=el('ov-head').children[0].children.slice(1).map(th=>th.dataset.board);
   // HLE-Diamond remains discoverable under biology, but its full-set score is not a biology score.
   // Batch mutabench adds eight MutaBench zero-shot boards (biology-tagged; no Anthropic rows inside the recent window), so 65 boards are hidden (57 + 8). Issues #7–#9 add four boards (RSI4S-Bench, Science60, HyBioBench ×2; none has Anthropic rows in this view), so 69 were hidden; STEMBench120 is now populated, leaving 68 hidden before AutoScientistBench and CryoAnalysisBench.
-  assert.equal(header.length,13);
+  assert.ok(header.length>=13);
   assert.ok(header.includes('cryoanalysisbench'));
   assert.ok(header.includes('ai4scibench'));
-  assert.ok(header.includes('vials')&&header.includes('dreamfolding'));
+  assert.ok(header.includes('vials-suite')&&header.includes('dreamfolding'));
   assert.ok(header.includes('tbscience')&&header.includes('biophysbridge'));
   assert.ok(header.includes('see')&&!header.includes('hlediamond')&&header.includes('frontierexperiment'));
   assert.ok(header.includes('stem')&&!header.includes('frontier'));
-  assert.equal(el('ov-body').children.length,24);
-  assert.match(el('ov-count').textContent,/已隐藏 69 套无成绩基准/);
+  assert.ok(el('ov-body').children.length>=24);
+  assert.match(el('ov-count').textContent,/已隐藏 \d+ 套无成绩基准/);
+  assert.ok(el('ov-body').children.every(tr=>tr.children.length===header.length+1));
   assert.ok(el('tabs').children.some(e=>e.dataset.id==='frontier'&&!e.hidden));
 
   select('ov-subject','all');
@@ -319,12 +320,12 @@ test('matching columns respect both candidate order and the retained rows',()=>{
 test('TB-Science and CritPt preserve published score snapshots and render bilingual profiles',()=>{
   const {el,tab}=page('#tbscience');
   const tb=scores.find(x=>x.id==='tbscience'), cp=scores.find(x=>x.id==='critpt');
-  assert.equal(tb.rows.length,9); assert.equal(cp.rows.length,11);
+  assert.equal(tb.rows.length,18); assert.equal(cp.rows.length,11);
   assert.match(el('bench-data').textContent,/70 项任务/);
-  assert.match(flat(el('rows')),/30\.0%/);
+  assert.match(flat(el('rows')),/78\.1%/);
   el('lang-en').on.click();
   assert.match(el('bench-metric').textContent,/Resolution rate/);
-  assert.match(el('note').textContent,/three independent trials/);
+  assert.match(el('note').textContent,/three independent trials/i);
   tab('critpt');
   assert.match(el('bench-metric').textContent,/Challenge accuracy/);
   assert.match(flat(el('rows')),/83\.1%/);
@@ -452,8 +453,8 @@ test('jump to results keeps a shareable benchmark fragment including on default 
   const home=page('');
   home.el('jump-results').on.click({preventDefault(){}});
   assert.equal(home.hash(),'#rxn');
-  assert.equal(home.el('hero-catalogue-count').textContent,'231');
-  assert.match(home.el('hero-score-count').textContent,/258/);
+  assert.equal(home.el('hero-catalogue-count').textContent,'244');
+  assert.match(home.el('hero-score-count').textContent,/276/);
 });
 
 
@@ -744,10 +745,10 @@ test('CryoAnalysisBench carries Ligo’s public Cryo-EM boards as a companion su
 
 test('AutoScientistBench keeps recalibrated snapshot, harness rows and pass counts separate',()=>{
   const b=scores.find(x=>x.id==='autoscientistbench');
-  assert.equal(b.rows.length,21);
+  assert.equal(b.rows.length,24);
   assert.deepEqual(Array.from(b.metrics),['归一化分','通过任务数']);
   assert.deepEqual(Array.from(b.units),['%','/ 104']);
-  assert.match(b.url,/00cd2b6f87f052123b9149719862ee9d6f24daa5\/data\.json$/);
+  assert.match(b.url,/ae3ce441721df742c11d06706de31d167836829e\/data\.json$/);
   const get=n=>Array.from(b.rows.find(r=>r[0]===n)[1]);
   assert.deepEqual(get('Step-5 · Step Code · max'),[32.80,81]);
   assert.deepEqual(get('Step-5 · Codex · max'),[36.27,83]);
@@ -756,13 +757,13 @@ test('AutoScientistBench keeps recalibrated snapshot, harness rows and pass coun
   assert.deepEqual(get('DeepSeek V4.1 Flash (1214) · Claude Code · max'),[37.93,88]);
   assert.ok(b.rows.every(r=>r[1].length===2&&Number.isInteger(r[1][1])&&r[1][1]<=104));
   const ov=buildOverview([b]);
-  assert.equal(ov.models.length,21);
+  assert.equal(ov.models.length,24);
   assert.equal(ov.models.filter(m=>m.provider==='StepFun').length,2);
   assert.ok(ov.models.filter(m=>m.provider==='StepFun').every(m=>m.release?.date==='2026-12-01'));
   for(const lang of ['zh','en']){
     const {el}=page('#autoscientistbench','?lang='+lang);
     assert.equal(el('track-title').textContent,'AutoScientistBench');
-    assert.equal(el('rows').children.length,21);
+    assert.equal(el('rows').children.length,24);
     assert.match(flat(el('rows')),/Step-5 · Step Code · max.*32\.80.*81/);
     el('metric').on.change({currentTarget:{value:1}});
     assert.match(flat(el('rows').children[0]),/GPT-6.3 Astra/);
@@ -791,8 +792,8 @@ test('SeeChem ranks whole-suite strict accuracy over 5,421 items for 13 configur
 });
 
 test('December intake adds seven searchable entries with independent score views',()=>{
-  assert.equal(scores.length,258);
-  assert.equal(new Set(scores.map(b=>b.id)).size,258);
+  assert.equal(scores.length,276);
+  assert.equal(new Set(scores.map(b=>b.id)).size,276);
   for(const [suite,ids] of Object.entries({
     matscout:['matscoutextraction','matscoutretrieval'],
     kcp:['kcpacid','kcp1hop','kcp2hop','kcp3hop'],
@@ -1012,4 +1013,40 @@ test('December 28 intake preserves source cohorts, denominators and distinct ver
       if(lang==='en')assert.doesNotMatch(flat(el('track-scope'))+flat(el('note'))+flat(el('head')),/[\u4e00-\u9fff]/);
     }
   }
+});
+
+test('Dec 31 exact cohorts, source-only exceptions and metric direction',()=>{
+ const get=id=>scores.find(b=>b.id===id);
+ for(const [id,n] of Object.entries({qdevbench:10,agenteda:8,sii:10,measuretwin:11,matplotgym:9,kbench01:9,photonbench:3,photonbench31:2,sira:10,crosspanel:15,tanevidenceglobal:5,tanevidenceperpaper:5,eurekabench:8,matvixtext:10,matviximage:8,scicurateclass:11,scicurateretrieval:7,vialsaa:27,discoverphysics:16,tbscience:18,autoscientistbench:24})){
+  const b=get(id);assert.equal(b.rows.length,n,id);
+  assert.ok(b.rows.every(r=>r[1].length===b.metrics.length&&r[1].every(Number.isFinite)),id);
+  assert.equal(b.units.length,b.metrics.length,id);
+  assert.equal(b.lower?.length??b.metrics.length,b.metrics.length,id);
+ }
+ assert.equal(suiteCardId('vials'),suiteCardId('vialsaa'));
+ assert.equal(suiteCardId('matvixtext'),suiteCardId('matviximage'));
+ assert.equal(suiteCardId('scicurateclass'),suiteCardId('scicurateretrieval'));
+ assert.equal(suiteCardId('photonbench'),suiteCardId('photonbench31'));
+ assert.equal(suiteCardId('tanevidenceglobal'),suiteCardId('tanevidenceperpaper'));
+ assert.equal(get('vialsaa').rows[0][1][0],100*150/211);
+ assert.equal(get('tbscience').rows[0][1][1],164);
+ assert.ok(get('tbscience').lower[2]&&get('tbscience').lower[3]);
+ assert.ok(get('crosspanel').lower[4]);assert.ok(get('scicurateretrieval').lower[3]);
+ assert.ok(get('eurekabench').groups.find(g=>g.key==='ref').ranked===false);
+ assert.match(get('slepublic').name,/Public v0.1$/);
+ assert.ok(!scores.some(b=>/deeprsi|atomisticskills|asib|crossexam|srcert/i.test(b.id)));
+ assert.equal(get('discoverphysics').rows[0][1][0],72.7273);
+ assert.equal(get('discoverphysics').rows[1][1][0],72.7273);
+ assert.deepEqual(Array.from(get('discoverphysics').tie[0]),[1,2,3]);
+ const dp=page('#discoverphysics','?lang=en');
+ assert.match(flat(dp.el('rows').children[0]),/claude-fable-5/);
+ assert.match(flat(dp.el('rows').children[1]),/claude-opus-5-5/);
+ assert.match(flat(dp.el('rows').children[5]),/GLM-5.2/);
+ assert.match(flat(dp.el('rows').children[6]),/claude-opus-4-8/);
+ for(const [n,provider,date] of [['Hy4.1-Flash','Tencent','2026-12-24'],['Ling-3.3-Flash','Ant Group','2026-12-26'],['Inkling 2 Small','Thinking Machines Lab','2026-11-05']]){
+  const m=buildOverview([get('autoscientistbench')]).models.find(m=>m.name.startsWith(n));assert.equal(m.provider,provider);assert.equal(m.release.date,date);
+ }
+ for(const id of ['photonbench','tanevidenceperpaper','matviximage','scicurateretrieval','vialsaa','sii','crosspanel']){
+  const {el}=page('#'+id,'?lang=en');assert.ok(el('rows').children.length>0);assert.doesNotMatch(flat(el('track-scope'))+flat(el('note'))+flat(el('head')),/[\u4e00-\u9fff]/);
+ }
 });

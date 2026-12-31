@@ -19,7 +19,9 @@ const MODEL_PROVIDERS = [
   ['Microsoft', /\bphi[ ._-]*[2345]\b/i],
   ['NVIDIA', /\bnemotron(?=[ ._-]|\d|$)/i],
   ['Baidu', /\b(?:ernie|wenxin)(?=[ ._-]|\d|$)/i],
-  ['Tencent', /\bhunyuan(?=[ ._-]|\d|$)/i],
+  ['Tencent', /\b(?:hunyuan(?=[ ._-]|\d|$)|hy4\.1[ -]flash\b)/i],
+  ['Ant Group', /\bling[ -]3\.3[ -]flash\b/i],
+  ['Thinking Machines Lab', /\binkling 2 small\b/i],
   // Match versioned model names, not the MiMo Code harness.
   ['Xiaomi', /\bmimo[ ._-]*(?:v[ ._-]*\d|(?:(?:vl|audio)[ ._-]+)?\d+(?:\.\d+)?b\b)/i],
   ['Amazon', /\b(?:nova[- ](?:pro|lite|micro|premier|act|\d)|amazon ergo(?=[ ._-]|\d|$))/i],
