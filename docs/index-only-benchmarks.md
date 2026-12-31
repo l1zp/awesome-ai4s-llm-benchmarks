@@ -4,7 +4,7 @@
 
 ## 这是什么
 
-下文的 486/192/294 为初始静态审查快照（并非当前站点计数）。新增条目和已上榜变更见文末以及主 README；目前站点有 231 个目录卡片 / 258 个成绩视图。
+下文的 486/192/294 为初始静态审查快照（并非当前站点计数）。新增条目和已上榜变更见文末以及主 README；目前站点有 244 个目录卡片 / 276 个成绩视图。
 
 [README](../README.md) 的基准索引共 **486** 行，其中 **192** 行已有对应的交互榜单（`website/data.js` 里有 **192** 个榜，部分榜的显示名和索引名不同，已按别名对齐）。剩下 **294** 条只进了索引、没做成榜单，本文件逐条列出并给出原因。
 
@@ -103,7 +103,6 @@
 - **AutoSDT**：跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力 · [官方链接](https://arxiv.org/abs/2506.08140v2) · 依据：索引描述
 - **BLADE**：跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力 · [官方链接](https://arxiv.org/abs/2408.09667v3) · 依据：索引描述
 - **EpiBench**：跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力 · [官方链接](https://arxiv.org/abs/2604.05557v1) · 依据：索引描述
-- **EurekaBench**：跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力 · [官方链接](https://arxiv.org/abs/2610.00492v1) · 依据：索引描述
 - **HeurekaBench**：跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力 · [官方链接](https://arxiv.org/abs/2601.01678v2) · 依据：索引描述
 - **InfiniteScienceGym**：跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力 · [官方链接](https://arxiv.org/abs/2604.13201v2) · 依据：索引描述
 - **Into the Unknown**：跨学科通用科研智能体 / AI Scientist 流程评测，不针对单一自然科学学科能力 · [官方链接](https://arxiv.org/abs/2610.19159v1) · 依据：索引描述
@@ -187,7 +186,6 @@
 - **Sci-MMR**：文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力） · [官方链接](https://arxiv.org/abs/2609.11243v2) · 依据：索引描述
 - **Sci2Pol-Bench**：文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力） · [官方链接](https://arxiv.org/abs/2509.21493v2) · 依据：索引描述
 - **SciClaimHunt**：文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力） · [官方链接](https://arxiv.org/abs/2502.10003v1) · 依据：索引描述
-- **SciCurateBench**：文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力） · [官方链接](https://arxiv.org/abs/2610.14393v1) · 依据：索引描述
 - **SciDiagBench**：文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力） · [官方链接](https://arxiv.org/abs/2610.27841v1) · 依据：索引描述
 - **SciEGQA**：文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力） · [官方链接](https://arxiv.org/abs/2511.15090v4) · 依据：索引描述
 - **SciEvent**：文献检索 / 综述 / 审稿 / 引用 / 声明核查 / 科学文档、表格与图表理解（非学科能力） · [官方链接](https://arxiv.org/abs/2509.15620v1) · 依据：索引描述
@@ -298,7 +296,6 @@
 - **ChemDIRT**：各任务指标量纲不一（EM / 相似度 / RMSE / 准确率），无总分 · [官方链接](https://arxiv.org/abs/2608.21504v1) · 依据：开过论文源码
 - **From Answers to States**：L1 任务指标（MAE / Tanimoto / Acc）与 L3 通过率混排，无总分 · [官方链接](https://arxiv.org/abs/2606.03660v2) · 依据：开过论文源码
 - **MatPhaseBench**：三个任务分别报 Recall / F1，无总分 · [官方链接](https://arxiv.org/abs/2607.02934v1) · 依据：开过论文源码
-- **MatViX**：按输入设置（Base / T-Only / T+Img…）分行，成分与性质指标分开，无总分 · [官方链接](https://arxiv.org/abs/2410.20494v1) · 依据：开过论文源码
 - **MMClima**：自由问答与完形问答分表、多指标（ROUGE / BLEU / BERTScore / LLM 评分），无统一总分 · [官方链接](https://arxiv.org/abs/2606.10194v1) · 依据：开过论文源码
 - **SPhyR**：5 个模型作列，多指标、无总分 · [官方链接](https://arxiv.org/abs/2505.16048v4) · 依据：开过论文源码
 
@@ -415,3 +412,7 @@
 - **OmniParseBench**：科学表格分项与跨域总体不同；未核实匹配科学子集模型成绩。 · [官方链接](https://arxiv.org/abs/2612.37952v1) · 依据：论文 v1
 - **TabulusBench**：610 片段与旧分母不同；未核实匹配新版本的汇总。 · [官方链接](https://zenodo.org/records/20741284) · 依据：作者版本
 - **EGSciQA-ptPT-V1**：仅单模型微调前后比较，不作跨模型排名。 · [官方链接](https://arxiv.org/abs/2612.37856v1) · 依据：论文 v1
+
+## 2026-12-31 更新
+
+EurekaBench、MatViX 和 SciCurateBench 已补上可追溯的分协议成绩；不再列入未上榜。DeepRSI（ML 研发）、AtomisticSkillsBenchmark（当前 v0.2 无对应重测）、ASI-Bench（待审核预览）、CrossExam（混合域总体，无科学专属分数）只进索引。详细证据见 [12/31 更新记录](score-update-2026-12-31.md)。

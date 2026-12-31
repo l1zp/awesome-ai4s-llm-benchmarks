@@ -26,7 +26,7 @@ const BENCH_DETAILS = {
     "access": "作者提供代码和数据入口。复跑前需对齐任务版本、框架和评分设置。",
     "en": {
       "focus": "End-to-end scientific research workflows",
-      "scope": "120 expert-curated tasks across 11 fields and seven task types. Agents produce both executable and written artifacts.",
+      "scope": "120 expert tasks across 11 fields and seven task types. Repository provides five full examples and single-task harness; full task package and batch runner not released.",
       "access": ""
     }
   },
@@ -106,7 +106,7 @@ const BENCH_DETAILS = {
     "access": "官方提供项目资料。自主科研智能体和 ResearchHarness 基线在本页分组展示。",
     "en": {
       "focus": "End-to-end autonomous scientific research by coding agents (InternScience)",
-      "scope": "40 tasks from 10 scientific domains. Each task is grounded in a published paper, supplies literature and raw data, and hides the target paper during evaluation. Expert multimodal rubrics score re-discovery against the target artifacts.",
+      "scope": "40 tasks from 10 domains. Paper v6 retains v5 Table 5 scores; no new comparable result.",
       "access": ""
     }
   },
@@ -671,13 +671,13 @@ const BENCH_DETAILS = {
     }
   },
   "tbscience": {
-    "focus": "评测终端智能体能否完成经过专家设计的科学研究工作。",
-    "scope": "0.1 版有 70 项任务，涵盖生命、物理、地球、数学和工程科学；按任务对应的测试评分。",
-    "access": "0.1 版任务有公开发布。这里展示首发公告的成绩，不将持续更新的 Harbor 榜单或独立测试混入。",
+    "focus": "科研工作流智能体",
+    "scope": "70 项任务 × 3 · 18 模型–智能体配置",
+    "access": "官方有公开0.1任务；此处使用 Harbor 滚动榜，不是独立 AA 评测。",
     "en": {
       "focus": "Terminal-based AI agents on expert-curated scientific research workflows (Stanford / Terminal-Bench & Harbor team)",
-      "scope": "Release 0.1 has 70 tasks across the life, physical, Earth, mathematical and engineering sciences, each graded by task-specific tests. A continuous benchmark: later releases add and retire tasks.",
-      "access": "The 0.1 task release is public. Scores here are from the launch announcement, not the rolling Harbor leaderboard or separate evaluations."
+      "scope": "70 tasks, three trials per task. Native Harbor rolling snapshot (18 configs, 210 trials each); AA independent protocol not mixed.",
+      "access": "Official 0.1 task release; this view uses the native Harbor rolling board, not independent AA evaluation."
     }
   },
   "critpt": {
@@ -756,7 +756,7 @@ const BENCH_DETAILS = {
     "access": "",
     "en": {
       "focus": "A New Benchmark for Scientific Equation Discovery with Large Language Models",
-      "scope": "We introduce LLM-SRBench, a comprehensive benchmark with 239 challenging problems across four scientific domains specifically designed to evaluate LLM-based scientific equation discovery methods while preventing trivial memorization. ICML 2025.",
+      "scope": "Official 239 problems (111 Transform, 128 Synth). Independent SR-Cert study evaluates 240 tasks, which are not reconciled with the official manifest; not merged into the author board.",
       "access": ""
     }
   },
@@ -1301,13 +1301,13 @@ const BENCH_DETAILS = {
     }
   },
   "discoverphysics": {
-    "focus": "考察 LLM 智能体在反事实模拟世界中发现运动定律的能力。",
-    "scope": "交互式基准：模拟世界的物理规律刻意偏离现实，智能体需通过实验发现规律；本页为 11 个 LLM 的结果。",
-    "access": "",
+    "focus": "反事实物理定律发现（智能体）",
+    "scope": "22 世界（11公开+11私有）· 16 配置",
+    "access": "完整模拟世界需申请；此处仅整理公开汇总。",
     "en": {
       "focus": "Benchmarking LLMs for Out-of-the-Box Scientific Thinking",
-      "scope": "We introduce DiscoverPhysics, an interactive benchmark that asks a LLM agent to discover the laws of motion of a simulated world whose physics deliberately deviates from our own.",
-      "access": ""
+      "scope": "22 simulated worlds (11 public, 11 private); current author 16-config snapshot, E@k expected passes from five seed slots, not pooled observed-trial rate.",
+      "access": "Full simulated worlds require access request; only public aggregates shown."
     }
   },
   "astromlab1": {
@@ -1826,7 +1826,7 @@ const BENCH_DETAILS = {
     "access": "",
     "en": {
       "focus": "A Benchmark for Visual Interpretation of Artifacts in the Life Sciences",
-      "scope": "We introduce VIALS, a visual question-answering benchmark with 161 such interpretation tasks, spanning the types of artifacts examined throughout experimental workflows in the biotech industry (rather than polished figures from publications and textbooks).",
+      "scope": "Original 161-task author protocol and independent AA v2 211-task (161 public + 50 private), 27-config pass³ protocol; not interchangeable.",
       "access": ""
     }
   },
@@ -2066,7 +2066,7 @@ const BENCH_DETAILS = {
     "access": "作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。",
     "en": {
       "focus": "Computational research artifacts produced by model–framework configurations",
-      "scope": "Five topics. The paper reports 125 valid outcomes across 140 planned conditions; the reviewed CSV ranks only 35 observations across four topics, within each backbone and protocol. BabyLM is unranked.",
+      "scope": "Current broad matrix 134 reported/160 planned (Dec 27), but historical evidence audit remains 35 verified/140 planned. Site ranks only 35 audited observations within backbone and protocol; BabyLM and unaudited new VeriLoop outcomes not ranked.",
       "access": "Author code and reviewed results are public; per-asset terms and exact replay were not verified."
     }
   },
@@ -2076,7 +2076,7 @@ const BENCH_DETAILS = {
     "access": "作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。",
     "en": {
       "focus": "Computational research artifacts produced by model–framework configurations",
-      "scope": "Five topics. The paper reports 125 valid outcomes across 140 planned conditions; the reviewed CSV ranks only 35 observations across four topics, within each backbone and protocol. BabyLM is unranked.",
+      "scope": "Current broad matrix 134 reported/160 planned (Dec 27), but historical evidence audit remains 35 verified/140 planned. Site ranks only 35 audited observations within backbone and protocol; BabyLM and unaudited new VeriLoop outcomes not ranked.",
       "access": "Author code and reviewed results are public; per-asset terms and exact replay were not verified."
     }
   },
@@ -2086,7 +2086,7 @@ const BENCH_DETAILS = {
     "access": "作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。",
     "en": {
       "focus": "Computational research artifacts produced by model–framework configurations",
-      "scope": "Five topics. The paper reports 125 valid outcomes across 140 planned conditions; the reviewed CSV ranks only 35 observations across four topics, within each backbone and protocol. BabyLM is unranked.",
+      "scope": "Current broad matrix 134 reported/160 planned (Dec 27), but historical evidence audit remains 35 verified/140 planned. Site ranks only 35 audited observations within backbone and protocol; BabyLM and unaudited new VeriLoop outcomes not ranked.",
       "access": "Author code and reviewed results are public; per-asset terms and exact replay were not verified."
     }
   },
@@ -2096,7 +2096,7 @@ const BENCH_DETAILS = {
     "access": "作者公开代码和审核成绩。每项素材的许可、完整复跑条件未在此核验。",
     "en": {
       "focus": "Computational research artifacts produced by model–framework configurations",
-      "scope": "Five topics. The paper reports 125 valid outcomes across 140 planned conditions; the reviewed CSV ranks only 35 observations across four topics, within each backbone and protocol. BabyLM is unranked.",
+      "scope": "Current broad matrix 134 reported/160 planned (Dec 27), but historical evidence audit remains 35 verified/140 planned. Site ranks only 35 audited observations within backbone and protocol; BabyLM and unaudited new VeriLoop outcomes not ranked.",
       "access": "Author code and reviewed results are public; per-asset terms and exact replay were not verified."
     }
   },
@@ -2132,11 +2132,11 @@ const BENCH_DETAILS = {
   },
   "autoscientistbench": {
     "focus": "长程自主科研",
-    "scope": "作者榜快照 2026-12-27 · 104 项 · 21 个模型–框架配置",
+    "scope": "作者榜快照 2026-12-29 · 104 项 · 24 个模型–框架配置",
     "access": "作者公开项目页、MIT 许可代码仓库和 Hugging Face 数据集入口；本站只展示固定快照的汇总分数，不镜像任务素材或运行环境。数据集条款与完整复跑未核实。",
     "en": {
       "focus": "Long-horizon research agents improving on reproduced baselines from 104 published papers (Visual AI Lab)",
-      "scope": "104 tasks from 104 papers, nine disciplines. Author snapshot 2026-12-27 contains 21 configurations; human reference anchor 100 is not a cap. Dec 24 recalibration affects 33 anchors; Dec 27 adds three configs. Score and pass count separate.",
+      "scope": "104 tasks, nine disciplines; 24 configurations in Dec 29 fixed snapshot; three newly added with earlier 21 rows unchanged. Human reference 100 not a cap.",
       "access": "The project page, an MIT-licensed code repository and a Hugging Face dataset entry are public. This site shows only aggregate scores from a pinned snapshot and mirrors no task assets or runtimes. Dataset terms and full replay were not verified."
     }
   },
@@ -2576,8 +2576,188 @@ const BENCH_DETAILS = {
     "access": "仅展示公开汇总；完整任务、第三方素材与复用条款依发布方，不镜像。",
     "en": {
       "focus": "Agentic scientific capabilities plus end-to-end research",
-      "scope": "Full v1 and independently versioned public release are distinct. Public-v0.16.0 has 26 tasks/solver environments, 12 local graders, six model baselines with unequal coverage; public-v0.13.0 had 36 tasks. Do not mix with full v1.",
+      "scope": "Full v1 distinct from public release v0.1 (retag of public-v0.16.0): 26 tasks, 12 local graders, six baselines with unequal coverage; scores unchanged.",
       "access": "Public aggregate scores only; task access and reuse depend on upstream terms. No task mirroring."
+    }
+  },
+  "qdevbench": {
+    "focus": "虚拟科研仪器工作流",
+    "scope": "37 专家任务 · 10 配置 × 5 次",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Scientific virtual instrument workflows",
+      "scope": "37 expert tasks across transport, scanning-probe and calibration/model selection; ten configurations × five trials; virtual instruments replay real data.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "agenteda": {
+    "focus": "电子设计自动化智能体",
+    "scope": "140 任务 · 8 配置 · 1120 判定",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "EDA and engineering agents",
+      "scope": "140 tasks, eight model–harness configurations; strict pass requires all mandatory checks; historical 42 Fable runs use earlier setup.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "sii": {
+    "focus": "科学与工程优化",
+    "scope": "124 任务 · 39 领域 · 10 配置",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Scientific and engineering optimization",
+      "scope": "124 tasks, 39 fields, ten systems, one four-hour run per task; Elo-scale anchor 1000, not accuracy.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "measuretwin": {
+    "focus": "科学图定量读取",
+    "scope": "1245 评分项 · 286 真实 / 959 渲染",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Quantitative scientific figure reading",
+      "scope": "1,245 scored items, 286 real and 959 rendered; equal weight across the two sources; 618 diagnostics excluded.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "matplotgym": {
+    "focus": "科学绘图复现",
+    "scope": "668 任务 · 265 论文 · 9 配置 × 3 次",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Scientific plot reproduction from data and claim",
+      "scope": "668 tasks, 265 papers, 11 domains; nine configurations, three attempts per task.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "kbench01": {
+    "focus": "真实科研会话评估",
+    "scope": "178 匹配会话 · 9 配置 · 3 盲评模型",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "First-turn research assistance",
+      "scope": "178 matched real research sessions (17 chemistry/materials); nine systems and three blinded judges; judge rubric, not objective task accuracy.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "photonbench": {
+    "focus": "模拟光子逆设计",
+    "scope": "46 受控任务 · 3 LLM 配置 · 4 信息级别",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Photonic inverse design with simulated feedback",
+      "scope": "64 frozen records, 46 controlled tasks; information levels and matched 31-task cohort are distinct. Simulation, not fabricated devices.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "photonbench31": {
+    "focus": "模拟光子逆设计",
+    "scope": "31 共同任务 · GPT 与 Gemini",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Photonic inverse design with simulated feedback",
+      "scope": "64 frozen records, 46 controlled tasks; information levels and matched 31-task cohort are distinct. Simulation, not fabricated devices.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "sira": {
+    "focus": "科学图像可靠推理",
+    "scope": "720 案例 · 8 学科 · 10 模型",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Scientific image reasoning under textual conflict",
+      "scope": "720 cases, eight disciplines; recognition, verification and four fixed-image reasoning conditions.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "crosspanel": {
+    "focus": "跨面板科学图像证据",
+    "scope": "2650 主问题 · 251 诊断 · 15 模型",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Cross-panel scientific figure evidence",
+      "scope": "2,650 main questions; 251 paired diagnostic cases; strict evidence binding and wrong-evidence rate distinct.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "tanevidenceglobal": {
+    "focus": "科学文献证据提取",
+    "scope": "52 论文 · 5 领域 · 26 查询/领域",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Evidence and final-answer extraction from scientific literature",
+      "scope": "52 papers, five domains, 26 queries per domain. Published final Table 8 compares global and per-paper context; no universal aggregate.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "tanevidenceperpaper": {
+    "focus": "科学文献证据提取",
+    "scope": "52 论文 · 5 领域 · 26 查询/领域",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Evidence and final-answer extraction from scientific literature",
+      "scope": "52 papers, five domains, 26 queries per domain. Published final Table 8 compares global and per-paper context; no universal aggregate.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "eurekabench": {
+    "focus": "科学发现智能体",
+    "scope": "26 任务 · 6 学科 · 306 洞见题",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Measuring Agentic Ability to Discover New Scientific Insights",
+      "scope": "26 tasks, six scientific fields, 306 insights; author manuscript cohort, seven agents. Human prior research is reference, not matched-budget.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "matvixtext": {
+    "focus": "材料文献多模态提取",
+    "scope": "324 论文 / 1688 样本（全量）",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Multimodal Information Extraction from Visually Rich Articles",
+      "scope": "324 papers / 1,688 samples full corpus; PNC/PBD composition and curve scores, distinct text/table vs multimodal settings. Final NAACL Table 4.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "matviximage": {
+    "focus": "材料文献多模态提取",
+    "scope": "324 论文 / 1688 样本（全量）",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Multimodal Information Extraction from Visually Rich Articles",
+      "scope": "324 papers / 1,688 samples full corpus; PNC/PBD composition and curve scores, distinct text/table vs multimodal settings. Final NAACL Table 4.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "scicurateclass": {
+    "focus": "多源科学文献筛选",
+    "scope": "Query 1 · 100 论文（38 正例）",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Curating Experimental Data from Heterogeneous Scientific Literature with Verbal-Action Agents",
+      "scope": "200 expert-annotated papers across two query groups; main Query 1 classification has 100 papers. Structured retrieval on eligible papers uses bound sample/outcome tuples with partial credit. Separate metrics.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "scicurateretrieval": {
+    "focus": "科学文献元组检索",
+    "scope": "Query 1 合格论文 · 7 框架",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "Curating Experimental Data from Heterogeneous Scientific Literature with Verbal-Action Agents",
+      "scope": "200 expert-annotated papers across two query groups; main Query 1 classification has 100 papers. Structured retrieval on eligible papers uses bound sample/outcome tuples with partial credit. Separate metrics.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
+    }
+  },
+  "vialsaa": {
+    "focus": "生命科学实验图像解读",
+    "scope": "211 题（161公开+50私有）· 27 配置 · 3 次",
+    "access": "仅展示公开汇总，完整任务与第三方素材授权依上游；不镜像。",
+    "en": {
+      "focus": "A Benchmark for Visual Interpretation of Artifacts in the Life Sciences",
+      "scope": "Original 161-task author protocol and independent AA v2 211-task (161 public + 50 private), 27-config pass³ protocol; not interchangeable.",
+      "access": "Public aggregate results only; full task and third-party reuse terms depend on upstream. No task mirroring."
     }
   }
 };

@@ -4,6 +4,10 @@
 // benchmark date or a later rollout. Date is UTC ISO calendar day. Aliases are
 // normalized names, not broad model families: a renamed model needs evidence.
 const MODEL_RELEASES = [
+  ['2026-12-26','https://developer.ant-ling.com/en/docs/getting-started/changelog','ling 3.3 flash'],
+  ['2026-12-24','https://github.com/Tencent-Hunyuan/Hy4.1-flash','hy4.1 flash'],
+  ['2026-11-05','https://thinkingmachines.ai/model-card/inkling-2-small/','inkling 2 small'],
+
   ['2026-12-21','https://www.kimi.com/code/docs/en/kimi-code/whats-new.html','kimi k3.2 flash'],
   ['2026-12-18','https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/','gemini helium'],
   ['2026-12-14','https://api-docs.deepseek.com/news/news261214/','deepseek v4.1 flash 1214'],
